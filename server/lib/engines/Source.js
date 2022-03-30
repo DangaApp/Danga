@@ -3,7 +3,7 @@ module.exports = class {
     this.name = name;
   }
 
-  downloadChapter(pages, chapter, downloadDir) {
+  downloadPages(pages, chapter, downloadDir) {
     const archive = archiver("zip", { zlib: { level: 9 } });
     var outPath = `${downloadDir}/${chapter.title}.zip`;
     const stream = fs.createWriteStream(outPath);
@@ -17,8 +17,26 @@ module.exports = class {
         .directory(tmpDirectory, false)
         .on("error", (err) => reject(err))
         .pipe(stream);
-  
+
       stream.on("close", () => resolve(outPath));
       archive.finalize();
     });
-}
+  }
+
+  downloadToPath(url, path) {
+    https.get(url, (res) => {
+      const filePath = fs.createWriteStream(path);
+      res.pipe(filePath);
+      filePath.on("finish", () => {
+        filePath.close();
+        console.log(`Download Completed for ${url}`);
+      });
+    });
+  }
+
+  createDirectory(path) {
+    if (!fs.existsSync(path)) {
+      fs.mkdirSync(path, { recursive: true });
+    }
+  }
+};

@@ -7,7 +7,7 @@ services:
       MONGODB_ROOT_USER: root
       MONGODB_ROOT_PASSWORD: pass
       MONGODB_ADVERTISED_HOSTNAME: mongo
-      MONGODB_DATABASE: audiobooks
+      MONGODB_DATABASE: danga
     ports:
       - 27017:27017
     volumes:
