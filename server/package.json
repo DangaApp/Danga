@@ -9,6 +9,10 @@
   "author": "Matt Strenk",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.17.3"
+    "axios": "^0.26.1",
+    "axios-retry": "^3.2.4",
+    "express": "^4.17.3",
+    "jsdom": "^19.0.0",
+    "puppeteer": "^13.5.1"
   }
 }
