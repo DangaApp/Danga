@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import './pages/library_page/library_page.dart';
-import './pages/settings_page/settings_page.dart';
+import './screens/library_page/library_page.dart';
+import './screens/settings_page/settings_page.dart';
 
 void main() {
   runApp(const MyApp());

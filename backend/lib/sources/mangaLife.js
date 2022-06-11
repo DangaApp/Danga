@@ -9,13 +9,18 @@ const Manga = require("../engines/Manga");
 const Chapter = require("../engines/Chapter");
 const Page = require("../engines/Page");
 
+const browserOptions = {
+  headless: true,
+  args: ["--disable-gpu", "--disable-dev-shm-usage", "--disable-setuid-sandbox", "--no-sandbox"],
+};
+
 module.exports = class extends Source {
   constructor() {
     super();
   }
 
   async fetchTitles() {
-    const browser = await puppeteer.launch();
+    const browser = await puppeteer.launch(browserOptions);
     const page = await browser.newPage();
 
     await page.goto("https://manga4life.com/directory", { waitUntil: "networkidle0" });
@@ -34,7 +39,7 @@ module.exports = class extends Source {
   }
 
   async fetchManga(id) {
-    const browser = await puppeteer.launch();
+    const browser = await puppeteer.launch(browserOptions);
     const page = await browser.newPage();
 
     await page.goto(`https://manga4life.com/manga/${id}`, { waitUntil: "networkidle0" });
@@ -95,7 +100,7 @@ module.exports = class extends Source {
   }
 
   async fetchPages(chapter) {
-    const browser = await puppeteer.launch();
+    const browser = await puppeteer.launch(browserOptions);
     const [page] = await browser.pages();
     await page.goto(chapter.url, { waitUntil: "networkidle0" });
     const imageUrls = await page.evaluate(() =>
