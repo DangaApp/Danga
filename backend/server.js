@@ -4,7 +4,8 @@ const express = require("express");
 const bodyParser = require("body-parser");
 
 // const Database = require("./lib/helpers/db");
-const MangaLife = require("./lib/sources/mangaLife");
+const Engine = require("./lib/helpers/engine");
+const engine = new Engine();
 
 // const db = new Database();
 const app = express();
@@ -14,18 +15,12 @@ app.use(bodyParser.urlencoded({ extended: true }));
 const HOST = "0.0.0.0";
 const PORT = 5000;
 
-const sources = {
-  MangaLife: new MangaLife(),
-};
-
 app.get("/", (req, res) => {
-  let source = sources["MangaLife"];
-  source.fetchPages(1);
   res.send("Hello world");
 });
 
 app.get("/sources", (req, res) => {
-  res.send(JSON.stringify({ sources: [{ name: "MangaLife", url: "https://manga4life.com" }] }));
+  res.send(JSON.stringify({ sources: engine.getSourceNamesandUrls() }));
 });
 
 app.get("/:source/mangas", async (req, res) => {
@@ -49,18 +44,16 @@ app.get("/:source/mangas/:mangaId/chapters", async (req, res) => {
 app.post("/:source/mangas/:mangaId/chapters/download", async (req, res) => {
   let source = sources[req.params.source];
   let chapters = req.body.chapters;
-  let result = await source.fetchPages();
-  // if (Array.isArray(chapters)) {
-  // var chapterPages = [];
-  // chapters.forEach(async (chapter) => {
-  //   chapterPages.push(await source.fetchPages(chapter));
-  // });
-  // let pages = await source.console.log(chapterPages);
-  res.status(200).send(result);
-  // } else {
-  //   console.error(req.body);
-  //   res.status(400).send("Chapters must be an array.");
-  // }
+  if (Array.isArray(chapters)) {
+    for (let i = 0; i < chapters.length; i++) {
+      let chapter = chapters[i];
+      await source.downloadChapter(chapter);
+    }
+    res.status(200).send("Success");
+  } else {
+    console.error(req.body);
+    res.status(400).send("Chapters must be an array.");
+  }
 });
 
 app.listen(PORT, HOST, () => console.log(`Running on port ${PORT}`));

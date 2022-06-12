@@ -1,22 +1,31 @@
+const path = require("path");
 const puppeteer = require("puppeteer");
 const axios = require("axios");
 const axiosRetry = require("axios-retry");
 const { JSDOM } = require("jsdom");
+// const sanitize = require("sanitize-filename");
 
-const Source = require("../engines/Source");
-const Title = require("../engines/Title");
-const Manga = require("../engines/Manga");
-const Chapter = require("../engines/Chapter");
-const Page = require("../engines/Page");
+const Source = require("./Source");
+const Title = require("../models/Title");
+const Manga = require("../models/Manga");
+const Chapter = require("../models/Chapter");
+const Page = require("../models/Page");
+
+const Sleep = require("../helpers/sleep");
+
+// const browserOptions = {
+//   headless: true,
+//   args: ["--disable-gpu", "--disable-dev-shm-usage", "--disable-setuid-sandbox", "--no-sandbox"],
+// };
 
 const browserOptions = {
   headless: true,
-  args: ["--disable-gpu", "--disable-dev-shm-usage", "--disable-setuid-sandbox", "--no-sandbox"],
+  executablePath: path.normalize(path.join(__dirname, "..", "..", "chromium", "chrome.exe")),
 };
 
-module.exports = class extends Source {
+class MangaLife extends Source {
   constructor() {
-    super("MangaLife");
+    super("MangaLife", "https://manga4life.com");
   }
 
   async fetchTitles() {
@@ -99,33 +108,34 @@ module.exports = class extends Source {
     return chapters;
   }
 
-  async fetchPages() {
-    var chapter = {
-      url: "https://manga4life.com/read-online/Killstagram-chapter-1.html",
-      title: "Chapter 1",
-    };
-    const browser = await puppeteer.launch({ headless: false });
+  async fetchPages(chapter) {
+    const browser = await puppeteer.launch(browserOptions);
     const [page] = await browser.pages();
     console.log("loading page...");
-    await page.goto(chapter.url, { waitUntil: "networkidle0", timeout: 0 });
+    await page.goto(chapter.url, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("div.ImageGallery div[ng-repeat] img");
+    await Sleep.sleepMilliSec(500);
     console.log("page loaded");
     const imageUrls = await page.evaluate(() =>
       [...document.querySelectorAll("div.ImageGallery div[ng-repeat] img")].map((elem) => {
         console.log(elem);
+        return elem.src;
       })
     );
 
     console.log("page parsed");
     const pages = [];
-    // for (let i = 0; i < imageUrls.length; i++) {
-    //   const url = imageUrls[i];
-    //   const extension = url.split(/[#?]/)[0].split(".").pop().trim();
-    //   const filename = `${i + 1}.${extension}`;
-    //   let page = new Page(url, filename, i + 1, chapter.title);
-    //   console.log(page);
-    //   pages.push(page);
-    // }
+    for (let i = 0; i < imageUrls.length; i++) {
+      const url = imageUrls[i];
+      const extension = url.split(/[#?]/)[0].split(".").pop().trim();
+      const filename = `${i + 1}.${extension}`;
+      let page = new Page(url, filename, i + 1, chapter.title);
+      console.log(page);
+      pages.push(page);
+    }
     await browser.close();
     return pages;
   }
-};
+}
+
+module.exports = MangaLife;

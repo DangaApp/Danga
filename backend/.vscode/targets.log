@@ -8,7 +8,7 @@ make: *** No rule to make target 'all'.  Stop.
 # This is free software: you are free to change and redistribute it.
 # There is NO WARRANTY, to the extent permitted by law.
 
-# Make data base, printed on Sat Jun 11 23:49:21 2022
+# Make data base, printed on Sun Jun 12 01:55:56 2022
 
 # Variables
 
@@ -21,7 +21,7 @@ USERPROFILE = C:\Users\flyer
 # environment
 LOCALAPPDATA = C:\Users\flyer\AppData\Local
 # environment
-VSCODE_IPC_HOOK_EXTHOST = \\.\pipe\vscode-ipc-1df0cb6d-50ee-4ce5-acb0-bbf5eb95ca1e-sock
+VSCODE_IPC_HOOK_EXTHOST = \\.\pipe\vscode-ipc-c10e95f8-ef68-474b-b73a-9c2d9da913dd-sock
 # environment
 VSCODE_CWD = E:\Documents\GitHub\danga\backend
 # environment
@@ -37,7 +37,7 @@ MAKE_COMMAND := C:/ProgramData/chocolatey/lib/make/tools/install/bin/make.exe
 # automatic
 @D = $(patsubst %/,%,$(patsubst %\,%,$(dir $@)))
 # environment
-CHROME_CRASHPAD_PIPE_NAME = \\.\pipe\crashpad_3248_KVIWUDUYGGCXHUXO
+CHROME_CRASHPAD_PIPE_NAME = \\.\pipe\crashpad_29352_FGRFPSXNTVXWXZFT
 # environment
 VSCODE_HANDLES_UNCAUGHT_ERRORS = true
 # default
@@ -91,7 +91,7 @@ MAKEFILE_LIST := makefile
 # environment
 VSCODE_VERBOSE_LOGGING = true
 # environment
-VSCODE_PID = 3248
+VSCODE_PID = 29352
 # automatic
 ?D = $(patsubst %/,%,$(patsubst %\,%,$(dir $?)))
 # automatic
@@ -211,9 +211,9 @@ PROCESSOR_IDENTIFIER = AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD
 
 # Directories
 
-# . (key e:/Documents/GitHub/danga/backend, mtime 1654987685): 14 files, no impossibilities.
+# . (key e:/Documents/GitHub/danga/backend, mtime 1655012096): 13 files, no impossibilities.
 
-# 14 files, no impossibilities in 1 directories.
+# 13 files, no impossibilities in 1 directories.
 
 # Implicit Rules
 
@@ -237,8 +237,7 @@ docker:
 # Not a target:
 all:
 #  Command line target.
-#  Implicit rule search has been 
- done.
+#  Implicit rule search has been done.
 #  File does not exist.
 #  File has not been updated.
 
@@ -252,7 +251,7 @@ docker-dev:
 # Not a target:
 makefile:
 #  Implicit rule search has been done.
-#  Last modified 2022-03-30 00:02:55
+#  Last modified 2022-06-12 01:34:56
 #  File has been updated.
 #  Successfully updated.
 
@@ -272,12 +271,13 @@ docker-dev2:
 
 # No general ('VPATH' variable) search path.
 
-# strcache buffers: 1 (0) / strings = 20 / storage = 211 B / avg = 10 B
-# current buf: size = 8174 B / used = 211 B / count = 20 / avg = 10 B
+# strcache buffers: 1 (0) / strings = 19 / storage = 198 B / avg = 10 B
+# current buf: size = 
+ 8174 B / used = 198 B / count = 19 / avg = 10 B
 
-# strcache performance: lookups = 27 / hit rate = 25%
+# strcache performance: lookups = 26 / hit rate = 26%
 # hash-table stats:
-# Load=20/8192=0%, Rehash=0, Collisions=0/27=0%
-# Finished Make data base on Sat Jun 11 23:49:21 2022
+# Load=19/8192=0%, Rehash=0, Collisions=0/26=0%
+# Finished Make data base on Sun Jun 12 01:55:56 2022
 
  
