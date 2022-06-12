@@ -16,7 +16,7 @@ const browserOptions = {
 
 module.exports = class extends Source {
   constructor() {
-    super();
+    super("MangaLife");
   }
 
   async fetchTitles() {
@@ -99,22 +99,33 @@ module.exports = class extends Source {
     return chapters;
   }
 
-  async fetchPages(chapter) {
-    const browser = await puppeteer.launch(browserOptions);
+  async fetchPages() {
+    var chapter = {
+      url: "https://manga4life.com/read-online/Killstagram-chapter-1.html",
+      title: "Chapter 1",
+    };
+    const browser = await puppeteer.launch({ headless: false });
     const [page] = await browser.pages();
-    await page.goto(chapter.url, { waitUntil: "networkidle0" });
+    console.log("loading page...");
+    await page.goto(chapter.url, { waitUntil: "networkidle0", timeout: 0 });
+    console.log("page loaded");
     const imageUrls = await page.evaluate(() =>
-      [...document.querySelectorAll("div.ImageGallery div[ng-repeat] img")].map((elem) => elem.src)
+      [...document.querySelectorAll("div.ImageGallery div[ng-repeat] img")].map((elem) => {
+        console.log(elem);
+      })
     );
-    await browser.close();
 
+    console.log("page parsed");
     const pages = [];
-    for (let i = 0; i < imageUrls.length; i++) {
-      const url = imageUrls[i];
-      const extension = url.split(/[#?]/)[0].split(".").pop().trim();
-      const filename = sanitize(`${i + 1}.${extension}`);
-      pages.push(new Page(url, filename));
-    }
+    // for (let i = 0; i < imageUrls.length; i++) {
+    //   const url = imageUrls[i];
+    //   const extension = url.split(/[#?]/)[0].split(".").pop().trim();
+    //   const filename = `${i + 1}.${extension}`;
+    //   let page = new Page(url, filename, i + 1, chapter.title);
+    //   console.log(page);
+    //   pages.push(page);
+    // }
+    await browser.close();
     return pages;
   }
 };

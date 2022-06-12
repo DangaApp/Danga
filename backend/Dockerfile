@@ -37,7 +37,7 @@ WORKDIR /usr/src/app
 
 COPY package*.json .
 
-RUN npm install-clean
+RUN npm install
 
 RUN chmod -R o+rwx node_modules/puppeteer/.local-chromium
 
@@ -45,5 +45,5 @@ COPY . .
 
 EXPOSE 5000
 
-CMD ["node", "server.js"]
-# ENTRYPOINT ["tail", "-f", "/dev/null"]
+# CMD ["node", "server.js"]
+ENTRYPOINT ["tail", "-f", "/dev/null"]

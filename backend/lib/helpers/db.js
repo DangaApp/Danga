@@ -2,7 +2,7 @@ const { MongoClient } = require("mongodb");
 
 module.exports = class {
   constructor() {
-    this.mongoUrl = process.env.ME_CONFIG_MONGODB_URL;
+    this.mongoUrl = process.env.ME_CONFIG_MONGODB_URL || "mongodb://root:pass@127.0.0.1:27017/";
     this.client = new MongoClient(this.mongoUrl);
 
     // Database name

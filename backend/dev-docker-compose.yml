@@ -33,5 +33,7 @@ services:
       ME_CONFIG_MONGODB_ADMINUSERNAME: root
       ME_CONFIG_MONGODB_ADMINPASSWORD: pass
       ME_CONFIG_MONGODB_URL: mongodb://root:pass@mongo:27017/
+    volumes:
+      - "E:/Documents/GitHub/danga/backend:/usr/src/app"
 volumes:
   mongoData:
