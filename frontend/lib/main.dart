@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import './screens/library_page/library_page.dart';
+import './screens/downloads_page/downloads_page.dart';
 import './screens/settings_page/settings_page.dart';
+import 'widgets/sideLayout.dart';
 
 void main() {
   runApp(const MyApp());
@@ -40,31 +42,13 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.title),
-        actions: [
-          TextButton(
-            onPressed: () {
-              changePage(const LibraryPage());
-            },
-            child: const Text(
-              "Library",
-              style: TextStyle(color: Colors.white),
-            ),
-          ),
-          TextButton(
-            onPressed: () {
-              changePage(const SettingsPage());
-            },
-            child: const Text(
-              "Settings",
-              style: TextStyle(color: Colors.white),
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.only(right: 100),
-          ),
+      ),
+      body: Row(
+        children: [
+          SideLayout(),
+          Expanded(flex: 8, child: currentPage),
         ],
       ),
-      body: currentPage,
     );
   }
 

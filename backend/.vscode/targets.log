@@ -8,7 +8,7 @@ make: *** No rule to make target 'all'.  Stop.
 # This is free software: you are free to change and redistribute it.
 # There is NO WARRANTY, to the extent permitted by law.
 
-# Make data base, printed on Sun Jun 12 01:55:56 2022
+# Make data base, printed on Sun Jun 12 22:08:15 2022
 
 # Variables
 
@@ -21,7 +21,7 @@ USERPROFILE = C:\Users\flyer
 # environment
 LOCALAPPDATA = C:\Users\flyer\AppData\Local
 # environment
-VSCODE_IPC_HOOK_EXTHOST = \\.\pipe\vscode-ipc-c10e95f8-ef68-474b-b73a-9c2d9da913dd-sock
+VSCODE_IPC_HOOK_EXTHOST = \\.\pipe\vscode-ipc-eea792d7-05eb-413d-b0b5-7433aedfcfb7-sock
 # environment
 VSCODE_CWD = E:\Documents\GitHub\danga\backend
 # environment
@@ -37,7 +37,7 @@ MAKE_COMMAND := C:/ProgramData/chocolatey/lib/make/tools/install/bin/make.exe
 # automatic
 @D = $(patsubst %/,%,$(patsubst %\,%,$(dir $@)))
 # environment
-CHROME_CRASHPAD_PIPE_NAME = \\.\pipe\crashpad_29352_FGRFPSXNTVXWXZFT
+CHROME_CRASHPAD_PIPE_NAME = \\.\pipe\crashpad_19340_NDVQPDMCTFUBIFCL
 # environment
 VSCODE_HANDLES_UNCAUGHT_ERRORS = true
 # default
@@ -91,7 +91,7 @@ MAKEFILE_LIST := makefile
 # environment
 VSCODE_VERBOSE_LOGGING = true
 # environment
-VSCODE_PID = 29352
+VSCODE_PID = 19340
 # automatic
 ?D = $(patsubst %/,%,$(patsubst %\,%,$(dir $?)))
 # automatic
@@ -211,9 +211,9 @@ PROCESSOR_IDENTIFIER = AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD
 
 # Directories
 
-# . (key e:/Documents/GitHub/danga/backend, mtime 1655012096): 13 files, no impossibilities.
+# . (key e:/Documents/GitHub/danga/backend, mtime 1655018845): 16 files, no impossibilities.
 
-# 13 files, no impossibilities in 1 directories.
+# 16 files, no impossibilities in 1 directories.
 
 # Implicit Rules
 
@@ -271,13 +271,13 @@ docker-dev2:
 
 # No general ('VPATH' variable) search path.
 
-# strcache buffers: 1 (0) / strings = 19 / storage = 198 B / avg = 10 B
+# strcache buffers: 1 (0) / strings = 22 / storage = 230 B / avg = 10 B
 # current buf: size = 
- 8174 B / used = 198 B / count = 19 / avg = 10 B
+ 8174 B / used = 230 B / count = 22 / avg = 10 B
 
-# strcache performance: lookups = 26 / hit rate = 26%
+# strcache performance: lookups = 29 / hit rate = 24%
 # hash-table stats:
-# Load=19/8192=0%, Rehash=0, Collisions=0/26=0%
-# Finished Make data base on Sun Jun 12 01:55:56 2022
+# Load=22/8192=0%, Rehash=0, Collisions=0/29=0%
+# Finished Make data base on Sun Jun 12 22:08:15 2022
 
  

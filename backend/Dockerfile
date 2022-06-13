@@ -45,5 +45,5 @@ COPY . .
 
 EXPOSE 5000
 
-# CMD ["node", "server.js"]
-ENTRYPOINT ["tail", "-f", "/dev/null"]
+CMD ["node", "server.js"]
+# ENTRYPOINT ["tail", "-f", "/dev/null"]

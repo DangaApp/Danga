@@ -1,9 +1,11 @@
 const https = require("https");
+const fs = require("fs");
 
 class DownloadJob {
   constructor(url, destination) {
     this.url = url;
     this.destination = destination;
+    this.complete = false;
   }
 
   start() {
@@ -11,10 +13,15 @@ class DownloadJob {
       const filePath = fs.createWriteStream(this.destination);
       res.pipe(filePath);
       filePath.on("finish", () => {
+        this.complete = true;
         filePath.close();
-        console.log(`Download Completed for ${url}`);
+        console.log(`Download Completed for ${this.url}`);
       });
     });
+  }
+
+  isComplete() {
+    return this.complete;
   }
 }
 

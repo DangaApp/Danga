@@ -1,78 +1,52 @@
-const fs = require("fs");
-const https = require("https");
-const archiver = require("archiver");
+const Logger = require("../helpers/logger");
+const Time = require("../helpers/time");
 
-module.exports = class {
-  constructor(name, url) {
-    this.name = name;
-    this.url = url;
-  }
+function Source(name, url) {
+  this.name = name;
+  this.url = url;
+  this.mangasCache = [];
+  this.timeOfLastUpdate = 0;
 
-  get name() {
-    return this.name;
-  }
+  // child functions
+  this.fetchMangas = async () => {
+    Logger.errorWithLineNum();
+  };
+  this.fetchManga = async (mangaId) => {
+    Logger.errorWithLineNum();
+  };
+  this.fetchChapters = async (mangaId) => {
+    Logger.errorWithLineNum();
+  };
+  this.fetchPages = async (chapter) => {
+    Logger.errorWithLineNum();
+  };
 
-  get name() {
-    return this.url;
-  }
+  this.clearMangasCache = () => {
+    this.mangasCache = [];
+  };
 
-  downloadPages(pages, chapter, downloadDir) {
-    const archive = archiver("zip", { zlib: { level: 9 } });
-    var outPath = `${downloadDir}/${chapter.title}.zip`;
-    const stream = fs.createWriteStream(outPath);
-    var tmpDirectory = `../../downloads/tmp/${chapter.title}`;
-    createDirectory(tmpDirectory);
-    pages.forEach((page) => {
-      downloadToPath(page.url, `${tmpDirectory}/${page.fileName}`);
-    });
-    return new Promise((resolve, reject) => {
-      archive
-        .directory(tmpDirectory, false)
-        .on("error", (err) => reject(err))
-        .pipe(stream);
-
-      stream.on("close", () => resolve(outPath));
-      archive.finalize();
-    });
-  }
-
-  downloadChapter(chapter) {
-    this.fetchPages(chapter).then((pages) => {
-      const promise = new Promise((resolve, reject) => {
-        const archive = archiver("zip", { zlib: { level: 9 } });
-        const downloadDir = "E:/Documents/GitHub/danga/backend/downloads/tmp/";
-        var outPath = `${downloadDir}/${chapter.title}.zip`;
-        const stream = fs.createWriteStream(outPath);
-        var tmpDirectory = `E:/Documents/GitHub/danga/backend/downloads/tmp/${chapter.title}`;
-        this.createDirectory(tmpDirectory);
-        pages.forEach((page) => {
-          this.downloadToPath(page.url, `${tmpDirectory}/${page.fileName}`);
-        });
-        console.log("Downloads complete!");
-        archive
-          .directory(tmpDirectory, false)
-          .on("error", (err) => reject(err))
-          .pipe(stream);
-
-        stream.on("close", () => resolve(outPath));
-        archive.finalize();
-      });
-    });
-    // return new Promise((resolve, reject) => {
-    //   archive
-    //     .directory(tmpDirectory, false)
-    //     .on("error", (err) => reject(err))
-    //     .pipe(stream);
-
-    //   stream.on("close", () => resolve(outPath));
-    //   archive.finalize();
-    // });
-    // });
-  }
-
-  createDirectory(path) {
-    if (!fs.existsSync(path)) {
-      fs.mkdirSync(path, { recursive: true });
+  this.getMangas = async (forceDownload = false) => {
+    // Force redownload the cache if the cache is older than an hour
+    let timeSinceUpdate = Time.timeSince(this.timeOfLastUpdate);
+    if (timeSinceUpdate > 3600000) {
+      forceDownload = true;
     }
-  }
-};
+    // Return the cached Mangas
+    if (this.mangasCache.length > 0 && !forceDownload) {
+      Logger.debug("Sending cached mangas");
+      return this.mangasCache;
+    }
+    Logger.debug("Downloading mangas");
+
+    // Download the manga list since the cache was empty
+    try {
+      this.mangasCache = await this.fetchMangas();
+      this.timeOfLastUpdate = Time.getCurrentTime();
+    } catch (err) {
+      Logger.error(err, "getMangas");
+    }
+    return this.mangasCache;
+  };
+}
+
+module.exports = Source;
