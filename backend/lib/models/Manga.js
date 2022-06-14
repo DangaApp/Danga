@@ -1,4 +1,4 @@
-module.exports = class {
+class Manga {
   constructor(id, url, title, details) {
     this.id = id;
     this.url = url;
@@ -6,4 +6,6 @@ module.exports = class {
     this.coverImageUrl = `https://cover.nep.li/cover/${id}.jpg`;
     this.details = details;
   }
-};
+}
+
+module.exports = Manga;
