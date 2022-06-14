@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import './screens/library_page/library_page.dart';
 import './screens/downloads_page/downloads_page.dart';
 import './screens/settings_page/settings_page.dart';
-import 'widgets/sideLayout.dart';
+import './widgets/sideLayout.dart';
 
 void main() {
   runApp(const MyApp());
