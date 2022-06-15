@@ -1,2 +1,2 @@
-# danga
+# Danga
 Manga Downloader
