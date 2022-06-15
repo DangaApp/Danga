@@ -1,3 +1,5 @@
+//TODO: Look into changing this to use a local db.  Like sqlite
+
 const { MongoClient } = require("mongodb");
 
 class Database {
