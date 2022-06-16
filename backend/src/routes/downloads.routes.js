@@ -1,11 +1,18 @@
-//TODO: Pull the logic out to the controller file
 const express = require("express");
+const downloadsController = require("../controllers/downloads.controller");
 
 const router = express.Router();
 
-router.get("/downloadQueue", async (req, res) => {
-  let queues = Engine.downloadManager.getQueues();
-  res.send(JSON.stringify({ queues: queues }));
-});
+router.get("/queue", downloadsController.getQueue);
+
+router.post("/addDownload");
+
+router.post("/removeDownload/:id");
+
+router.post("/startDownload");
+
+router.post("/stopDownload");
+
+router.post("/clearQueue");
 
 module.exports = router;
