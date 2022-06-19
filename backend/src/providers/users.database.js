@@ -14,7 +14,7 @@ const addUser = (username, hashedPassword) => {
 };
 
 const removeUser = (username) => {
-  let key = db.findKey("username", username);
+  const key = getKeyFromUsername(username);
   if (key != null) {
     db.delete(key);
     return true;
@@ -22,9 +22,13 @@ const removeUser = (username) => {
   return false;
 };
 
+const addPermission = (username, permission) => {
+  const key = getKeyFromUsername(username);
+};
+
 // Getters
 const getUser = (username) => {
-  let key = db.findKey("username", username);
+  const key = getKeyFromUsername(username);
   if (key != null) {
     return db.get(key);
   }
@@ -33,8 +37,15 @@ const getUser = (username) => {
 
 // Exists
 const isUser = (username) => {
-  let key = db.findKey("username", username);
-  return key != null;
+  const key = getKeyFromUsername(username);
+  if (key != null) {
+    return key != null;
+  }
+};
+
+// Private functions
+const getKeyFromUsername = (username) => {
+  return db.findKey("username", username);
 };
 
 module.exports = {

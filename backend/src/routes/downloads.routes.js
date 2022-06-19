@@ -1,18 +1,20 @@
 const express = require("express");
 const downloadsController = require("../controllers/downloads.controller");
 
+const authMiddle = require("../middleware/authentication.middleware");
+
 const router = express.Router();
 
-router.get("/queue", downloadsController.getQueue);
+router.get("/queue", authMiddle.authenticateToken, downloadsController.getQueue);
 
-router.post("/addDownload");
+router.post("/addDownload", authMiddle.authenticateToken);
 
-router.post("/removeDownload/:id");
+router.post("/removeDownload/:id", authMiddle.authenticateToken);
 
-router.post("/startDownload");
+router.post("/startDownload", authMiddle.authenticateToken);
 
-router.post("/stopDownload");
+router.post("/stopDownload", authMiddle.authenticateToken);
 
-router.post("/clearQueue");
+router.post("/clearQueue", authMiddle.authenticateToken);
 
 module.exports = router;
