@@ -1,24 +1,12 @@
 version: "3.9"
 services:
-  mongo:
-    image: bitnami/mongodb:latest
-    restart: always
-    environment:
-      MONGODB_ROOT_USER: root
-      MONGODB_ROOT_PASSWORD: pass
-      MONGODB_ADVERTISED_HOSTNAME: mongo
-      MONGODB_DATABASE: danga
-    ports:
-      - 27017:27017
-    volumes:
-      - mongoData:/bitnami/mongodb:rw
   server:
     build: .
-    depends_on:
-      - mongo
     environment:
-      ME_CONFIG_MONGODB_ADMINUSERNAME: root
-      ME_CONFIG_MONGODB_ADMINPASSWORD: passes
-      ME_CONFIG_MONGODB_URL: mongodb://root:pass@mongo:27017/
+      ACESS_TOKEN_SECRET: "4604b7f0201ad0cce0064fc3c73daade95d026891e9639a5086a04dc3fd5ee119d660e6c8070ce11b06f1463e8e2ca1037e129367a16a5d53d6830c9d9ad3f73"
+      REFRESH_TOKEN_SECRET: "32772f0b3922cf7d3cc85ef33e630ada8319edee87806eb657ef6ebc3a1a4e8f25f7f30e904ac0041f1070f40bc4fc5e193c89907bdad061e67e1b41ad96016a"
+    volumes:
+      - dbData:/usr/src/app/data
+      - "E:/Downloads/DANGA/downloads:/downloads"
 volumes:
-  mongoData:
+  dbData:

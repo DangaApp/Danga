@@ -1,30 +1,22 @@
 const Version = require("../utils/version");
 
-var version = new Version();
-
 const getVersion = (req, res) => {
-  let version = version.getCurrentVersion();
+  let version = Version.getCurrentVersion();
   res.send(JSON.stringify({ version: version }));
 };
 
 const getAvailableBackendVersion = (req, res) => {
-  let newVersion = version.checkAvailableBackendVersion();
+  let newVersion = Version.checkAvailableBackendVersion();
   res.send(JSON.stringify({ newBackendVersion: newVersion }));
 };
 
 const getAvailableFrontendVersion = (req, res) => {
-  let newVersion = version.checkAvailableFrontendVersion();
+  let newVersion = Version.checkAvailableFrontendVersion();
   res.send(JSON.stringify({ newFrontendVersion: newVersion }));
-};
-
-const getInstallType = (req, res) => {
-  let installType = version.getInstallType();
-  res.send(JSON.stringify({ installType: installType }));
 };
 
 module.exports = {
   getVersion,
   getAvailableFrontendVersion,
   getAvailableBackendVersion,
-  getInstallType,
 };

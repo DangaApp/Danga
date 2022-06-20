@@ -8,17 +8,18 @@ const jwtConfig = require("../config/authentication.config.json");
 const login = async (req, res) => {
   const username = req.body.username;
   const plainPassword = req.body.password;
-  const hashedPassword = await bcrypt.hash(plainPassword, 10);
 
   const user = usersDB.getUser(username);
   if (user == null) {
-    res.status(403).send();
-    return;
+    return res.status(400).send("User/Password incorrect");
   }
 
-  if (user.hashedPassword != hashedPassword) {
-    res.status(403).send();
-    return;
+  try {
+    if (!(await bcrypt.compare(plainPassword, user.hashedPassword))) {
+      return res.status(400).send("User/Password incorrect");
+    }
+  } catch {
+    return res.sendStatus(500);
   }
 
   const accessToken = jwt.sign(user, jwtConfig.ACCESS_TOKEN_SECRET);
@@ -28,18 +29,20 @@ const login = async (req, res) => {
 
 const logout = (req, res) => {};
 
-const signup = (req, res) => {
+const signup = async (req, res) => {
   const username = req.body.username;
-  if (db.isUser(username)) {
+  console.log(`New User: ${username}`);
+  if (usersDB.isUser(username)) {
     res.status(400).send("User already exists");
     return;
   }
   const plainPassword = req.body.password;
-  
+  console.log(`New password: ${plainPassword}`);
+
   const hashedPassword = await bcrypt.hash(plainPassword, 10);
 
-  db.addUser(username, hashedPassword);
-  res.status(200).send();
+  usersDB.addUser(username, hashedPassword, [jwtConfig.ROLES.USER]);
+  res.status(200).send("Account Created");
 };
 
 module.exports = {

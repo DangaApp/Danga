@@ -7,7 +7,7 @@ const User = require("../models/User");
 // Setters
 const addUser = (username, hashedPassword) => {
   if (!isUser(username)) {
-    db.set(db.autoum, new User(username, hashedPassword));
+    db.set(db.autonum, new User(username, hashedPassword));
     return true;
   }
   return false;

@@ -3,16 +3,15 @@ const jwt = require("jsonwebtoken");
 const authConfig = require("../config/authentication.config.json");
 
 const authenticateToken = (req, res, next) => {
-  const authHeader = req.headers["authorization"];
-  const token = authheader && authHeader.split(" ")[1];
+  const token = req.header("Authorization");
 
   if (token == null) {
-    return res.sendStatus(401);
+    return res.status(401).send("Access Denied");
   }
 
   jwt.verify(token, authConfig.ACCESS_TOKEN_SECRET, (err, user) => {
     if (err) {
-      return res.sendStatus(403);
+      return res.status(400).send("Invalid token");
     }
 
     req.user = user;
@@ -20,6 +19,25 @@ const authenticateToken = (req, res, next) => {
   });
 };
 
+const verifyPerms = (...allowedPerms) => {
+  return (req, res, next) => {
+    const permsArray = [...allowedPerms];
+    const token = req.header("Authorization");
+
+    const user = jwt.decode(token);
+    const userPerms = user.permissions;
+
+    for (let i = 0; i <= permsArray.length; i++) {
+      if (!userPerms.includes(permsArray[i])) {
+        return res.status(401).send("Access Denied");
+      }
+    }
+
+    next();
+  };
+};
+
 module.exports = {
   authenticateToken,
+  verifyPerms,
 };

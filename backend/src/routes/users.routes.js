@@ -6,8 +6,8 @@ const userController = require("../controllers/users.controller");
 
 router.post("/login", userController.login);
 
-router.post("/logout");
+router.post("/logout", userController.logout);
 
-router.post("/signup");
+router.post("/signup", userController.signup);
 
 module.exports = router;

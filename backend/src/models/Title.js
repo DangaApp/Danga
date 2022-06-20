@@ -1,5 +1,3 @@
-const Poster = require("./Poster");
-
 class Title {
   constructor(title, id) {
     this.id = id;

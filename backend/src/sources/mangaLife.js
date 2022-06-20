@@ -11,7 +11,7 @@ const Manga = require("../models/Manga");
 const Chapter = require("../models/Chapter");
 const Page = require("../models/Page");
 
-const Sleep = require("../helpers/sleep");
+const Sleep = require("../utils/sleep");
 
 const browserOptions = {
   headless: true,

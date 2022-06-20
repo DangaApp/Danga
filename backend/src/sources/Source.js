@@ -1,5 +1,5 @@
-const Logger = require("../helpers/logger");
-const Time = require("../helpers/time");
+const Logger = require("../utils/logger");
+const Time = require("../utils/time");
 
 function Source(name, url) {
   this.name = name;
