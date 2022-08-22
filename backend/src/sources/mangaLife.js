@@ -8,7 +8,7 @@ const { JSDOM } = require("jsdom");
 const Source = require("./Source");
 const Title = require("../models/Title");
 const Manga = require("../models/Manga");
-const Chapter = require("../models/Chapter");
+const Chapter = require("../models/mangas/Chapter");
 const Page = require("../models/Page");
 
 const Sleep = require("../utils/sleep");

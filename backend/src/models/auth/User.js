@@ -1,4 +1,4 @@
-const authConfig = require("../config/authentication.config.json");
+const authConfig = require("../../config/authentication.config.json");
 
 class User {
   constructor(username, hashedPassword, permissions = []) {

@@ -24,7 +24,7 @@ const verifyPerms = (...allowedPerms) => {
     const permsArray = [...allowedPerms];
     const token = req.header("Authorization");
 
-    const user = jwt.decode(token);
+    const user = jwt.decode(token, authConfig.ACCESS_TOKEN_SECRET);
     const userPerms = user.permissions;
 
     for (let i = 0; i <= permsArray.length; i++) {
