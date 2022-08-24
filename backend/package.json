@@ -6,7 +6,7 @@
   "scripts": {
     "startDev": "nodemon server.js",
     "installDev": "npm install --only=dev",
-    "lint": "eslint -f unix \"src/**/*.{ts,tsx}\""
+    "docs": "npx typedoc"
   },
   "author": "Matt Strenk",
   "license": "MIT",

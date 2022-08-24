@@ -104,4 +104,8 @@
     "./node_modules",
     "./data"
   ],
+  "typedocOptions": {
+    "entryPoints": ["src/server.ts"],
+    "out": "../docs"
+  }
 }
