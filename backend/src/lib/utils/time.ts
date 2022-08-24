@@ -1,10 +1,10 @@
-const Time = {
-  getCurrentTime() {
+export abstract class Time {
+  static getCurrentTime(): Date {
     let timeElapsed = Date.now();
     return new Date(timeElapsed);
-  },
+  }
 
-  getFormattedDate() {
+  static getFormattedDate(): string {
     let time = this.getCurrentTime();
     let month = time.getMonth() + 1;
     let day = time.getDate();
@@ -15,23 +15,21 @@ const Time = {
     let second = this.prefixZero(time.getSeconds());
     let millisecond = time.getMilliseconds();
     return `${month}/${day}/${year} ${hour}:${minute}:${second}.${millisecond}`;
-  },
+  }
 
-  prefixZero(number) {
+  static prefixZero(number: number): number | string {
     if (number < 10) {
       return `0${number}`;
     }
     return number;
-  },
+  }
 
-  timeSince(time) {
-    let currTime = this.getCurrentTime();
+  static timeSince(time: number): number {
+    let currTime = this.getCurrentTime().getTime();
     let diff = currTime - time;
     if (diff < 0) {
       console.error("Given time is after the current time");
     }
     return diff;
-  },
-};
-
-module.exports = Time;
+  }
+}

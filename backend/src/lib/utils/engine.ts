@@ -1,8 +1,8 @@
-const fs = require("fs");
-const archiver = require("archiver");
+import * as fs from "fs";
+import * as archiver from "archiver";
 
 // Sources
-const MangaLife = require("../sources/mangaLife");
+import { MangaLife } from "../sources/mangaLife";
 
 const DownloadManager = require("./downloader/downloadManager");
 const Sleep = require("./sleep");

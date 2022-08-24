@@ -1,22 +1,18 @@
-const Version = require("../utils/version");
+import { Response, Request } from "express";
 
-const getVersion = (req, res) => {
+import * as Version from "../utils/version";
+
+export const getVersion = (req: Request, res: Response): void => {
   let version = Version.getCurrentVersion();
   res.send(JSON.stringify({ version: version }));
 };
 
-const getAvailableBackendVersion = (req, res) => {
+export const getAvailableBackendVersion = (req: Request, res: Response): void => {
   let newVersion = Version.checkAvailableBackendVersion();
   res.send(JSON.stringify({ newBackendVersion: newVersion }));
 };
 
-const getAvailableFrontendVersion = (req, res) => {
+export const getAvailableFrontendVersion = (req: Request, res: Response): void => {
   let newVersion = Version.checkAvailableFrontendVersion();
   res.send(JSON.stringify({ newFrontendVersion: newVersion }));
-};
-
-module.exports = {
-  getVersion,
-  getAvailableFrontendVersion,
-  getAvailableBackendVersion,
 };
