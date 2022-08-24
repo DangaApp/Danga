@@ -1,20 +1,18 @@
-"use strict";
-
 // External Libraries
-const express = require("express");
-const bodyParser = require("body-parser");
+import express from "express";
+import bodyParser from "body-parser";
 
 // Configs
-const expressConfig = require("./src/config/express.config.json");
+import * as expressConfig from "./lib/config/express.config.json";
 
 // Routes
-const adminRouter = require("./src/routes/admin.routes");
-const mangaRouter = require("./src/routes/manga.routes");
-const downloadsRouter = require("./src/routes/downloads.routes");
-const usersRouter = require("./src/routes/users.routes");
+const adminRouter = require("./lib/routes/admin.routes");
+const mangaRouter = require("./lib/routes/manga.routes");
+const downloadsRouter = require("./lib/routes/downloads.routes");
+const usersRouter = require("./lib/routes/users.routes");
 
 // Middleware
-const authMiddleware = require("./src/middleware/authentication.middleware");
+const authMiddleware = require("./lib/middleware/authentication.middleware");
 
 // Express Config
 const app = express();
