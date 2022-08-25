@@ -1,11 +1,10 @@
-const express = require("express");
-const mangaController = require("../controllers/manga.controller");
+import express from "express";
 
-const authMiddle = require("../middleware/authentication.middleware");
+import * as mangaController from "../controllers/manga.controller";
+import * as authMiddle from "../middleware/authentication.middleware";
+import * as authConfig from "../config/authentication.config.json";
 
-const authConfig = require("../config/authentication.config.json");
-
-const router = express.Router();
+export const router = express.Router();
 
 router.get("/sources", authMiddle.verifyPerms(authConfig.ROLES.USER), mangaController.getSources);
 
@@ -20,5 +19,3 @@ router.post(
   authMiddle.verifyPerms(authConfig.ROLES.USER),
   mangaController.getPages
 );
-
-module.exports = router;

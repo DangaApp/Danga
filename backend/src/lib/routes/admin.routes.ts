@@ -1,15 +1,13 @@
-const express = require("express");
-const adminController = require("../controllers/admin.controller");
-const authMiddle = require("../middleware/authentication.middleware");
+import express from "express";
 
-const authConfig = require("../config/authentication.config.json");
+import * as authMiddle from "../middleware/authentication.middleware";
+import * as adminController from "../controllers/admin.controller";
+import * as authConfig from "../config/authentication.config.json";
 
-const router = express.Router();
+export const router = express.Router();
 
 router.get("/backendVersion", authMiddle.verifyPerms(authConfig.ROLES.ADMIN), adminController.getVersion);
 
 router.get("/availableBackend", authMiddle.verifyPerms(authConfig.ROLES.ADMIN), adminController.getAvailableBackendVersion);
 
 router.get("/availableFrontend", authMiddle.verifyPerms(authConfig.ROLES.ADMIN), adminController.getAvailableFrontendVersion);
-
-module.exports = router;

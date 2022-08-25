@@ -1,11 +1,11 @@
-const jwt = require("jsonwebtoken");
-const bcrypt = require("bcrypt");
+import { Response, Request } from "express";
+import jwt from "jsonwebtoken";
+import bcrypt from "bcrypt";
 
-const usersDB = require("../providers/users.database");
+import * as usersDB from "../providers/users.database";
+import * as jwtConfig from "../config/authentication.config.json";
 
-const jwtConfig = require("../config/authentication.config.json");
-
-const login = async (req, res) => {
+export const login = async (req: Request, res: Response) => {
   const username = req.body.username;
   const plainPassword = req.body.password;
 
@@ -27,9 +27,9 @@ const login = async (req, res) => {
   return;
 };
 
-const logout = (req, res) => {};
+export const logout = (req: Request, res: Response) => {};
 
-const signup = async (req, res) => {
+export const signup = async (req: Request, res: Response) => {
   const username = req.body.username;
   console.log(`New User: ${username}`);
   if (usersDB.isUser(username)) {
@@ -43,10 +43,4 @@ const signup = async (req, res) => {
 
   usersDB.addUser(username, hashedPassword, [jwtConfig.ROLES.USER]);
   res.status(200).send("Account Created");
-};
-
-module.exports = {
-  login,
-  logout,
-  signup,
 };

@@ -1,27 +1,29 @@
+import { Response, Request } from "express";
+
 const Engine = require("../utils/engine");
 
-const getSources = (req, res) => {
-  (req, res) => {
+export const getSources = (req: Request, res: Response) => {
+  (req: Request, res: Response) => {
     res.send(JSON.stringify({ sources: Engine.getSourceNamesAndUrls() }));
   };
 };
 
-const getMangas = async (req, res) => {
+export const getMangas = async (req: Request, res: Response) => {
   let titles = await Engine.getMangas(req.params.source);
   res.send(JSON.stringify({ mangas: titles }));
 };
 
-const getManga = async (req, res) => {
+export const getManga = async (req: Request, res: Response) => {
   let manga = await Engine.getManga(req.params.source, req.params.mangaId);
   res.send(manga);
 };
 
-const getChapters = async (req, res) => {
+export const getChapters = async (req: Request, res: Response) => {
   let chapters = await Engine.getChapters(req.params.source, req.params.mangaId);
   res.send(chapters);
 };
 
-const getPages = async (req, res) => {
+export const getPages = async (req: Request, res: Response) => {
   let chapters = req.body.chapters;
   if (Array.isArray(chapters)) {
     for (let i = 0; i < chapters.length; i++) {
@@ -33,12 +35,4 @@ const getPages = async (req, res) => {
     console.error(req.body);
     res.status(400).send("Chapters must be an array.");
   }
-};
-
-module.exports = {
-  getSources,
-  getMangas,
-  getManga,
-  getChapters,
-  getPages,
 };

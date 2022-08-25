@@ -1,12 +1,14 @@
 import * as fs from "fs";
 import * as archiver from "archiver";
 
+// TODO: Convert the rest of the file to TS.  Possibly split this file into smaller files
+
 // Sources
 import { MangaLife } from "../sources/mangaLife";
 
-const DownloadManager = require("./downloader/downloadManager");
-const Sleep = require("./sleep");
-const Logger = require("./logger");
+import { DownloadManager } from "./downloader/downloadManager";
+import { Sleep } from "./sleep";
+import { Logger } from "./logger";
 
 const Engine = {
   downloadManager: new DownloadManager(),

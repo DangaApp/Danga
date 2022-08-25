@@ -1,5 +1,3 @@
-import * as fs from "fs";
-
 import * as version from "../config/version.config.json";
 
 export const getCurrentVersion = (): string => {

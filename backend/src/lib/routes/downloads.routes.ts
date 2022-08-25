@@ -1,11 +1,10 @@
-const express = require("express");
-const downloadsController = require("../controllers/downloads.controller");
+import express from "express";
 
-const authMiddle = require("../middleware/authentication.middleware");
+import * as downloadsController from "../controllers/downloads.controller";
+import * as authMiddle from "../middleware/authentication.middleware";
+import * as authConfig from "../config/authentication.config.json";
 
-const authConfig = require("../config/authentication.config.json");
-
-const router = express.Router();
+export const router = express.Router();
 
 router.get("/queue", authMiddle.verifyPerms(authConfig.ROLES.USER), downloadsController.getQueue);
 
@@ -18,5 +17,3 @@ router.post("/startDownload", authMiddle.verifyPerms(authConfig.ROLES.USER));
 router.post("/stopDownload", authMiddle.verifyPerms(authConfig.ROLES.USER));
 
 router.post("/clearQueue", authMiddle.verifyPerms(authConfig.ROLES.USER));
-
-module.exports = router;

@@ -1,0 +1,107 @@
+import { PageQueue } from "./PageQueue";
+import { DownloadJob } from "./DownloadJob";
+import { DownloadError } from "./DownloadError";
+import { Logger } from "../logger";
+
+export class DownloadManager {
+  private queues: Array<PageQueue> = [];
+  private errors: Array<DownloadError> = [];
+
+  private downloadActive = false;
+
+  startDownload(): void {
+    this.downloadActive = true;
+    this.download();
+  }
+
+  stopDownload(): void {}
+
+  isDownloading(): boolean {
+    return this.downloadActive;
+  }
+
+  get Queues() {
+    return this.queues;
+  }
+
+  get Errors() {
+    return this.errors;
+  }
+
+  createQueue(name: string): PageQueue {
+    // Check if the name already exists
+    let filtered = this.queues.filter((value) => value.Name == name);
+    if (filtered.length == 0) {
+      let newQueue = new PageQueue(name);
+      this.queues.push(newQueue);
+      return newQueue;
+    }
+    throw new Error(`Failed to create a new queue with the name: ${name}`);
+  }
+
+  deleteQueue(name: string): boolean {
+    let newQueues = this.queues.filter((value) => value.Name != name);
+    if (newQueues == this.queues) {
+      return false;
+    }
+    this.queues = newQueues;
+    return true;
+  }
+
+  getQueue(name: string): PageQueue {
+    let filtered = this.queues.filter((value) => value.Name == name);
+    if (filtered.length == 1) {
+      return filtered[0];
+    }
+    throw new Error(`There is no queue with the name ${name}`);
+  }
+
+  clearQueue(name: string): void {
+    let queue = this.getQueue(name);
+    queue?.clear();
+  }
+
+  addJob(name: string, url: string, downloadDestination: string): void {
+    let queue = this.getQueue(name);
+    if (queue == null) {
+      queue = this.createQueue(name);
+    }
+
+    queue.add(name, url, downloadDestination);
+
+    if (!this.downloadActive) {
+      this.startDownload();
+    }
+  }
+
+  removeJob(name: string): void {
+    let queue = this.getQueue(name);
+    queue.removeByName(name);
+  }
+
+  isPageQueueComplete(name: string): boolean {
+    let queue = this.getQueue(name);
+    return queue?.allComplete();
+  }
+
+  private async download(): Promise<void> {
+    // Loop through all of the queues
+    for (let i = 0; i < this.queues.length; i++) {
+      let queue: Array<DownloadJob> = this.queues[i].Queue;
+      let queueName: string = this.queues[i].Name;
+      while (queue.length > 0 && this.downloadActive) {
+        try {
+          await queue[0].start();
+        } catch (error) {
+          if (error instanceof DownloadError) {
+            error.Name = queueName;
+            this.errors.push(error);
+          }
+          Logger.error(error, "DownloadManager");
+        }
+      }
+    }
+
+    this.downloadActive = false;
+  }
+}

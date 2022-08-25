@@ -1,3 +1,6 @@
+// TODO: Convert to TS
+// TODO: Look into possibly switching to mongo or another database
+
 const Enmap = require("enmap");
 
 const db = new Enmap({
