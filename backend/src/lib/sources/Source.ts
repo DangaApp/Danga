@@ -10,7 +10,7 @@ export abstract class Source {
   private mangasCache: Array<Title> = [];
   private timeOfLastUpdate: number = 0;
 
-  constructor(public name: string, public url: string) {}
+  constructor(private name: string, private url: string) {}
 
   abstract fetchTitles(): Promise<Array<Title>>;
 
@@ -45,5 +45,13 @@ export abstract class Source {
       Logger.error(err, "getMangas");
     }
     return this.mangasCache;
+  }
+
+  get Name() {
+    return this.name;
+  }
+
+  get Url() {
+    return this.url;
   }
 }

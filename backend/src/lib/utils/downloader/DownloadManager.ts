@@ -4,10 +4,22 @@ import { DownloadError } from "./DownloadError";
 import { Logger } from "../logger";
 
 export class DownloadManager {
+  private static instance: DownloadManager;
+
   private queues: Array<PageQueue> = [];
   private errors: Array<DownloadError> = [];
 
   private downloadActive = false;
+
+  private constructor() {}
+
+  static getInstance(): DownloadManager {
+    if (!DownloadManager.instance) {
+      DownloadManager.instance = new DownloadManager();
+    }
+
+    return DownloadManager.instance;
+  }
 
   startDownload(): void {
     this.downloadActive = true;

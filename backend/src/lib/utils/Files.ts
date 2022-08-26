@@ -1,7 +1,7 @@
-import { Logger } from "../logger";
-
 import fs from "fs";
 import archiver from "archiver";
+
+import { Logger } from "./logger";
 
 // TODO: Fill out methods
 export abstract class Files {
