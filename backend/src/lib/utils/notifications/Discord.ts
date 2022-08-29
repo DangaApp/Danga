@@ -1,12 +1,19 @@
 import { Field } from "../../models/notifcation/Field";
 import { Notification } from "./Notification";
-import * as settingsDB from "../../providers/settings.database";
+import * as settingsDB from "../../providers/settings.database1";
 
 import { Webhook } from "discord-webhook-node";
 
 export class Discord extends Notification {
-  constructor() {
+  username: string = "";
+  webhook: string = "";
+  avatarURL: string = "";
+
+  constructor(info: any) {
     super("Discord");
+    this.username = info?.username ?? "Danga";
+    this.webhook = info?.webhook || "";
+    this.avatarURL = info?.avatarURL || "";
   }
 
   sendNotification(message: string): void {

@@ -3,7 +3,7 @@ import { Field } from "../../models/notifcation/Field";
 export abstract class Notification {
   enabled: boolean = false;
 
-  constructor(public name: string) {}
+  constructor(public type: string) {}
 
   abstract sendNotification(message: string): void;
 

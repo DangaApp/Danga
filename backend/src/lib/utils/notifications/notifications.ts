@@ -11,3 +11,7 @@ export const getTypeFromName = (name: string) => {
 interface NotifcationTypes {
   [types: string]: Object;
 }
+
+export enum NOTIFICATION_TYPE {
+  DISCORD = "discord",
+}

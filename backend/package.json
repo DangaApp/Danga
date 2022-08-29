@@ -2,11 +2,12 @@
   "name": "danga",
   "version": "1.0.0",
   "description": "Manga Downloader",
-  "main": "src/server.js",
+  "main": "dist/server.js",
   "scripts": {
-    "startDev": "nodemon server.js",
+    "startDev": "nodemon dist/server.js",
     "installDev": "npm install --only=dev",
-    "docs": "npx typedoc"
+    "docs": "npx typedoc",
+    "run": "ts-node ./src/server.ts"
   },
   "author": "Matt Strenk",
   "license": "MIT",
@@ -17,10 +18,10 @@
     "bcrypt": "^5.0.1",
     "body-parser": "^1.20.0",
     "discord-webhook-node": "^1.1.8",
-    "enmap": "^5.9.0",
     "express": "^4.17.3",
     "jsdom": "^19.0.0",
     "jsonwebtoken": "^8.5.1",
+    "mongoose": "^6.5.3",
     "path": "^0.12.7",
     "puppeteer": "^14.3.0"
   },
