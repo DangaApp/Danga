@@ -31,21 +31,28 @@ export class MangaLife extends Source {
     super("MangaLife", "https://manga4life.com");
   }
 
-  async fetchTitles(): Promise<Title[]> {
+  async fetchTitles(): Promise<Array<Title | undefined>> {
     const browser = await puppeteer.launch(browserOptions);
     const page = await browser.newPage();
 
     await page.goto("https://manga4life.com/directory", { waitUntil: "networkidle0" });
     await page.waitForSelector("div[ng-repeat]");
     const titleAndId = await page.evaluate(() => {
-      return [...document.querySelectorAll("div[ng-repeat] a")].map((elem) => [elem.textContent, elem.href.split("/").pop()]);
+      return [...document.querySelectorAll("div[ng-repeat] a")].map((elem) => {
+        if (elem instanceof HTMLLinkElement) {
+          return [elem.textContent, elem.href.split("/").pop()];
+        }
+        return [];
+      });
     });
     await browser.close();
 
     const titles = titleAndId.map((entry) => {
       const title = entry[0];
       const id = entry[1];
-      return new Title(title, id);
+      if (title && id) {
+        return new Title(title, id);
+      }
     });
     return titles;
   }
@@ -98,9 +105,12 @@ export class MangaLife extends Source {
     const parser = new DOMParser();
     const document = parser.parseFromString(response.data, "text/xml");
     const chapters = [...document.querySelectorAll("item")].map((elem) => {
+      let url: string | undefined = "";
+      let title: string | undefined = "";
+
       if (elem) {
-        const url = elem.querySelector("link").textContent.replace(/-page-\d+/, "");
-        const title = elem.querySelector("title").textContent.split(" ").slice(-2).join(" ");
+        url = elem.querySelector("link")?.textContent?.replace(/-page-\d+/, "") ?? "";
+        title = elem.querySelector("title")?.textContent?.split(" ").slice(-2).join(" ") ?? "";
       }
       return new Chapter(url, title, mangaId);
     });
@@ -116,14 +126,19 @@ export class MangaLife extends Source {
     await Sleep.sleepMilliSec(500);
     console.log("page loaded");
     const imageUrls = await page.evaluate(() =>
-      [...document.querySelectorAll("div.ImageGallery div[ng-repeat] img")].map((elem) => elem.src)
+      [...document.querySelectorAll("div.ImageGallery div[ng-repeat] img")].map((elem) => {
+        if (elem instanceof HTMLImageElement) {
+          return elem.src;
+        }
+        return "";
+      })
     );
 
     console.log("page parsed");
     const pages = [];
     for (let i = 0; i < imageUrls.length; i++) {
-      const url = imageUrls[i];
-      const extension = url.split(/[#?]/)[0].split(".").pop().trim();
+      const url: string = imageUrls[i];
+      const extension = url?.split(/[#?]/)[0]?.split(".")?.pop()?.trim();
       const filename = `${i + 1}.${extension}`;
       let page = new Page(url, filename, i + 1, chapter.title);
       pages.push(page);

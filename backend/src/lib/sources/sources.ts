@@ -1,5 +1,5 @@
 import { Source } from "./Source";
-import { MangaLife } from "./MangaLife";
+import { MangaLife } from "./mangaLife";
 
 import { Title } from "../models/mangas/Title";
 import { Manga } from "../models/mangas/Manga";
@@ -30,7 +30,7 @@ export abstract class Sources {
     return this.sources[this.getSourceNames().indexOf(name)];
   }
 
-  static getTitles(name: string): Promise<Array<Title>> {
+  static getTitles(name: string): Promise<Array<Title | undefined>> {
     const source = this.getSourceByName(name);
     if (source) {
       return source.fetchTitles();
@@ -72,30 +72,30 @@ export abstract class Sources {
     console.log(pages.length);
     const promise = new Promise(async (resolve, reject) => {
       if (pages.length > 0) {
-        const archive = archiver("zip", { zlib: { level: 9 } });
-        const downloadDir = "/downloads/";
-        var outPath = `${downloadDir}/${chapter.title}.cbz`;
-        const stream = fs.createWriteStream(outPath);
-        var tmpDirectory = `/downloads/tmp/${chapter.mangaId}/${chapter.title}`;
-        this.createDirectory(tmpDirectory);
-        let queueName = `${chapter.mangaId}-${chapter.title}`;
-        pages.forEach((page) => {
-          this.downloadManager.addJob(queueName, page.url, `${tmpDirectory}/${page.fileName}`);
-        });
-        while (!this.downloadManager.isComplete(queueName)) {
-          // Do nothing, still downloading
-          Logger.log("Downloading...");
-          await Sleep.sleepSec(1);
-        }
-        // Download is complete
-        this.downloadManager.deleteQueue(queueName);
-        archive
-          .directory(tmpDirectory, false)
-          .on("error", (err) => reject(err))
-          .pipe(stream);
-
-        stream.on("close", () => resolve(outPath));
-        archive.finalize();
+        // TODO: Refactor
+        // const archive = archiver("zip", { zlib: { level: 9 } });
+        // const downloadDir = "/downloads/";
+        // var outPath = `${downloadDir}/${chapter.title}.cbz`;
+        // const stream = fs.createWriteStream(outPath);
+        // var tmpDirectory = `/downloads/tmp/${chapter.mangaId}/${chapter.title}`;
+        // this.createDirectory(tmpDirectory);
+        // let queueName = `${chapter.mangaId}-${chapter.title}`;
+        // pages.forEach((page) => {
+        //   this.downloadManager.addJob(queueName, page.url, `${tmpDirectory}/${page.fileName}`);
+        // });
+        // while (!this.downloadManager.isComplete(queueName)) {
+        //   // Do nothing, still downloading
+        //   Logger.log("Downloading...");
+        //   await Sleep.sleepSec(1);
+        // }
+        // // Download is complete
+        // this.downloadManager.deleteQueue(queueName);
+        // archive
+        //   .directory(tmpDirectory, false)
+        //   .on("error", (err) => reject(err))
+        //   .pipe(stream);
+        // stream.on("close", () => resolve(outPath));
+        // archive.finalize();
       } else {
         reject("No pages to download");
       }

@@ -4,9 +4,9 @@ import { User } from "../models/auth/User";
 export abstract class UserDB {
   private static db = new Enmap({ name: "users" });
 
-  static addUser(username: string, hashedPassword: string): boolean {
+  static addUser(username: string, hashedPassword: string, permissions: Array<number> = []): boolean {
     if (!this.isUser(username)) {
-      this.db.set(this.db.autonum, new User(username, hashedPassword));
+      this.db.set(this.db.autonum, new User(username, hashedPassword, permissions));
       return true;
     }
     return false;

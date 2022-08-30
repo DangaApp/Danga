@@ -1,11 +1,11 @@
-import express from "express";
+// import express from "express";
 
-import * as userController from "../controllers/users.controller";
+// import * as userController from "../controllers/users.controller";
 
-export const router = express.Router();
+// export const router = express.Router();
 
-router.post("/login", userController.login);
+// router.post("/login", userController.login);
 
-router.post("/logout", userController.logout);
+// router.post("/logout", userController.logout);
 
-router.post("/signup", userController.signup);
+// router.post("/signup", userController.signup);
