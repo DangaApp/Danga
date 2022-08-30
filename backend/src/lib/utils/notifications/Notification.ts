@@ -1,23 +1,25 @@
-import { Field } from "../../models/notifcation/Field";
+// TODO: Refactor
 
-export abstract class Notification {
-  enabled: boolean = false;
+// import { Field } from "../../models/notifications/Field";
 
-  constructor(public type: string) {}
+// export abstract class Notification {
+//   enabled: boolean = false;
 
-  abstract sendNotification(message: string): void;
+//   constructor(public type: string, public ) {}
 
-  abstract getUIFields(): Array<Field>;
+//   abstract sendNotification(message: string): void;
 
-  sendTestNotifcation(): void {
-    this.sendNotification("This is a test Danga notification!");
-  }
+//   abstract getUIFields(): Array<Field>;
 
-  set Enabled(newVal: boolean) {
-    this.enabled = newVal;
-  }
+//   sendTestNotifcation(): void {
+//     this.sendNotification("This is a test Danga notification!");
+//   }
 
-  get Enabled() {
-    return this.enabled;
-  }
-}
+//   set Enabled(newVal: boolean) {
+//     this.enabled = newVal;
+//   }
+
+//   get Enabled() {
+//     return this.enabled;
+//   }
+// }

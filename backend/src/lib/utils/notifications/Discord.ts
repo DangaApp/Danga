@@ -1,49 +1,51 @@
-import { Field } from "../../models/notifcation/Field";
-import { Notification } from "./Notification";
-import * as settingsDB from "../../providers/settings.database1";
+// TODO: Refactor
 
-import { Webhook } from "discord-webhook-node";
+// import { Field } from "../../models/notifications/Field";
+// import { Notification } from "./Notification";
+// import * as settingsDB from "../../providers/settings.database";
 
-export class Discord extends Notification {
-  username: string = "";
-  webhook: string = "";
-  avatarURL: string = "";
+// import { Webhook } from "discord-webhook-node";
 
-  constructor(info: any) {
-    super("Discord");
-    this.username = info?.username ?? "Danga";
-    this.webhook = info?.webhook || "";
-    this.avatarURL = info?.avatarURL || "";
-  }
+// export class Discord extends Notification {
+//   username: string = "";
+//   webhook: string = "";
+//   avatarURL: string = "";
 
-  sendNotification(message: string): void {
-    const discordSettings = settingsDB.getDiscordNotificationSettings();
-    const username = discordSettings.username == "" ? "Danga" : discordSettings.username;
-    const webhook = discordSettings.webhook;
-    const avatarURL = discordSettings.webhook;
+//   constructor(info: any) {
+//     super("Discord");
+//     this.username = info?.username ?? "Danga";
+//     this.webhook = info?.webhook || "";
+//     this.avatarURL = info?.avatarURL || "";
+//   }
 
-    const hook = new Webhook(webhook);
+//   sendNotification(message: string): void {
+//     const discordSettings;
+//     const username = discordSettings.username == "" ? "Danga" : discordSettings.username;
+//     const webhook = discordSettings.webhook;
+//     const avatarURL = discordSettings.webhook;
 
-    hook.setUsername(username);
-    if (avatarURL != "") {
-      hook.setAvatar(avatarURL);
-    }
+//     const hook = new Webhook(webhook);
 
-    hook.send(message);
-  }
+//     hook.setUsername(username);
+//     if (avatarURL != "") {
+//       hook.setAvatar(avatarURL);
+//     }
 
-  getUIFields(): Field[] {
-    return [
-      new Field("Name", "The name of the notifier", "", true),
-      new Field("Webhook URL", "Discord Webhook URL", "", true),
-      new Field(
-        "Username",
-        "Username that will show in Discord when the notification is sent",
-        "Danga Notifications",
-        false,
-        "Danga Notifications"
-      ),
-      new Field("Profile Picture", "The profile picture that will show in Discord when the notification is sent", ""),
-    ];
-  }
-}
+//     hook.send(message);
+//   }
+
+//   getUIFields(): Field[] {
+//     return [
+//       new Field("Name", "The name of the notifier", "", true),
+//       new Field("Webhook URL", "Discord Webhook URL", "", true),
+//       new Field(
+//         "Username",
+//         "Username that will show in Discord when the notification is sent",
+//         "Danga Notifications",
+//         false,
+//         "Danga Notifications"
+//       ),
+//       new Field("Profile Picture", "The profile picture that will show in Discord when the notification is sent", ""),
+//     ];
+//   }
+// }

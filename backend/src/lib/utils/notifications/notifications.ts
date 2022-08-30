@@ -1,17 +1,19 @@
-import { Discord } from "./Discord";
+// TODO: Refactor
 
-export const types: NotifcationTypes = {
-  discord: Discord,
-};
+// import { Discord } from "./Discord";
 
-export const getTypeFromName = (name: string) => {
-  return types[name];
-};
+// export const types: NotifcationTypes = {
+//   discord: Discord,
+// };
 
-interface NotifcationTypes {
-  [types: string]: Object;
-}
+// export const getTypeFromName = (name: string) => {
+//   return types[name];
+// };
 
-export enum NOTIFICATION_TYPE {
-  DISCORD = "discord",
-}
+// interface NotifcationTypes {
+//   [types: string]: Object;
+// }
+
+// export enum NOTIFICATION_TYPE {
+//   DISCORD = "discord",
+// }

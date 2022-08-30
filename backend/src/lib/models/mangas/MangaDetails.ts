@@ -1,4 +1,6 @@
-export class MangaDetails {
+import { IMangaDetails } from "../../interfaces/manga";
+
+export class MangaDetails implements IMangaDetails {
   constructor(
     public authors: string = "",
     public genres: string = "",
