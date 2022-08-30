@@ -4,8 +4,8 @@ import * as Version from "../utils/version";
 
 /**
  * Controller for getting the current version of the backend.
- * @param req The http request
- * @param res The http response
+ * @param req - The http request
+ * @param res - The http response
  */
 export const getVersion = (req: Request, res: Response): void => {
   let version = Version.getCurrentVersion();
@@ -14,8 +14,8 @@ export const getVersion = (req: Request, res: Response): void => {
 
 /**
  * Controller for getting the newest available backend version.
- * @param req The http request
- * @param res The http response
+ * @param req - The http request
+ * @param res - The http response
  */
 export const getAvailableBackendVersion = (req: Request, res: Response): void => {
   let newVersion = Version.checkAvailableBackendVersion();
@@ -24,8 +24,8 @@ export const getAvailableBackendVersion = (req: Request, res: Response): void =>
 
 /**
  * Controller for getting the newest available frontend version.
- * @param req The http request
- * @param res The http response
+ * @param req - The http request
+ * @param res - The http response
  */
 export const getAvailableFrontendVersion = (req: Request, res: Response): void => {
   let newVersion = Version.checkAvailableFrontendVersion();

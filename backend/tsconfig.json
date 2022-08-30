@@ -105,7 +105,5 @@
     "./data"
   ],
   "typedocOptions": {
-    "entryPoints": ["src/server.ts"],
     "out": "../docs"
-  }
 }

@@ -6,7 +6,7 @@
   "scripts": {
     "startDev": "nodemon dist/server.js",
     "installDev": "npm install --only=dev",
-    "docs": "npx typedoc",
+    "docs": "npx typedoc --entryPointStrategy expand ./src --name Danga",
     "run": "ts-node ./src/server.ts"
   },
   "author": "Matt Strenk",

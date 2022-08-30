@@ -13,7 +13,7 @@ import * as mangaRouter from "./lib/routes/manga.routes";
 // import * as userRouter from "./lib/routes/user.routes";
 
 // Middleware
-const authMiddleware = require("./lib/middleware/authentication.middleware");
+// const authMiddleware = require("./lib/middleware/authentication.middleware");
 
 // Express Config
 const app = express();
@@ -25,7 +25,7 @@ app.get("/api", (req: Request, res: Response) => res.send("The backend is online
 // app.use("/api/users", usersRouter);
 
 // Use the authentication middleware
-app.use(authMiddleware.authenticateToken);
+// app.use(authMiddleware.authenticateToken);
 
 // Express Routes that need auth
 // app.use("/api/admin", adminRouter.router);

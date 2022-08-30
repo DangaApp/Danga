@@ -9,8 +9,8 @@
 
 // /**
 //  * Controller authenticating as a user
-//  * @param req The http request
-//  * @param res The http response
+//  * @param req - The http request
+//  * @param res - The http response
 //  */
 // export const login = async (req: Request, res: Response) => {
 //   const username = req.body.username;
@@ -36,15 +36,15 @@
 
 // /**
 //  * Controller for logging out of a user.
-//  * @param req The http request
-//  * @param res The http response
+//  * @param req - The http request
+//  * @param res - The http response
 //  */
 // export const logout = (req: Request, res: Response) => {};
 
 // /**
 //  * Controller for signing up a new user.
-//  * @param req The http request
-//  * @param res The http response
+//  * @param req - The http request
+//  * @param res - The http response
 //  */
 // export const signup = async (req: Request, res: Response) => {
 //   const username = req.body.username;
