@@ -2,6 +2,8 @@
 import express from "express";
 import { Request, Response } from "express";
 import bodyParser from "body-parser";
+import * as dotenv from "dotenv";
+import path from "path";
 
 // Configs
 import * as expressConfig from "./lib/config/express.config.json";
@@ -14,6 +16,9 @@ import * as mangaRouter from "./lib/routes/manga.routes";
 
 // Middleware
 // const authMiddleware = require("./lib/middleware/authentication.middleware");
+
+// dotenv config
+dotenv.config({ path: path.resolve(process.cwd(), "src/lib/config/.env") });
 
 // Express Config
 const app = express();

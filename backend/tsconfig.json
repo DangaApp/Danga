@@ -106,4 +106,5 @@
   ],
   "typedocOptions": {
     "out": "../docs"
+  }
 }
