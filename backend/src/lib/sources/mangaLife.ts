@@ -19,8 +19,10 @@ const Sleep = require("../utils/sleep");
 const browserOptions = {
   headless: true,
   args: ["--disable-gpu", "--disable-dev-shm-usage", "--disable-setuid-sandbox", "--no-sandbox"],
+  dumpio: true,
 };
 
+// For when running in Docker container
 // const browserOptions = {
 //   headless: true,
 //   executablePath: path.normalize(path.join(__dirname, "..", "..", "chromium", "chrome.exe")),
@@ -37,23 +39,30 @@ export class MangaLife extends Source {
 
     await page.goto("https://manga4life.com/directory", { waitUntil: "networkidle0" });
     await page.waitForSelector("div[ng-repeat]");
-    const titleAndId = await page.evaluate(() => {
-      return [...document.querySelectorAll("div[ng-repeat] a")].map((elem) => {
-        if (elem instanceof HTMLLinkElement) {
-          return [elem.textContent, elem.href.split("/").pop()];
+
+    const res = await page.evaluate(() => {
+      const elements = document.querySelectorAll("div[ng-repeat] a");
+
+      const results: Array<Array<string>> = [];
+
+      for (let i = 0; i < elements.length; i++) {
+        const elem = elements.item(i);
+        if (elem instanceof HTMLAnchorElement && elem.textContent != null) {
+          if (elem.href != undefined) {
+            let title = [elem.textContent, elem.href.split("/").pop()!];
+            results.push(title);
+          }
         }
-        return [];
-      });
+      }
+      return results;
     });
+
     await browser.close();
 
-    const titles = titleAndId.map((entry) => {
-      const title = entry[0];
-      const id = entry[1];
-      if (title && id) {
-        return new Title(title, id);
-      }
+    let titles = res.map((ele) => {
+      return new Title(ele[0], ele[1]);
     });
+
     return titles;
   }
 

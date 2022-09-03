@@ -1,4 +1,5 @@
 import { DownloadJob } from "./DownloadJob";
+import { Sleep } from "../sleep";
 
 export class PageQueue {
   private queue: Array<DownloadJob> = [];
@@ -26,6 +27,17 @@ export class PageQueue {
 
   allComplete(): boolean {
     return this.queue.every((val) => val.complete == true);
+  }
+
+  waitUtilAllComplete(): Promise<void> {
+    return new Promise<void>(async (resolve, _) => {
+      while (true) {
+        if (this.allComplete()) {
+          resolve();
+        }
+        await Sleep.sleepMilliSec(500);
+      }
+    });
   }
 
   get Queue() {

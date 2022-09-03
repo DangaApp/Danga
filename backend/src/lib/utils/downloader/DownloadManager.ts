@@ -73,26 +73,26 @@ export class DownloadManager {
     queue?.clear();
   }
 
-  addJob(name: string, url: string, downloadDestination: string): void {
-    let queue = this.getQueue(name);
+  addJob(queueName: string, jobName: string, url: string, downloadDestination: string): void {
+    let queue = this.getQueue(queueName);
     if (queue == null) {
-      queue = this.createQueue(name);
+      queue = this.createQueue(queueName);
     }
 
-    queue.add(name, url, downloadDestination);
+    queue.add(jobName, url, downloadDestination);
 
     if (!this.downloadActive) {
       this.startDownload();
     }
   }
 
-  removeJob(name: string): void {
-    let queue = this.getQueue(name);
-    queue.removeByName(name);
+  removeJob(queueName: string, jobName: string): void {
+    let queue = this.getQueue(queueName);
+    queue.removeByName(jobName);
   }
 
-  isPageQueueComplete(name: string): boolean {
-    let queue = this.getQueue(name);
+  isPageQueueComplete(queueName: string): boolean {
+    let queue = this.getQueue(queueName);
     return queue?.allComplete();
   }
 
