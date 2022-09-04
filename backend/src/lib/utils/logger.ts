@@ -1,4 +1,3 @@
-// TODO: Find out why getting the logging level isnt working
 import { Time } from "./time";
 import { SettingsDB } from "../providers/settings.database";
 
@@ -13,7 +12,7 @@ enum LOG_TYPE {
 export enum LOG_LEVEL {
   ERROR,
   WARNING,
-  DEBUG,
+  INFO,
   ALL,
 }
 
@@ -38,19 +37,8 @@ export abstract class Logger {
     }
   }
 
-  static debug(msg: string | unknown, mod: string = ""): void {
-    if (this.getLoggingLevel() >= LOG_LEVEL.DEBUG) {
-      const type: LOG_TYPE = LOG_TYPE.DEBUG;
-      if (!mod) {
-        console.error(`${Time.getFormattedDate()} - ${type}(${mod}): ${msg})`);
-      } else {
-        console.error(`${Time.getFormattedDate()} -${type}: ${msg})`);
-      }
-    }
-  }
-
   static info(msg: string | unknown, mod: string = ""): void {
-    if (this.getLoggingLevel() >= LOG_LEVEL.ALL) {
+    if (this.getLoggingLevel() >= LOG_LEVEL.INFO) {
       const type: LOG_TYPE = LOG_TYPE.INFO;
       if (!mod) {
         console.error(`${Time.getFormattedDate()} - ${type}(${mod}): ${msg})`);
@@ -60,9 +48,9 @@ export abstract class Logger {
     }
   }
 
-  static log(msg: string | unknown, mod: string = ""): void {
+  static debug(msg: string | unknown, mod: string = ""): void {
     if (this.getLoggingLevel() >= LOG_LEVEL.ALL) {
-      const type: LOG_TYPE = LOG_TYPE.LOG;
+      const type: LOG_TYPE = LOG_TYPE.DEBUG;
       if (!mod) {
         console.error(`${Time.getFormattedDate()} - ${type}(${mod}): ${msg})`);
       } else {

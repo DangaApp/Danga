@@ -20,6 +20,11 @@ import * as mangaRouter from "./lib/routes/manga.routes";
 // dotenv config
 dotenv.config({ path: path.resolve(process.cwd(), "src/lib/config/.env") });
 
+// Scheduler
+import { Tasks } from "./lib/utils/scheduler/tasks";
+const tasks = Tasks.getInstance();
+tasks.createTaskJobs();
+
 // Express Config
 const app = express();
 app.use(bodyParser.json());
