@@ -1,7 +1,7 @@
-import { MangaDetails } from "./MangaDetails";
+import MangaDetails from "./MangaDetails";
 import { IManga } from "../../interfaces/manga";
 
-export class Manga implements IManga {
+export default class Manga implements IManga {
   coverImageUrl: string;
 
   constructor(public id: string, public url: string, public title: string, public details: MangaDetails) {

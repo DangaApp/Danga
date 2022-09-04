@@ -1,6 +1,6 @@
 import { Response, Request } from "express";
 
-import * as Version from "../utils/version";
+import Version from "../utils/Version";
 
 /**
  * Controller for getting the current version of the backend.

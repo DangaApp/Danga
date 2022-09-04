@@ -1,6 +1,6 @@
 import { ITitle } from "../../interfaces/manga";
 
-export class Title implements ITitle {
+export default class Title implements ITitle {
   posterUrl: string;
 
   constructor(public title: string, public id: string) {

@@ -1,4 +1,4 @@
-export abstract class Sleep {
+export default abstract class Sleep {
   private static sleep(time: number): Promise<unknown> {
     return new Promise((r) => setTimeout(r, time));
   }

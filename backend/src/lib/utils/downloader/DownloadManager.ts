@@ -1,7 +1,7 @@
 import { PageQueue } from "./PageQueue";
 import { DownloadJob } from "./DownloadJob";
 import { DownloadError } from "./DownloadError";
-import { Logger } from "../logger";
+import { Logger } from "../Logger";
 
 export class DownloadManager {
   private static instance: DownloadManager;

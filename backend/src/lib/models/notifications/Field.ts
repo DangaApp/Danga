@@ -1,4 +1,4 @@
-export class Field {
+export default class Field {
   constructor(
     public name: string,
     public description: string,

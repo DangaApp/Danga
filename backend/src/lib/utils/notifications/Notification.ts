@@ -1,6 +1,6 @@
 // TODO: Refactor
 
-// import { Field } from "../../models/notifications/Field";
+// import Field from "../../models/notifications/Field";
 
 // export abstract class Notification {
 //   enabled: boolean = false;

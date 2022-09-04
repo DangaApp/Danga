@@ -2,9 +2,9 @@ import fs from "fs";
 import archiver from "archiver";
 import path from "path";
 
-import { Logger } from "./logger";
+import { Logger } from "./Logger";
 
-export abstract class Files {
+export default abstract class Files {
   /**
    * Create a directory
    *

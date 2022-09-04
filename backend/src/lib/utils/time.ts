@@ -1,4 +1,4 @@
-export abstract class Time {
+export default abstract class Time {
   static getCurrentTime(): Date {
     let timeElapsed = Date.now();
     return new Date(timeElapsed);

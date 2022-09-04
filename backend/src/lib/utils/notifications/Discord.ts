@@ -1,6 +1,6 @@
 // TODO: Refactor
 
-// import { Field } from "../../models/notifications/Field";
+// import Field from "../../models/notifications/Field";
 // import { Notification } from "./Notification";
 // import * as settingsDB from "../../providers/settings.database";
 

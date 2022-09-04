@@ -1,5 +1,5 @@
 import { DownloadJob } from "./DownloadJob";
-import { Sleep } from "../sleep";
+import Sleep from "../Sleep";
 
 export class PageQueue {
   private queue: Array<DownloadJob> = [];

@@ -1,7 +1,7 @@
 import * as authConfig from "../../config/authentication.config.json";
 import { IUser } from "../../interfaces/db/user";
 
-export class User implements IUser {
+export default class User implements IUser {
   permissions: Array<number>;
   creationDate: number;
 

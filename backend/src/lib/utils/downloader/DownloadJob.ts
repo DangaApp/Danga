@@ -2,9 +2,9 @@ import { ClientRequest } from "http";
 import https from "https";
 import fs from "fs";
 
-import { Logger } from "../logger";
+import { Logger } from "../Logger";
 import { DownloadError } from "./DownloadError";
-import { Time } from "../time";
+import Time from "../Time";
 import path from "path";
 
 export class DownloadJob {

@@ -1,13 +1,13 @@
 import { Source } from "./Source";
 import { MangaLife } from "./mangaLife";
 
-import { Title } from "../models/mangas/Title";
-import { Manga } from "../models/mangas/Manga";
-import { Chapter } from "../models/mangas/Chapter";
-import { Page } from "../models/mangas/Page";
+import Title from "../models/mangas/Title";
+import Manga from "../models/mangas/Manga";
+import Chapter from "../models/mangas/Chapter";
+import Page from "../models/mangas/Page";
 
-import { Logger } from "../utils/logger";
-import { Files } from "../utils/Files";
+import { Logger } from "../utils/Logger";
+import Files from "../utils/Files";
 import { DownloadManager } from "../utils/downloader/DownloadManager";
 
 import path from "path";

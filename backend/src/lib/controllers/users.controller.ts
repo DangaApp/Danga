@@ -4,7 +4,7 @@
 // import jwt from "jsonwebtoken";
 // import bcrypt from "bcrypt";
 
-// import { UserDB } from "../providers/users.database";
+// import UserDB from "../providers/users.database";
 // import * as jwtConfig from "../config/authentication.config.json";
 
 // /**

@@ -1,5 +1,5 @@
-import { Time } from "./time";
-import { SettingsDB } from "../providers/settings.database";
+import Time from "./Time";
+import SettingsDB from "../providers/settings.database";
 
 enum LOG_TYPE {
   ERROR = "ERROR",

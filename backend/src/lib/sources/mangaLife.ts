@@ -8,13 +8,13 @@ import { JSDOM } from "jsdom";
 // const sanitize = require("sanitize-filename");
 
 import { Source } from "./Source";
-import { Manga } from "../models/mangas/Manga";
-import { Title } from "../models/mangas/Title";
-import { Chapter } from "../models/mangas/Chapter";
-import { Page } from "../models/mangas/Page";
-import { MangaDetails } from "../models/mangas/MangaDetails";
+import Manga from "../models/mangas/Manga";
+import Title from "../models/mangas/Title";
+import Chapter from "../models/mangas/Chapter";
+import Page from "../models/mangas/Page";
+import MangaDetails from "../models/mangas/MangaDetails";
 
-import { Sleep } from "../utils/sleep";
+import Sleep from "../utils/Sleep";
 
 const browserOptions = {
   headless: true,

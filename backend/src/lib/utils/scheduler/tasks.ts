@@ -1,7 +1,7 @@
 import schedule from "node-schedule";
 
 import { FileScannerTask } from "./tasks/fileScanner";
-import { Logger } from "../logger";
+import { Logger } from "../Logger";
 
 export class Tasks {
   static instance: Tasks;

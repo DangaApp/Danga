@@ -1,7 +1,7 @@
 import Enmap from "enmap";
-import { User } from "../models/auth/User";
+import User from "../models/auth/User";
 
-export abstract class UserDB {
+export default abstract class UserDB {
   private static db = new Enmap({ name: "users" });
 
   static addUser(username: string, hashedPassword: string, permissions: Array<number> = []): boolean {

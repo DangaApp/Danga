@@ -1,4 +1,4 @@
-export abstract class Task {
+export default abstract class Task {
   protected name: string;
   protected description: string;
   protected cron: string;

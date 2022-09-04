@@ -1,9 +1,9 @@
 import Enmap from "enmap";
 
 import { IMediaManagement, ISystem } from "../interfaces/db/settings";
-import { LOG_LEVEL } from "../utils/logger";
+import { LOG_LEVEL } from "../utils/Logger";
 
-export class SettingsDB {
+export default class SettingsDB {
   private static instance: SettingsDB;
 
   private db: Enmap;

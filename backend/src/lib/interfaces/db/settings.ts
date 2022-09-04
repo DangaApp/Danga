@@ -1,4 +1,4 @@
-import { LOG_LEVEL } from "../../utils/logger";
+import { LOG_LEVEL } from "../../utils/Logger";
 
 export interface IMediaManagement {
   saveFormat: string;

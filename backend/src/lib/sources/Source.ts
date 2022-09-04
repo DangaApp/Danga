@@ -1,10 +1,10 @@
-import { Manga } from "../models/mangas/Manga";
-import { Chapter } from "../models/mangas/Chapter";
-import { Page } from "../models/mangas/Page";
-import { Title } from "../models/mangas/Title";
+import Manga from "../models/mangas/Manga";
+import Chapter from "../models/mangas/Chapter";
+import Page from "../models/mangas/Page";
+import Title from "../models/mangas/Title";
 
-import { Logger } from "../utils/logger";
-import { Time } from "../utils/time";
+import { Logger } from "../utils/Logger";
+import Time from "../utils/Time";
 
 export abstract class Source {
   private mangasCache: Array<Title | undefined> = [];
