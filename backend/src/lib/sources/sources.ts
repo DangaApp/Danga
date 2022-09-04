@@ -69,43 +69,6 @@ export abstract class Sources {
     }
   }
 
-  // TODO: Rewrite method
-  // static async downloadChapter(name: string, chapter: Chapter) {
-  //   const pages = await this.getPages(name, chapter);
-  //   console.log(pages.length);
-  //   const promise = new Promise(async (resolve, reject) => {
-  //     if (pages.length > 0) {
-  // TODO: Refactor
-  // const archive = archiver("zip", { zlib: { level: 9 } });
-  // const downloadDir = "/downloads/";
-  // var outPath = `${downloadDir}/${chapter.title}.cbz`;
-  // const stream = fs.createWriteStream(outPath);
-  // var tmpDirectory = `/downloads/tmp/${chapter.mangaId}/${chapter.title}`;
-  // this.createDirectory(tmpDirectory);
-  // let queueName = `${chapter.mangaId}-${chapter.title}`;
-  // pages.forEach((page) => {
-  //   this.downloadManager.addJob(queueName, page.url, `${tmpDirectory}/${page.fileName}`);
-  // });
-  // while (!this.downloadManager.isComplete(queueName)) {
-  //   // Do nothing, still downloading
-  //   Logger.log("Downloading...");
-  //   await Sleep.sleepSec(1);
-  // }
-  // // Download is complete
-  // this.downloadManager.deleteQueue(queueName);
-  // archive
-  //   .directory(tmpDirectory, false)
-  //   .on("error", (err) => reject(err))
-  //   .pipe(stream);
-  // stream.on("close", () => resolve(outPath));
-  // archive.finalize();
-  //     } else {
-  //       reject("No pages to download");
-  //     }
-  //   });
-  //   return promise;
-  // }
-
   static async downloadChapter(sourceName: string, chapter: Chapter): Promise<void> {
     const pages = await this.getPages(sourceName, chapter);
     const manga = await this.getManga(sourceName, chapter.mangaId);
@@ -124,8 +87,12 @@ export abstract class Sources {
         const queueName = `${chapter.mangaId} - ${chapter.title}`;
         const queue = downloadManager.createQueue(queueName);
 
+        Logger.debug(pages.length);
+        console.log(pages.length);
+
         for (let i = 0; i < pages.length; i++) {
           let page = pages[i];
+          Logger.debug(`Adding job for page ${page.pageNumber} to queue ${queueName}`);
           downloadManager.addJob(queueName, page.pageNumber.toString(), page.url, downloadDir);
         }
 
@@ -135,7 +102,8 @@ export abstract class Sources {
         Files.createDirectory(finalArchiveDir);
         await Files.zipDirectory(downloadDir, finalArchiveDir, archiveName);
 
-        Files.deleteDirectory(downloadDir.split("/").slice(0, -1).join("/"), "Cleaning up after download");
+        // Files.deleteDirectory(downloadDir.split("/").slice(0, -1).join("/"), "Cleaning up after download");
+        resolve();
       }
     });
   }

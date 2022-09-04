@@ -14,7 +14,7 @@ import { Chapter } from "../models/mangas/Chapter";
 import { Page } from "../models/mangas/Page";
 import { MangaDetails } from "../models/mangas/MangaDetails";
 
-const Sleep = require("../utils/sleep");
+import { Sleep } from "../utils/sleep";
 
 const browserOptions = {
   headless: true,

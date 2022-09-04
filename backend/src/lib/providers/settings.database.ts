@@ -3,10 +3,13 @@ import Enmap from "enmap";
 import { IMediaManagement, ISystem } from "../interfaces/db/settings";
 import { LOG_LEVEL } from "../utils/logger";
 
-export abstract class SettingsDB {
-  private static db = new Enmap({
-    name: "settings",
-    autoEnsure: {
+export class SettingsDB {
+  private static instance: SettingsDB;
+
+  private db: Enmap;
+
+  private constructor() {
+    const defaults = {
       mediaManagement: {
         saveFormat: "",
       },
@@ -17,65 +20,81 @@ export abstract class SettingsDB {
         autoBackupInterval: 7,
         autoBackupsToKeep: 5,
       },
-    },
-  });
+    };
+
+    this.db = new Enmap({ name: "settings" });
+    if (!this.db.has("mediaManagement")) {
+      this.db.set("mediaManagement", defaults.mediaManagement);
+    }
+
+    if (!this.db.has("system")) {
+      this.db.set("system", defaults.system);
+    }
+  }
+
+  static getInstance(): SettingsDB {
+    if (!SettingsDB.instance) {
+      SettingsDB.instance = new SettingsDB();
+    }
+    return SettingsDB.instance;
+  }
 
   // Categories
-  static getMediaManagement(): IMediaManagement {
+  getMediaManagement(): IMediaManagement {
     return this.db.get("mediaManagement");
   }
 
-  static getSystem(): ISystem {
+  getSystem(): ISystem {
     return this.db.get("system");
   }
 
   // Media Management
-  static setSaveFormat(newVal: string): void {
+  setSaveFormat(newVal: string): void {
     this.db.set("mediaManagement", newVal, "saveFormat");
   }
 
-  static getSaveFormat(): string {
+  getSaveFormat(): string {
     return this.db.get("mediaManagement", "saveFormat");
   }
 
   // System
-  static setLogLevel(newLevel: LOG_LEVEL): void {
+  setLogLevel(newLevel: LOG_LEVEL): void {
     this.db.set("system", newLevel, "loggingLevel");
   }
 
-  static getLogLevel(): LOG_LEVEL {
+  getLogLevel(): LOG_LEVEL {
     return this.db.get("system", "loggingLevel");
   }
 
-  static setLogsToKeep(newVal: number): void {
+  setLogsToKeep(newVal: number): void {
     this.db.set("system", newVal, "logsToKeep");
   }
 
-  static getLogsToKeep(): number {
+  getLogsToKeep(): number {
     return this.db.get("system", "logsToKeep");
   }
 
-  static setEnableAutoBackup(newVal: boolean): void {
+  setEnableAutoBackup(newVal: boolean): void {
     this.db.set("system", newVal, "enableAutoBackup");
   }
 
-  static getEnableAutoBackup(): boolean {
+  getEnableAutoBackup(): boolean {
     return this.db.get("system", "enableAutoBackup");
   }
 
-  static setAutoBackupInterval(newVal: number): void {
+  setAutoBackupInterval(newVal: number): void {
     this.db.set("system", newVal, "autoBackupInterval");
   }
 
-  static getAutoBackupInterval(): number {
+  getAutoBackupInterval(): number {
     return this.db.get("system", "autoBackupInterval");
   }
 
-  static setAutoBackupsToKeep(newVal: number): void {
+  setAutoBackupsToKeep(newVal: number): void {
     this.db.set("system", newVal, "autoBackupsToKeep");
   }
 
-  static getAutoBackupsToKeep(): number {
+  getAutoBackupsToKeep(): number {
     return this.db.get("system", "autoBackupsToKeep");
   }
 }

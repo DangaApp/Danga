@@ -5,17 +5,19 @@ import fs from "fs";
 import { Logger } from "../logger";
 import { DownloadError } from "./DownloadError";
 import { Time } from "../time";
+import path from "path";
 
 export class DownloadJob {
   complete: boolean = false;
-  download: ClientRequest = new ClientRequest("");
+  download: ClientRequest | undefined;
 
   constructor(private name: string, private url: string, private downloadDestination: string) {}
 
   async start(): Promise<boolean> {
     return new Promise<boolean>((resolve, reject) => {
       this.download = https.get(this.url, (res) => {
-        const filePath = fs.createWriteStream(this.downloadDestination);
+        Logger.debug(`Downloading ${this.url}`);
+        const filePath = fs.createWriteStream(path.resolve(this.downloadDestination, `${this.name}.png`));
         res.pipe(filePath);
         filePath.on("finish", () => {
           this.complete = true;
@@ -33,7 +35,9 @@ export class DownloadJob {
   }
 
   stop(): void {
-    this.download.end();
+    if (this.download) {
+      this.download.end();
+    }
     Logger.info(`Download Stopped for ${this.url}`, "DownloadJob");
   }
 

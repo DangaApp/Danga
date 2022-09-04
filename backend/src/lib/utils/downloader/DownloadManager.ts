@@ -111,6 +111,7 @@ export class DownloadManager {
           }
           Logger.error(error, "DownloadManager");
         }
+        this.queues[i].removeFirst();
       }
     }
 

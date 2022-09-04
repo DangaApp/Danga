@@ -1,3 +1,4 @@
+// TODO: Find out why getting the logging level isnt working
 import { Time } from "./time";
 import { SettingsDB } from "../providers/settings.database";
 
@@ -71,6 +72,7 @@ export abstract class Logger {
   }
 
   private static getLoggingLevel(): LOG_LEVEL {
-    return SettingsDB.getLogLevel();
+    const settingsDB = SettingsDB.getInstance();
+    return settingsDB.getLogLevel();
   }
 }

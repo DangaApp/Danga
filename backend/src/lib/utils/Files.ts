@@ -23,7 +23,7 @@ export abstract class Files {
    * @param reason - The reason for deleting the directory
    */
   static deleteDirectory(dirPath: string, reason: string): void {
-    Logger.info(`Deleting directory: ${path}. Reason: ${reason}`);
+    Logger.info(`Deleting directory: ${dirPath}. Reason: ${reason}`);
     try {
       fs.rmdirSync(dirPath, { recursive: true });
     } catch (err) {
