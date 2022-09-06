@@ -1,5 +1,5 @@
 import { Source } from "./Source";
-import { MangaLife } from "./mangaLife";
+import { MangaLife } from "./MangaLife";
 
 import Title from "../models/mangas/Title";
 import Manga from "../models/mangas/Manga";
@@ -33,7 +33,18 @@ export abstract class Sources {
     return this.sources[this.getSourceNames().indexOf(sourceName)];
   }
 
-  static getTitles(sourceName: string): Promise<Array<Title | undefined>> {
+  static async getAllTitles(): Promise<Array<Title>> {
+    let sourceNames = this.getSourceNames();
+    let titles: Array<Title> = [];
+    for (let i = 0; i < sourceNames.length; i++) {
+      let sourceTitles = await this.getTitles(sourceNames[i]);
+      titles.concat(sourceTitles);
+      titles = this.removeDuplicateTitles(titles);
+    }
+    return titles;
+  }
+
+  static getTitles(sourceName: string): Promise<Array<Title>> {
     const source = this.getSourceByName(sourceName);
     if (source) {
       return source.fetchTitles();
@@ -106,5 +117,19 @@ export abstract class Sources {
         resolve();
       }
     });
+  }
+
+  private static removeDuplicateTitles(titles: Array<Title>): Array<Title> {
+    const unique: Array<Title> = [];
+    titles.filter((element) => {
+      const isDuplicate = unique.findIndex((ele) => ele.title == element.title) != -1;
+      if (isDuplicate) {
+        unique.push(element);
+        return true;
+      }
+      return false;
+    });
+
+    return unique;
   }
 }

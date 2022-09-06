@@ -21,7 +21,7 @@ import * as mangaRouter from "./lib/routes/manga.routes";
 dotenv.config({ path: path.resolve(process.cwd(), "src/lib/config/.env") });
 
 // Scheduler
-import { Tasks } from "./lib/utils/scheduler/tasks";
+import { Tasks } from "./lib/utils/scheduler/Tasks";
 const tasks = Tasks.getInstance();
 tasks.createTaskJobs();
 

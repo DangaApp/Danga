@@ -7,12 +7,12 @@ import { Logger } from "../utils/Logger";
 import Time from "../utils/Time";
 
 export abstract class Source {
-  private mangasCache: Array<Title | undefined> = [];
+  private mangasCache: Array<Title> = [];
   private timeOfLastUpdate: number = 0;
 
   constructor(private name: string, private url: string) {}
 
-  abstract fetchTitles(): Promise<Array<Title | undefined>>;
+  abstract fetchTitles(): Promise<Array<Title>>;
 
   abstract fetchManga(mangaId: string): Promise<Manga>;
 
@@ -24,7 +24,7 @@ export abstract class Source {
     this.mangasCache = [];
   }
 
-  async getMangas(forceDownload: boolean = false): Promise<Array<Title | undefined>> {
+  async getMangas(forceDownload: boolean = false): Promise<Array<Title>> {
     // Force redownload the cache if the cache is older than an hour
     let timeSinceUpdate = Time.timeSince(this.timeOfLastUpdate);
     if (timeSinceUpdate > 3600000) {

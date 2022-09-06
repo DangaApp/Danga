@@ -33,7 +33,7 @@ export class MangaLife extends Source {
     super("MangaLife", "https://manga4life.com");
   }
 
-  async fetchTitles(): Promise<Array<Title | undefined>> {
+  async fetchTitles(): Promise<Array<Title>> {
     const browser = await puppeteer.launch(browserOptions);
     const page = await browser.newPage();
 

@@ -1,6 +1,6 @@
 import schedule from "node-schedule";
 
-import { FileScannerTask } from "./tasks/fileScanner";
+import { FileScannerTask } from "./tasks/FileScannerTask";
 import { Logger } from "../Logger";
 
 export class Tasks {

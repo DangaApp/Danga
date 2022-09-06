@@ -1,5 +1,5 @@
 import { Response, Request } from "express";
-import { Sources } from "../sources/sources";
+import { Sources } from "../sources/Sources";
 
 /**
  * Controller for getting the available sources.
