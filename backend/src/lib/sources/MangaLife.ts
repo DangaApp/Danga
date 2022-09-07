@@ -60,7 +60,7 @@ export class MangaLife extends Source {
     await browser.close();
 
     let titles = res.map((ele) => {
-      return new Title(ele[0], ele[1], this.Name);
+      return new Title(ele[0], ele[1], [this.Name]);
     });
 
     return titles;
