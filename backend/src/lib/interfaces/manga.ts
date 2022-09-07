@@ -2,7 +2,7 @@ export interface ITitle {
   title: string;
   id: string;
   posterUrl: string;
-  source: string;
+  sources: Array<string>;
 }
 
 export interface IManga {

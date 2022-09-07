@@ -47,7 +47,7 @@ export abstract class Sources {
   static getTitles(sourceName: string): Promise<Array<Title>> {
     const source = this.getSourceByName(sourceName);
     if (source) {
-      return source.fetchTitles();
+      return source.fetchTitlesWithCache();
     } else {
       throw new Error(`Could not find source with name: ${sourceName}`);
     }
@@ -121,13 +121,20 @@ export abstract class Sources {
 
   private static removeDuplicateTitles(titles: Array<Title>): Array<Title> {
     const unique: Array<Title> = [];
-    titles.filter((element) => {
-      const isDuplicate = unique.findIndex((ele) => ele.title == element.title) != -1;
-      if (isDuplicate) {
+    titles.forEach((element) => {
+      // -1 if the element is not a dupe
+      const res = unique.findIndex((ele) => ele.title == element.title);
+      const isDuplicate = res != -1;
+
+      if (!isDuplicate) {
         unique.push(element);
-        return true;
+      } else {
+        // If the unique element does not already have the source in its sources, add it
+        // It can be assumed that the incoming title object will only have one source
+        if (!unique[res].sources.includes(element.sources[0])) {
+          unique[res].sources.push(element.sources[0]);
+        }
       }
-      return false;
     });
 
     return unique;
