@@ -33,17 +33,9 @@ jobs:
           cache: npm
       - name: Setup Pages
         uses: actions/configure-pages@v2
-      - name: Restore cache
-        uses: actions/cache@v3
-        with:
-          path: |
-            .typedoc/cache
-          key: ${{ runner.os }}-typedoc-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('**.ts') }}
-          restore-keys: |
-            ${{ runner.os }}-typedoc-${{ hashFiles('**/package-lock.json') }}-
       - name: Install dependencies
         working-directory: backend
-        run: npm ci
+        run: npm run installDev
       - name: Build typedocs
         working-directory: backend
         run: npm run docs
