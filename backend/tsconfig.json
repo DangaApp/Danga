@@ -105,6 +105,6 @@
     "./data"
   ],
   "typedocOptions": {
-    "out": "../docs",
+    "out": "./docs",
   }
 }
