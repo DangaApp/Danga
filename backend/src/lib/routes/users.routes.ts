@@ -4,8 +4,8 @@ import * as userController from "../controllers/users.controller";
 
 export const router = express.Router();
 
-router.post("/login", userController.login);
+// router.post("/login", userController.login);
 
-router.post("/logout", userController.logout);
+// router.post("/logout", userController.logout);
 
 router.post("/register", userController.register);
