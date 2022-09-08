@@ -1,5 +1,5 @@
 # ci.yml file for GitHub Actions
-name: CI
+name: Build docs
 
 on: [push, pull_request]
 
@@ -19,15 +19,21 @@ jobs:
         with:
           path: node_modules
           key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      
+      - name: Name directory
+        working-directory: backend
 
       - name: Install dependencies (if the cached directory was not found)
+        working-directory: backend
         if: steps.node-cache.outputs.cache-hit != 'true'
         run: npm ci
 
       - name: Test to see if the project compiles
+        working-directory: backend
         run: tsc
 
       - name: Create the docs directory locally in CI
+        working-directory: backend
         run: npm run docs
 
       - name: Deploy 🚀
