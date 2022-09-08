@@ -19,9 +19,6 @@ jobs:
         with:
           path: node_modules
           key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      
-      - name: Name directory
-        working-directory: backend
 
       - name: Install dependencies (if the cached directory was not found)
         working-directory: backend
