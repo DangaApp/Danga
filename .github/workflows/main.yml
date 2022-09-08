@@ -27,6 +27,7 @@ jobs:
 
       - name: Test to see if the project compiles
         working-directory: backend
+        continue-on-error: true
         run: tsc
 
       - name: Create the docs directory locally in CI
