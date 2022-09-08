@@ -2,6 +2,7 @@ import { PageQueue } from "./PageQueue";
 import { DownloadJob } from "./DownloadJob";
 import { DownloadError } from "./DownloadError";
 import { Logger } from "../Logger";
+import { QueueCreationException, NoQueueFoundException } from "../../exceptions/GeneralExceptions";
 
 export class DownloadManager {
   private static instance: DownloadManager;
@@ -48,7 +49,7 @@ export class DownloadManager {
       this.queues.push(newQueue);
       return newQueue;
     }
-    throw new Error(`Failed to create a new queue with the name: ${name}`);
+    throw new QueueCreationException(name);
   }
 
   deleteQueue(name: string): boolean {
@@ -65,7 +66,7 @@ export class DownloadManager {
     if (filtered.length == 1) {
       return filtered[0];
     }
-    throw new Error(`There is no queue with the name ${name}`);
+    throw new NoQueueFoundException("name", name);
   }
 
   clearQueue(name: string): void {

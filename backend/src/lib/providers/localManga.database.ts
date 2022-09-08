@@ -1,6 +1,7 @@
 import Enmap from "enmap";
 
 import LocalManga from "../models/db/LocalManga";
+import { EntryMissingException } from "../exceptions/DBExceptions";
 
 export default class LocalMangaDB {
   private static instance: LocalMangaDB;
@@ -55,13 +56,13 @@ export default class LocalMangaDB {
     if (key) {
       return this.db.get(key);
     }
-    throw new Error("No key with that title found!");
+    throw new EntryMissingException("localManga", "title", title);
   }
 
   getMangaByKey(key: number): LocalManga {
     if (this.db.has(key)) {
       return this.db.get(key);
     }
-    throw new Error("No entry with that key found!");
+    throw new EntryMissingException("localManga", "key", key);
   }
 }

@@ -1,3 +1,5 @@
+import path from "path";
+
 import { Source } from "./Source";
 import { MangaLife } from "./MangaLife";
 
@@ -10,7 +12,7 @@ import { Logger } from "../utils/Logger";
 import Files from "../utils/Files";
 import { DownloadManager } from "../utils/downloader/DownloadManager";
 
-import path from "path";
+import { InvalidSourceException } from "../exceptions/GeneralExceptions";
 
 export abstract class Sources {
   private static sources: Array<Source> = [new MangaLife()];
@@ -49,7 +51,7 @@ export abstract class Sources {
     if (source) {
       return source.fetchTitles();
     } else {
-      throw new Error(`Could not find source with name: ${sourceName}`);
+      throw new InvalidSourceException(sourceName);
     }
   }
 
@@ -58,7 +60,7 @@ export abstract class Sources {
     if (source) {
       return source.fetchManga(mangaId);
     } else {
-      throw new Error(`Could not find source with name: ${sourceName}`);
+      throw new InvalidSourceException(sourceName);
     }
   }
 
@@ -67,7 +69,7 @@ export abstract class Sources {
     if (source) {
       return source.fetchChapters(mangaId);
     } else {
-      throw new Error(`Could not find source with name: ${sourceName}`);
+      throw new InvalidSourceException(sourceName);
     }
   }
 
@@ -76,7 +78,7 @@ export abstract class Sources {
     if (source) {
       return source.fetchPages(chapter);
     } else {
-      throw new Error(`Could not find source with name: ${sourceName}`);
+      throw new InvalidSourceException(sourceName);
     }
   }
 

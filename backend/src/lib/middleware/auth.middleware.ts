@@ -5,7 +5,7 @@ import { Request, Response, RequestHandler, NextFunction } from "express";
 
 import UserDB from "../providers/users.database";
 
-import AuthenticationTokenMissingException from "../exceptions/AuthenticationTokenMissingException";
+import { AuthenticationTokenMissingException } from "../exceptions/HttpExceptions";
 
 const LocalStrategy = passportLocal.Strategy;
 

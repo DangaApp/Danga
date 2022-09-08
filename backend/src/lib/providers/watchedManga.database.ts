@@ -1,6 +1,7 @@
 import Enmap from "enmap";
 
 import WatchedManga from "../models/db/WatchedManga";
+import { EntryMissingException } from "../exceptions/DBExceptions";
 
 export default class WatchedMangaDB {
   private static instance: WatchedMangaDB;
@@ -46,7 +47,7 @@ export default class WatchedMangaDB {
     if (manga) {
       return manga;
     }
-    throw new Error("Could not find manga with that ID");
+    throw new EntryMissingException("watchedManga", "id", id);
   }
 
   getMangaByTitle(title: string): WatchedManga {
@@ -54,7 +55,7 @@ export default class WatchedMangaDB {
     if (manga) {
       return manga;
     }
-    throw new Error("Could not find manga with that title");
+    throw new EntryMissingException("watchedManga", "title", title);
   }
 
   getMangasBySource(source: string): Array<WatchedManga> {

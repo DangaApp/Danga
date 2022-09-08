@@ -55,16 +55,12 @@ export default abstract class Files {
 
       archive.on("warning", (err) => {
         reject(err);
-        if (err.code == "ENOENT") {
-          Logger.warning(`Issue zipping directory ${inPath}: ${err.message}`, "Archiver");
-        } else {
-          throw err;
-        }
+        Logger.warning(`Issue zipping directory ${inPath}: ${err.message}`, "Archiver");
       });
 
       archive.on("error", (err) => {
         reject(err);
-        throw err;
+        Logger.error(`Issue zipping directory ${inPath}: ${err.message}`, "Archiver");
       });
 
       // Perform the archive

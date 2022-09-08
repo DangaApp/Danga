@@ -7,6 +7,9 @@ import path from "path";
 import passport from "passport";
 import session from "express-session";
 
+// Exceptions
+import { MissingAccessTokenSecretException } from "./lib/exceptions/GeneralExceptions";
+
 // Configs
 import * as expressConfig from "./lib/config/express.config.json";
 
@@ -38,7 +41,7 @@ app.use(bodyParser.urlencoded({ extended: false }));
 if (process.env.ACCESS_TOKEN_SECRET) {
   app.use(session({ secret: process.env.ACCESS_TOKEN_SECRET, resave: false, saveUninitialized: false }));
 } else {
-  throw new Error("ACCESS_TOKEN_SECRET needs to be set in your environment!");
+  throw new MissingAccessTokenSecretException();
 }
 app.use(passport.initialize());
 app.use(passport.session());
