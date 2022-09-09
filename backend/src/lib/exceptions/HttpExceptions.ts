@@ -21,3 +21,9 @@ export class UsernameAlreadyExistsException extends HttpException {
     super(400, `The username: ${username} already exists`);
   }
 }
+
+export class UserAlreadyAuthenticatedException extends HttpException {
+  constructor() {
+    super(400, "User is already authenticated");
+  }
+}

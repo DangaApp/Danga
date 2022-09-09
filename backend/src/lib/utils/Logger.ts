@@ -17,45 +17,51 @@ export enum LOG_LEVEL {
 }
 
 export abstract class Logger {
-  static error(msg: string | unknown, mod: string = ""): void {
+  static error(msg: unknown, mod: string = ""): void {
     const type: LOG_TYPE = LOG_TYPE.ERROR;
-    if (!mod) {
-      console.error(`${Time.getFormattedDate()} - ${type}(${mod}): ${msg})`);
+    if (mod) {
+      console.error(`${Time.getFormattedDate()} - ${type}(${mod}): ${msg}`);
     } else {
-      console.error(`${Time.getFormattedDate()} -${type}: ${msg})`);
+      console.error(`${Time.getFormattedDate()} - ${type}: ${msg}`);
     }
   }
 
-  static warning(msg: string | unknown, mod: string = ""): void {
+  static warning(msg: unknown, mod: string = ""): void {
     if (this.getLoggingLevel() >= LOG_LEVEL.WARNING) {
       const type: LOG_TYPE = LOG_TYPE.WARNING;
-      if (!mod) {
-        console.error(`${Time.getFormattedDate()} - ${type}(${mod}): ${msg})`);
+      if (mod) {
+        console.error(`${Time.getFormattedDate()} - ${type}(${mod}): ${msg}`);
       } else {
-        console.error(`${Time.getFormattedDate()} -${type}: ${msg})`);
+        console.error(`${Time.getFormattedDate()} - ${type}: ${msg}`);
       }
     }
   }
 
-  static info(msg: string | unknown, mod: string = ""): void {
+  static info(msg: unknown, mod: string = ""): void {
     if (this.getLoggingLevel() >= LOG_LEVEL.INFO) {
       const type: LOG_TYPE = LOG_TYPE.INFO;
-      if (!mod) {
-        console.error(`${Time.getFormattedDate()} - ${type}(${mod}): ${msg})`);
+      if (mod) {
+        console.error(`${Time.getFormattedDate()} - ${type}(${mod}): ${msg}`);
       } else {
-        console.error(`${Time.getFormattedDate()} -${type}: ${msg})`);
+        console.error(`${Time.getFormattedDate()} - ${type}: ${msg}`);
       }
     }
   }
 
-  static debug(msg: string | unknown, mod: string = ""): void {
+  static debug(msg: unknown, mod: string = ""): void {
     if (this.getLoggingLevel() >= LOG_LEVEL.ALL) {
       const type: LOG_TYPE = LOG_TYPE.DEBUG;
-      if (!mod) {
-        console.error(`${Time.getFormattedDate()} - ${type}(${mod}): ${msg})`);
+      if (mod) {
+        console.error(`${Time.getFormattedDate()} - ${type}(${mod}): ${msg}`);
       } else {
-        console.error(`${Time.getFormattedDate()} -${type}: ${msg})`);
+        console.error(`${Time.getFormattedDate()} - ${type}: ${msg}`);
       }
+    }
+  }
+
+  static httpLog(method: string, url: string, status: number, body: any): void {
+    if (this.getLoggingLevel() >= LOG_LEVEL.ALL) {
+      console.log(`${Time.getFormattedDate()} - ${method}:${url} Code: ${status} Body: ${body}`);
     }
   }
 

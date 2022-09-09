@@ -1,5 +1,8 @@
 import Enmap from "enmap";
 import User from "../models/auth/User";
+import * as authConfig from "../config/authentication.config.json";
+
+import bcrypt from "bcrypt";
 
 export default class UserDB {
   private static instance: UserDB;
@@ -8,6 +11,7 @@ export default class UserDB {
 
   private constructor() {
     this.db = new Enmap({ name: "users" });
+    this.ensureDefaultUser();
   }
 
   static getInstance(): UserDB {
@@ -42,14 +46,6 @@ export default class UserDB {
     return undefined;
   }
 
-  getUserById(id: string): User | undefined {
-    const key = this.getKeyFromId(id);
-    if (key) {
-      return this.db.get(key);
-    }
-    return undefined;
-  }
-
   isUser(username: string): boolean {
     if (this.getKeyFromUsername(username)) {
       return true;
@@ -66,7 +62,9 @@ export default class UserDB {
     return this.db.findKey("username", username);
   }
 
-  private getKeyFromId(id: string): string | number | undefined {
-    return this.db.findKey("id", id);
+  private async ensureDefaultUser() {
+    if (this.db.count == 0) {
+      this.addUser("admin", await bcrypt.hash("danga", 10), [authConfig.ROLES.ADMIN, authConfig.ROLES.USER]);
+    }
   }
 }

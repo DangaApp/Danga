@@ -5,7 +5,7 @@ import { Request, Response, RequestHandler, NextFunction } from "express";
 
 import UserDB from "../providers/users.database";
 
-import { AuthenticationTokenMissingException } from "../exceptions/HttpExceptions";
+import { AuthenticationTokenMissingException, UserAlreadyAuthenticatedException } from "../exceptions/HttpExceptions";
 
 const LocalStrategy = passportLocal.Strategy;
 
@@ -24,10 +24,10 @@ export default class AuthMiddleware {
   initialize(pp: passport.PassportStatic) {
     const db = UserDB.getInstance();
 
-    pp.use(new LocalStrategy({ usernameField: "username" }, this.authenticateUser));
-    pp.serializeUser((user: any, done) => done(null, user.id));
-    pp.deserializeUser((id: string, done) => {
-      done(null, db.getUserById(id));
+    pp.use(new LocalStrategy({ usernameField: "username", passwordField: "password" }, this.authenticateUser));
+    pp.serializeUser((user: any, done) => done(null, user.username));
+    pp.deserializeUser((username: string, done) => {
+      done(null, db.getUserByUsername(username));
     });
   }
 
@@ -49,11 +49,17 @@ export default class AuthMiddleware {
     }
   }
 
-  checkAuthentication(req: Request, res: Response, next: NextFunction) {
+  checkAuthenticated(req: Request, res: Response, next: NextFunction) {
     if (req.isAuthenticated()) {
       return next();
     }
-    res.redirect("/auth/login");
     return next(new AuthenticationTokenMissingException());
+  }
+
+  checkNotAuthenticated(req: Request, res: Response, next: NextFunction) {
+    if (!req.isAuthenticated()) {
+      return next();
+    }
+    return next(new UserAlreadyAuthenticatedException());
   }
 }

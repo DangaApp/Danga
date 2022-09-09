@@ -20,3 +20,15 @@ export async function register(req: Request, res: Response) {
     Logger.error(err, "registerController");
   }
 }
+
+export function login(req: Request, res: Response) {
+  passport.authenticate("local", {
+    successMessage: "Login successful",
+    failureMessage: "Password incorrect",
+  });
+}
+
+export function logout(req: Request, res: Response) {
+  req.logout((err) => Logger.error("User failed to logout", "logout"));
+  res.status(200).send("Successfully logged out");
+}
