@@ -59,9 +59,9 @@ export abstract class Logger {
     }
   }
 
-  static httpLog(method: string, url: string, status: number, body: any): void {
+  static httpLog(method: string, url: string, status: number): void {
     if (this.getLoggingLevel() >= LOG_LEVEL.ALL) {
-      console.log(`${Time.getFormattedDate()} - ${method}:${url} Code: ${status} Body: ${body}`);
+      console.log(`${Time.getFormattedDate()} - ${method}:${url} ${status}`);
     }
   }
 

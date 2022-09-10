@@ -46,6 +46,10 @@ export default class UserDB {
     return undefined;
   }
 
+  getUserByKey(key: string | number): User | undefined {
+    return this.db.get(key);
+  }
+
   isUser(username: string): boolean {
     if (this.getKeyFromUsername(username)) {
       return true;
@@ -58,7 +62,7 @@ export default class UserDB {
     return false;
   }
 
-  private getKeyFromUsername(username: string): string | number | undefined {
+  getKeyFromUsername(username: string): string | number | undefined {
     return this.db.findKey("username", username);
   }
 

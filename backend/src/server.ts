@@ -2,12 +2,13 @@
 /*                             External Libraries                             */
 /* -------------------------------------------------------------------------- */
 import express from "express";
+import session from "express-session";
 import { Request, Response } from "express";
 import bodyParser from "body-parser";
 import * as dotenv from "dotenv";
 import path from "path";
 import passport from "passport";
-import session from "express-session";
+import passportLocal from "passport-local";
 
 /* -------------------------------------------------------------------------- */
 /*                                    Utils                                   */
@@ -30,10 +31,6 @@ import * as expressConfig from "./lib/config/express.config.json";
 import LoggerMiddleware from "./lib/middleware/logger.middleware";
 const loggerMiddleware = LoggerMiddleware.getInstance();
 
-import AuthMiddleware from "./lib/middleware/auth.middleware";
-const authMiddleware = AuthMiddleware.getInstance();
-authMiddleware.initialize(passport);
-
 /* -------------------------------------------------------------------------- */
 /*                                dotenv config                               */
 /* -------------------------------------------------------------------------- */
@@ -50,21 +47,31 @@ tasks.createTaskJobs();
 /*                               Express Config                               */
 /* -------------------------------------------------------------------------- */
 const app = express();
+
+// Logging middleware
 app.use(loggerMiddleware.expressLogger);
+
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
-/* -------------------------------------------------------------------------- */
-/*                           Express passport config                          */
-/* -------------------------------------------------------------------------- */
 if (process.env.ACCESS_TOKEN_SECRET) {
-  app.use(session({ secret: process.env.ACCESS_TOKEN_SECRET, resave: false, saveUninitialized: false }));
+  app.use(
+    session({
+      secret: process.env.ACCESS_TOKEN_SECRET,
+      resave: false,
+      saveUninitialized: false,
+      cookie: { maxAge: 60 * 60 * 1000 }, // 1 hour
+    })
+  );
 } else {
   throw new MissingAccessTokenSecretException();
 }
 
 app.use(passport.initialize());
 app.use(passport.session());
+
+import passportConfig from "./lib/config/passport";
+passportConfig(passport);
 
 /* -------------------------------------------------------------------------- */
 /*                               Express Routes                               */

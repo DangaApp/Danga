@@ -1,14 +1,12 @@
 import express from "express";
 
 import * as userController from "../controllers/users.controller";
-import AuthMiddleware from "../middleware/auth.middleware";
+import { checkAuthenticated, checkNotAuthenticated, checkCreds } from "../middleware/auth.middleware";
 
 export const router = express.Router();
 
-const authMiddleware = AuthMiddleware.getInstance();
+router.post("/login", checkNotAuthenticated, checkCreds, userController.login);
 
-router.post("/login", authMiddleware.checkNotAuthenticated, userController.login);
+router.post("/logout", checkAuthenticated, userController.logout);
 
-// router.post("/logout", userController.logout);
-
-router.post("/register", authMiddleware.checkAuthenticated, userController.register);
+router.post("/register", checkAuthenticated, userController.register);

@@ -14,6 +14,7 @@ export default class LoggerMiddleware {
   }
 
   expressLogger(req: Request, res: Response, next: NextFunction): void {
-    Logger.httpLog(req.method, req.url, res.statusCode, req.body);
+    Logger.httpLog(req.method, req.url, res.statusCode);
+    next();
   }
 }

@@ -1,34 +1,49 @@
-import bcrypt from "bcrypt";
 import { Response, Request } from "express";
-import passport from "passport";
+import bcrypt from "bcrypt";
 
-import UserDB from "../providers/users.database";
+import UsersDB from "../providers/users.database";
 import { Logger } from "../utils/Logger";
+import JsonResponse from "../models/JsonResponse";
+import * as constants from "../config/constants.config.json";
+
+const usersDb = UsersDB.getInstance();
 
 export async function register(req: Request, res: Response) {
-  const db = UserDB.getInstance();
+  const db = UsersDB.getInstance();
+  // TODO: Add validation for the username (needs to start with a letter, case insensitive)
+  // TODO: Add validation for the password (needs to be a certain length)
   try {
-    const hashedPassword = await bcrypt.hash(req.body.password, 10);
-    let created = db.addUser(req.body.name, hashedPassword);
+    const username: string = req.body.username;
+    const password: string = req.body.password;
+    const permissions: Array<number> = req.body.permissions;
 
-    if (created) {
-      res.sendStatus(200);
+    // Hash the password
+    const hashedPassword = await bcrypt.hash(password.toString(), 10);
+
+    // Create the user
+    let isCreated = db.addUser(username, hashedPassword, permissions);
+    if (isCreated) {
+      return res.json(new JsonResponse(true, constants.userCreated));
     } else {
-      res.status(409).send("Username already exists");
+      return res.json(new JsonResponse(false, constants.userExists));
     }
   } catch (err) {
-    Logger.error(err, "registerController");
+    Logger.error(err, "userRegister");
   }
 }
 
-export function login(req: Request, res: Response) {
-  passport.authenticate("local", {
-    successMessage: "Login successful",
-    failureMessage: "Password incorrect",
-  });
+export async function login(req: Request, res: Response) {
+  res.json(new JsonResponse(true, constants.loginSuccess));
 }
 
 export function logout(req: Request, res: Response) {
-  req.logout((err) => Logger.error("User failed to logout", "logout"));
-  res.status(200).send("Successfully logged out");
+  req.logOut((err) => {
+    if (err) {
+      Logger.error(err?.message, "userLogout");
+      res.status(400);
+      res.json(new JsonResponse(false, constants.logoutSuccess));
+      return;
+    }
+    res.json(new JsonResponse(false, constants.logoutSuccess));
+  });
 }

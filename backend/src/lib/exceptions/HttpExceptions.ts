@@ -6,7 +6,7 @@ class HttpException extends Error {
 
 export class CredentialsIncorrentException extends HttpException {
   constructor() {
-    super(401, "Wrong credentials provided");
+    super(401, "Invalid username or password");
   }
 }
 
