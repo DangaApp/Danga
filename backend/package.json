@@ -4,10 +4,10 @@
   "description": "Manga Downloader",
   "main": "dist/server.js",
   "scripts": {
-    "startDev": "nodemon dist/server.js",
+    "run": "nodemon",
+    "build": "tsc -w",
     "installDev": "npm install --only=dev",
-    "docs": "npx typedoc --entryPointStrategy expand ./src --name Danga",
-    "run": "ts-node ./src/server.ts"
+    "docs": "npx typedoc --entryPointStrategy expand ./src --name Danga"
   },
   "author": "Matt Strenk",
   "license": "MIT",

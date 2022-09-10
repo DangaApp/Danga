@@ -5,6 +5,7 @@ import UsersDB from "../providers/users.database";
 import { Logger } from "../utils/Logger";
 import JsonResponse from "../models/JsonResponse";
 import * as constants from "../config/constants.config.json";
+import { ROLES } from "../config/authentication.config.json";
 
 const usersDb = UsersDB.getInstance();
 
@@ -46,4 +47,8 @@ export function logout(req: Request, res: Response) {
     }
     res.json(new JsonResponse(false, constants.logoutSuccess));
   });
+}
+
+export function getRoles(req: Request, res: Response) {
+  res.json(new JsonResponse(true, { roles: ROLES }));
 }

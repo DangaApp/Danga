@@ -7,5 +7,7 @@
   "userCreated": "User has been created",
   "loginSuccess": "Login successful",
   "logoutError": "Error logging out",
-  "logoutSuccess": "Successfully logged out"
+  "logoutSuccess": "Successfully logged out",
+  "insufficientPerms": "Missing permissions",
+  "backendOnline": "The backend is online!"
 }

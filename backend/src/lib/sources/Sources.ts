@@ -35,21 +35,21 @@ export abstract class Sources {
     return this.sources[this.getSourceNames().indexOf(sourceName)];
   }
 
-  static async getAllTitles(): Promise<Array<Title>> {
+  static async getAllTitles(forceDownload: boolean = false): Promise<Array<Title>> {
     let sourceNames = this.getSourceNames();
     let titles: Array<Title> = [];
     for (let i = 0; i < sourceNames.length; i++) {
-      let sourceTitles = await this.getTitles(sourceNames[i]);
-      titles.concat(sourceTitles);
+      let sourceTitles = await this.getTitles(sourceNames[i], forceDownload);
+      titles = titles.concat(sourceTitles);
       titles = this.removeDuplicateTitles(titles);
     }
     return titles;
   }
 
-  static getTitles(sourceName: string): Promise<Array<Title>> {
+  static getTitles(sourceName: string, forceDownload: boolean = false): Promise<Array<Title>> {
     const source = this.getSourceByName(sourceName);
     if (source) {
-      return source.fetchTitles();
+      return source.fetchTitlesWithCache(forceDownload);
     } else {
       throw new InvalidSourceException(sourceName);
     }
@@ -123,13 +123,17 @@ export abstract class Sources {
 
   private static removeDuplicateTitles(titles: Array<Title>): Array<Title> {
     const unique: Array<Title> = [];
-    titles.filter((element) => {
-      const isDuplicate = unique.findIndex((ele) => ele.title == element.title) != -1;
-      if (isDuplicate) {
+    titles.forEach((element) => {
+      const index = unique.findIndex((ele) => ele.title == element.title);
+      if (index == -1) {
+        // Not a duplicate
         unique.push(element);
-        return true;
+      } else {
+        // We can assume that an incoming title would only have one source
+        if (!unique[index].sources.includes(element.sources[0])) {
+          unique[index].sources.push(element.sources[0]);
+        }
       }
-      return false;
     });
 
     return unique;

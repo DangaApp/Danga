@@ -1,5 +1,6 @@
 import { Response, Request } from "express";
 import { Sources } from "../sources/Sources";
+import JsonResponse from "../models/JsonResponse";
 
 /**
  * Controller for getting the available sources.
@@ -7,9 +8,7 @@ import { Sources } from "../sources/Sources";
  * @param res - The http response
  */
 export const getSources = (req: Request, res: Response) => {
-  (req: Request, res: Response) => {
-    res.send(JSON.stringify({ sources: Sources.getSourceNamesAndUrls() }));
-  };
+  res.json(new JsonResponse(true, { sources: Sources.getSourceNamesAndUrls() }));
 };
 
 /**
@@ -18,8 +17,31 @@ export const getSources = (req: Request, res: Response) => {
  * @param res - The http response
  */
 export const getTitles = async (req: Request, res: Response) => {
-  let titles = await Sources.getTitles(req.params.source);
-  res.send(JSON.stringify({ mangas: titles }));
+  let qForceDownload = req.query.forceDownload;
+  let forceDownload = false;
+  if (typeof qForceDownload === "string") {
+    qForceDownload = qForceDownload.toLowerCase();
+    forceDownload = qForceDownload == "true";
+  }
+  console.log(qForceDownload);
+  console.log(forceDownload);
+  let titles = await Sources.getTitles(req.params.source, forceDownload);
+  res.json(new JsonResponse(true, titles));
+};
+
+/**
+ * Controller for getting all of the available manga titles
+ * @param req - The http request
+ * @param res - The http response
+ */
+export const getAllTitles = async (req: Request, res: Response) => {
+  let qForceDownload = req.query.forceDownload;
+  let forceDownload = false;
+  if (typeof qForceDownload === "boolean") {
+    forceDownload = qForceDownload;
+  }
+  let titles = await Sources.getAllTitles(forceDownload);
+  res.json(new JsonResponse(true, titles));
 };
 
 /**
@@ -29,7 +51,7 @@ export const getTitles = async (req: Request, res: Response) => {
  */
 export const getManga = async (req: Request, res: Response) => {
   let manga = await Sources.getManga(req.params.source, req.params.mangaId);
-  res.send(manga);
+  res.json(new JsonResponse(true, manga));
 };
 
 /**
@@ -39,7 +61,7 @@ export const getManga = async (req: Request, res: Response) => {
  */
 export const getChapters = async (req: Request, res: Response) => {
   let chapters = await Sources.getChapters(req.params.source, req.params.mangaId);
-  res.send(chapters);
+  res.json(new JsonResponse(true, chapters));
 };
 
 /**
@@ -54,9 +76,9 @@ export const getPages = async (req: Request, res: Response) => {
       let chapter = chapters[i];
       await Sources.downloadChapter(req.params.source, chapter);
     }
-    res.status(200).send("Success");
+    res.status(200).json(new JsonResponse(true, "Chapters downloaded"));
   } else {
     console.error(req.body);
-    res.status(400).send("Chapters must be an array.");
+    res.status(400).json(new JsonResponse(false, "Chapters must be an array."));
   }
 };

@@ -1,4 +1,5 @@
-export default interface IJsonResponse {
+export interface IJsonResponse {
   success: boolean;
   message: string;
+  data: {};
 }

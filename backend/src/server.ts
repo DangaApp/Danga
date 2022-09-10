@@ -8,7 +8,6 @@ import bodyParser from "body-parser";
 import * as dotenv from "dotenv";
 import path from "path";
 import passport from "passport";
-import passportLocal from "passport-local";
 
 /* -------------------------------------------------------------------------- */
 /*                                    Utils                                   */
@@ -81,7 +80,10 @@ import * as mangaRouter from "./lib/routes/manga.routes";
 // import * as downloadRouter from "./lib/routes/download.routes";
 import * as userRouter from "./lib/routes/users.routes";
 
-app.get("/api", (req: Request, res: Response) => res.send("The backend is online!"));
+import JsonResponse from "./lib/models/JsonResponse";
+import * as constants from "./lib/config/constants.config.json";
+
+app.get("/api", (req: Request, res: Response) => res.json(new JsonResponse(true, constants.backendOnline)));
 app.use("/api/auth", userRouter.router);
 // app.use("/api/admin", adminRouter.router);
 app.use("/api/manga", mangaRouter.router);

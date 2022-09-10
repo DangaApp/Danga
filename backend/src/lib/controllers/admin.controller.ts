@@ -1,6 +1,7 @@
 import { Response, Request } from "express";
 
 import Version from "../utils/Version";
+import JsonResponse from "../models/JsonResponse";
 
 /**
  * Controller for getting the current version of the backend.
@@ -9,7 +10,7 @@ import Version from "../utils/Version";
  */
 export const getVersion = (req: Request, res: Response): void => {
   let version = Version.getCurrentVersion();
-  res.send(JSON.stringify({ version: version }));
+  res.json(new JsonResponse(true, { version: version }));
 };
 
 /**
@@ -19,7 +20,7 @@ export const getVersion = (req: Request, res: Response): void => {
  */
 export const getAvailableBackendVersion = (req: Request, res: Response): void => {
   let newVersion = Version.checkAvailableBackendVersion();
-  res.send(JSON.stringify({ newBackendVersion: newVersion }));
+  res.json(new JsonResponse(true, { newBackendVersion: newVersion }));
 };
 
 /**
@@ -29,5 +30,5 @@ export const getAvailableBackendVersion = (req: Request, res: Response): void =>
  */
 export const getAvailableFrontendVersion = (req: Request, res: Response): void => {
   let newVersion = Version.checkAvailableFrontendVersion();
-  res.send(JSON.stringify({ newFrontendVersion: newVersion }));
+  res.json(new JsonResponse(true, { newFrontendVersion: newVersion }));
 };
