@@ -82,7 +82,10 @@ export abstract class Logger {
   }
 
   private static output(outputType: OUTPUT_TYPE, logType: LOG_TYPE, outString: string): void {
-    if (outputType === OUTPUT_TYPE.CONSOLE) {
+    // Only output to a file when the process is running in a docker container
+    if (outputType === OUTPUT_TYPE.FILE && process.env.DOCKER == "true") {
+      fs.appendFileSync(path.join(this.logLocation, this.logName), outString);
+    } else {
       if (logType == LOG_TYPE.ERROR) {
         console.error(outString);
       } else if (logType === LOG_TYPE.WARNING) {
@@ -94,8 +97,6 @@ export abstract class Logger {
       } else if (logType === LOG_TYPE.HTTP) {
         console.log(outString);
       }
-    } else {
-      fs.appendFileSync(path.join(this.logLocation, this.logName), outString);
     }
   }
 }

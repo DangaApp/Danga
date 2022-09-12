@@ -36,6 +36,27 @@ const loggerMiddleware = LoggerMiddleware.getInstance();
 dotenv.config({ path: path.resolve(process.cwd(), "src/lib/config/.env") });
 
 /* -------------------------------------------------------------------------- */
+/*                                 Log Rotator                                */
+/* -------------------------------------------------------------------------- */
+import SettingsDB from "./lib/providers/settings.database";
+import fileStreamRotator from "file-stream-rotator";
+
+// Only rotate the logs if the os is linux and the process is running in a docker container
+if (process.platform === "linux" && process.env.DOCKER == "true") {
+  const db = SettingsDB.getInstance();
+  const maxLogs = db.getLogsToKeep();
+
+  let logRotator = fileStreamRotator.getStream({
+    filename: "/log/danga-%DATE%.log",
+    frequency: "daily",
+    verbose: true,
+    date_format: "YYYY-MM-DD",
+    maxlogs: maxLogs,
+    auditFile: "/log",
+  });
+}
+
+/* -------------------------------------------------------------------------- */
 /*                                  Scheduler                                 */
 /* -------------------------------------------------------------------------- */
 import { Tasks } from "./lib/utils/scheduler/Tasks";
