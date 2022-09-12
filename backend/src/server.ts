@@ -75,7 +75,7 @@ passportConfig(passport);
 /* -------------------------------------------------------------------------- */
 /*                               Express Routes                               */
 /* -------------------------------------------------------------------------- */
-// import * as adminRouter from "./lib/routes/admin.routes";
+import * as adminRouter from "./lib/routes/admin.routes";
 import * as mangaRouter from "./lib/routes/manga.routes";
 // import * as downloadRouter from "./lib/routes/download.routes";
 import * as userRouter from "./lib/routes/users.routes";
@@ -85,7 +85,7 @@ import * as constants from "./lib/config/constants.config.json";
 
 app.get("/api", (req: Request, res: Response) => res.json(new JsonResponse(true, constants.backendOnline)));
 app.use("/api/auth", userRouter.router);
-// app.use("/api/admin", adminRouter.router);
+app.use("/api/admin", adminRouter.router);
 app.use("/api/manga", mangaRouter.router);
 // app.use("/api/downloads", downloadsRouter.router);
 

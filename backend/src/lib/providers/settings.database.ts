@@ -1,7 +1,7 @@
 import Enmap from "enmap";
 
 import { IMediaManagement, ISystem } from "../interfaces/db/settings";
-import { LOG_LEVEL } from "../utils/Logger";
+import { LOG_LEVEL, OUTPUT_TYPE } from "../utils/Logger";
 
 export default class SettingsDB {
   private static instance: SettingsDB;
@@ -14,6 +14,7 @@ export default class SettingsDB {
         saveFormat: "",
       },
       system: {
+        loggingType: 1,
         loggingLevel: 3,
         logsToKeep: 5,
         enableAutoBackup: true,
@@ -58,6 +59,14 @@ export default class SettingsDB {
   }
 
   // System
+  setLoggingType(newType: OUTPUT_TYPE): void {
+    this.db.set("system", newType, "loggingType");
+  }
+
+  getLoggingType(): OUTPUT_TYPE {
+    return this.db.get("system", "loggingType");
+  }
+
   setLogLevel(newLevel: LOG_LEVEL): void {
     this.db.set("system", newLevel, "loggingLevel");
   }
