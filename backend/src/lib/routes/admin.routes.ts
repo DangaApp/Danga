@@ -18,3 +18,5 @@ router.get("/availableFrontend", checkAuthenticated, hasPerms(roles.ADMIN), admi
 router.get("/tailLog", checkAuthenticated, hasPerms(roles.ADMIN), adminController.tailLog);
 
 router.get("/downloadLog", checkAuthenticated, hasPerms(roles.ADMIN), adminController.downloadLog);
+
+router.get("/namingFormatTypes", checkAuthenticated, hasPerms(roles.ADMIN), adminController.getNamingFormatTypes);

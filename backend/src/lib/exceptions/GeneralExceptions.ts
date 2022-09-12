@@ -21,3 +21,9 @@ export class NoQueueFoundException extends Error {
     super(`There is no queue with the ${searchType}: ${searchValue}`);
   }
 }
+
+export class NamingFormatIndentifierNotFoundException extends Error {
+  constructor(identifier: string) {
+    super(`There is no indentifier: ${identifier}`);
+  }
+}

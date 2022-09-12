@@ -2,6 +2,7 @@ import { Response, Request } from "express";
 
 import Version from "../utils/Version";
 import JsonResponse from "../models/JsonResponse";
+import NamingFormatTypes from "../utils/namingFormat/NamingFormatTypes";
 
 /**
  * Controller for getting the current version of the backend.
@@ -36,3 +37,9 @@ export function getAvailableFrontendVersion(req: Request, res: Response): void {
 export function tailLog(req: Request, res: Response): void {}
 
 export function downloadLog(req: Request, res: Response): void {}
+
+export function getNamingFormatTypes(req: Request, res: Response): void {
+  const namingFormatTypes = NamingFormatTypes.getInstance();
+  const types = namingFormatTypes.Types;
+  res.json(new JsonResponse(true, types));
+}
