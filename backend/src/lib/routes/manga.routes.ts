@@ -19,3 +19,11 @@ router.get("/:source/mangas/:mangaId", checkAuthenticated, mangaController.getMa
 router.get("/:source/mangas/:mangaId/chapters", checkAuthenticated, mangaController.getChapters);
 
 router.post("/:source/mangas/:mangaId/chapters/download", checkAuthenticated, mangaController.getPages);
+
+router.post("/startWatching", checkAuthenticated, mangaController.startWatching);
+
+router.post("/stopWatching", checkAuthenticated, mangaController.stopWatching);
+
+router.post("/updateWatching", checkAuthenticated, mangaController.updateWatching);
+
+router.get("/watched", checkAuthenticated, mangaController.getWatching);

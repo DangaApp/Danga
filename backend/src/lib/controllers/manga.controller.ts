@@ -1,22 +1,26 @@
 import { Response, Request } from "express";
+
 import { Sources } from "../sources/Sources";
 import JsonResponse from "../models/JsonResponse";
+import WatchedManga from "../providers/watchedManga.database";
+import { IUpdateWatchedManga } from "../interfaces/db/watchedManga";
+import Time from "../utils/Time";
 
 /**
  * Controller for getting the available sources.
  * @param req - The http request
  * @param res - The http response
  */
-export const getSources = (req: Request, res: Response) => {
+export function getSources(req: Request, res: Response) {
   res.json(new JsonResponse(true, { sources: Sources.getSourceNamesAndUrls() }));
-};
+}
 
 /**
  * Controller for getting all of the available manga titles for a particular source.
  * @param req - The http request
  * @param res - The http response
  */
-export const getTitles = async (req: Request, res: Response) => {
+export async function getTitles(req: Request, res: Response) {
   let qForceDownload = req.query.forceDownload;
   let forceDownload = false;
   if (typeof qForceDownload === "string") {
@@ -27,14 +31,14 @@ export const getTitles = async (req: Request, res: Response) => {
   console.log(forceDownload);
   let titles = await Sources.getTitles(req.params.source, forceDownload);
   res.json(new JsonResponse(true, titles));
-};
+}
 
 /**
  * Controller for getting all of the available manga titles
  * @param req - The http request
  * @param res - The http response
  */
-export const getAllTitles = async (req: Request, res: Response) => {
+export async function getAllTitles(req: Request, res: Response) {
   let qForceDownload = req.query.forceDownload;
   let forceDownload = false;
   if (typeof qForceDownload === "boolean") {
@@ -42,34 +46,34 @@ export const getAllTitles = async (req: Request, res: Response) => {
   }
   let titles = await Sources.getAllTitles(forceDownload);
   res.json(new JsonResponse(true, titles));
-};
+}
 
 /**
  * Controller for getting information about a particular manga.
  * @param req - The http request
  * @param res - The http response
  */
-export const getManga = async (req: Request, res: Response) => {
+export async function getManga(req: Request, res: Response) {
   let manga = await Sources.getManga(req.params.source, req.params.mangaId);
   res.json(new JsonResponse(true, manga));
-};
+}
 
 /**
  * Controller for getting the available chapters for a particular manga.
  * @param req - The http request
  * @param res - The http response
  */
-export const getChapters = async (req: Request, res: Response) => {
+export async function getChapters(req: Request, res: Response) {
   let chapters = await Sources.getChapters(req.params.source, req.params.mangaId);
   res.json(new JsonResponse(true, chapters));
-};
+}
 
 /**
  * Controller for requesting the download of the specified chapters.
  * @param req - The http request
  * @param res - The http response
  */
-export const getPages = async (req: Request, res: Response) => {
+export async function getPages(req: Request, res: Response) {
   let chapters = req.body.chapters;
   if (Array.isArray(chapters)) {
     for (let i = 0; i < chapters.length; i++) {
@@ -81,4 +85,54 @@ export const getPages = async (req: Request, res: Response) => {
     console.error(req.body);
     res.status(400).json(new JsonResponse(false, "Chapters must be an array."));
   }
-};
+}
+
+export async function startWatching(req: Request, res: Response) {
+  const db = WatchedManga.getInstance();
+  const { id, title, source, chapters } = req.body;
+
+  db.addManga(title, id, source, chapters);
+  res.status(400).json(new JsonResponse(true, `Started watching manga: ${id}`));
+}
+
+export function stopWatching(req: Request, res: Response) {
+  const db = WatchedManga.getInstance();
+  const id = req.body.id;
+
+  let result = db.deleteMangaById(id);
+  if (result) {
+    return res.json(new JsonResponse(true, `Stopped watching manga: ${id}`));
+  }
+  return res.status(400).json(new JsonResponse(false, `Failed to stop watching manga: ${id}`));
+}
+
+export function updateWatching(req: Request, res: Response) {
+  const db = WatchedManga.getInstance();
+
+  const id = req.body.id;
+
+  let newData: IUpdateWatchedManga = {};
+  if (req.body.source) {
+    newData.source = req.body.source;
+  }
+
+  if (req.body.chapters) {
+    newData.chapters = req.body.chapters;
+  }
+
+  newData.updateDate = Time.getCurrentTime().getTime();
+
+  let result = db.updateManga(id, newData);
+
+  if (result) {
+    return res.json(new JsonResponse(true, `Successfully update manga: ${id}`));
+  }
+  return res.status(400).json(new JsonResponse(false, `Error updating manga: ${id}`));
+}
+
+export function getWatching(req: Request, res: Response) {
+  const db = WatchedManga.getInstance();
+
+  const allMangas = db.getAllManga();
+  res.json(new JsonResponse(true, allMangas));
+}

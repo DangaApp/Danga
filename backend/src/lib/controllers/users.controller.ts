@@ -52,3 +52,33 @@ export function logout(req: Request, res: Response) {
 export function getRoles(req: Request, res: Response) {
   res.json(new JsonResponse(true, { roles: ROLES }));
 }
+
+export async function changePassword(req: Request, res: Response) {
+  const db = UsersDB.getInstance();
+  const { username, newPassword } = req.body;
+  let result = db.changePasswordByUsername(username, await bcrypt.hash(newPassword, 10));
+  if (result) {
+    return res.json(new JsonResponse(true, `Password changed for user: ${username}`));
+  }
+  return res.status(401).json(new JsonResponse(false, `No user found with the username: ${username}`));
+}
+
+export function changePermissions(req: Request, res: Response) {
+  const db = UsersDB.getInstance();
+  const { username, newPermissions } = req.body;
+  let result = db.changePermissions(username, newPermissions);
+  if (result) {
+    return res.json(new JsonResponse(true, `Permissions changed for user: ${username}`));
+  }
+  return res.json(new JsonResponse(false, `No user found with the username: ${username}`));
+}
+
+export function removeUser(req: Request, res: Response) {
+  const db = UsersDB.getInstance();
+  const username = req.body.username;
+  let result = db.removeUser(username);
+  if (result) {
+    return res.json(new JsonResponse(true, "User has been removed"));
+  }
+  return res.json(new JsonResponse(false, `No user found with the username: ${username}`));
+}

@@ -57,13 +57,26 @@ export default class UserDB {
     return false;
   }
 
-  addPermission(username: string): boolean {
-    // TODO: Implement
+  changePermissions(username: string, newPermissions: Array<number>): boolean {
+    const key = this.getKeyFromUsername(username);
+    if (key) {
+      this.db.update(key, { permissions: newPermissions });
+      return true;
+    }
     return false;
   }
 
   getKeyFromUsername(username: string): string | number | undefined {
     return this.db.findKey("username", username);
+  }
+
+  changePasswordByUsername(username: string, newPassword: string): boolean {
+    const key = this.getKeyFromUsername(username);
+    if (key) {
+      this.db.update(key, { hashedPassword: newPassword });
+      return true;
+    }
+    return false;
   }
 
   private async ensureDefaultUser() {

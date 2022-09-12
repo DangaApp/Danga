@@ -2,6 +2,8 @@ import Enmap from "enmap";
 
 import WatchedManga from "../models/db/WatchedManga";
 import { EntryMissingException } from "../exceptions/DBExceptions";
+import { IUpdateWatchedManga } from "../interfaces/db/watchedManga";
+import Time from "../utils/Time";
 
 export default class WatchedMangaDB {
   private static instance: WatchedMangaDB;
@@ -23,9 +25,8 @@ export default class WatchedMangaDB {
     this.db.set(this.db.autonum, manga);
   }
 
-  addManga(title: string, id: string, source: string): void {
-    let createDate = new Date().getTime();
-    this.db.set(this.db.autonum, new WatchedManga(title, id, source, createDate));
+  addManga(title: string, id: string, source: string, chapters: Array<number>): void {
+    this.db.set(this.db.autonum, new WatchedManga(title, id, source, chapters));
   }
 
   getKeyByTitle(title: string): number | undefined {
@@ -62,21 +63,43 @@ export default class WatchedMangaDB {
     return this.db.findAll("source", source);
   }
 
-  deleteMangaByTitle(title: string): void {
+  deleteMangaByTitle(title: string): boolean {
     let key = this.getKeyByTitle(title);
     if (key) {
       this.db.delete(key);
+      return true;
     }
+    return false;
   }
 
-  deleteMangaById(id: string): void {
+  deleteMangaById(id: string): boolean {
     let key = this.getKeyById(id);
     if (key) {
       this.db.delete(key);
+      return true;
     }
+    return false;
   }
 
-  deleteMangaByKey(key: number): void {
-    this.db.delete(key);
+  deleteMangaByKey(key: number): boolean {
+    if (this.db.has(key)) {
+      this.db.delete(key);
+      return true;
+    }
+    return false;
+  }
+
+  updateManga(id: string, newData: IUpdateWatchedManga): boolean {
+    const key = this.getKeyById(id);
+    if (key) {
+      newData.updateDate = Time.getCurrentTime().getTime();
+      this.db.update(key, newData);
+      return true;
+    }
+    return false;
+  }
+
+  getAllManga(): Array<any> {
+    return Array.from(this.db.values());
   }
 }
