@@ -11,7 +11,8 @@ export default class SettingsDB {
   private constructor() {
     const defaults = {
       mediaManagement: {
-        saveFormat: "",
+        dirSaveFormat: "",
+        fileSaveFormat: "",
       },
       system: {
         loggingType: 1,
@@ -50,12 +51,20 @@ export default class SettingsDB {
   }
 
   // Media Management
-  setSaveFormat(newVal: string): void {
-    this.db.set("mediaManagement", newVal, "saveFormat");
+  setDirectorySaveFormat(newVal: string): void {
+    this.db.set("mediaManagement", newVal, "dirSaveFormat");
   }
 
-  getSaveFormat(): string {
-    return this.db.get("mediaManagement", "saveFormat");
+  getDirectorySaveFormat(): string {
+    return this.db.get("mediaManagement", "dirSaveFormat");
+  }
+
+  setFileSaveFormat(newVal: string): void {
+    this.db.set("mediaManagement", newVal, "fileSaveFormat");
+  }
+
+  getFileSaveFormat(): string {
+    return this.db.get("mediaManagement", "fileSaveFormat");
   }
 
   // System
