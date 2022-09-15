@@ -1,6 +1,6 @@
 # Danga
 
-[![Typedocs](https://github.com/strenkml/danga/actions/workflows/typedoc.yml/badge.svg?branch=master)](https://github.com/strenkml/danga/actions/workflows/typedoc.yml)
+[![Docs](https://github.com/strenkml/danga/actions/workflows/typedoc.yml/badge.svg?branch=master)](https://github.com/strenkml/danga/actions/workflows/typedoc.yml)
 
 Manga Downloader
 
