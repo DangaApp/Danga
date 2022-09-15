@@ -2,6 +2,7 @@ import Enmap from "enmap";
 
 import { IMediaManagement, ISystem } from "../interfaces/db/settings";
 import { LOG_LEVEL, OUTPUT_TYPE } from "../utils/Logger";
+import { ArchiveFileEndings } from "../models/db/settings";
 
 export default class SettingsDB {
   private static instance: SettingsDB;
@@ -13,6 +14,7 @@ export default class SettingsDB {
       mediaManagement: {
         dirSaveFormat: "",
         fileSaveFormat: "",
+        archiveFileEndings: ".cbz",
       },
       system: {
         loggingType: 1,
@@ -65,6 +67,14 @@ export default class SettingsDB {
 
   getFileSaveFormat(): string {
     return this.db.get("mediaManagement", "fileSaveFormat");
+  }
+
+  setArchiveFileEndings(newVal: ArchiveFileEndings): void {
+    this.db.set("mediaManagement", newVal, "archiveFileEndings");
+  }
+
+  getArchiveFileEndings(): ArchiveFileEndings {
+    return this.db.get("mediaManagement", "archiveFileEndings");
   }
 
   // System
