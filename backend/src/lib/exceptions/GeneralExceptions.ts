@@ -27,3 +27,9 @@ export class NamingFormatIndentifierNotFoundException extends Error {
     super(`There is no indentifier: ${identifier}`);
   }
 }
+
+export class InvalidValidationInputException extends Error {
+  constructor() {
+    super("Invalid validation input");
+  }
+}
