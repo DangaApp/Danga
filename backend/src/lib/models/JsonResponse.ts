@@ -5,14 +5,22 @@ export default class JsonResponse implements IJsonResponse {
   data: {};
   message: string;
 
-  constructor(success: boolean, arg: string | {}) {
+  constructor(success: boolean, arg: string | {}, arg2?: string | {}) {
     this.success = success;
 
     if (typeof arg == "string") {
       this.message = arg;
-      this.data = {};
+      if (arg2 && typeof arg2 != "string") {
+        this.data = arg2;
+      } else {
+        this.data = {};
+      }
     } else {
-      this.message = "";
+      if (arg2 && typeof arg2 == "string") {
+        this.message = arg2;
+      } else {
+        this.message = "";
+      }
       this.data = arg;
     }
   }

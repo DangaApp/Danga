@@ -1,10 +1,14 @@
-import { LOG_LEVEL } from "../../utils/Logger";
+import { LOG_LEVEL, OUTPUT_TYPE } from "../../utils/Logger";
+import { ArchiveFileEndings } from "../../models/db/settings";
 
 export interface IMediaManagement {
-  saveFormat: string;
+  dirSaveFormat: string;
+  fileSaveFormat: string;
+  archiveFileEndings: ArchiveFileEndings;
 }
 
 export interface ISystem {
+  loggingType: OUTPUT_TYPE;
   loggingLevel: LOG_LEVEL;
   logsToKeep: number;
   enableAutoBackup: boolean;

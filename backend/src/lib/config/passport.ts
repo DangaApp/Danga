@@ -14,7 +14,7 @@ export default function initialize(passport: PassportStatic) {
     new LocalStrategy(
       { usernameField: "username", passwordField: "password" },
       async (username: string, password: string, done) => {
-        const user = db.getUserByUsername(username);
+        const user = db.getUserByUsername(username.toLowerCase());
         // Check if the user exists
         if (!user) {
           return done(null, false, new JsonResponse(false, constants.incorrectCredentialsError));

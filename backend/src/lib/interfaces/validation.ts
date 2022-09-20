@@ -7,23 +7,21 @@ export interface IValidationError {
 }
 
 export interface IStringValidationOptions {
-  kind: "string";
   minimumLength?: number;
-  maxLength?: number;
+  maximumLength?: number;
   exactLength?: number;
-  allLowerCase: boolean;
-  allUpperCase: boolean;
-  regex: RegExp;
+  allLowerCase?: boolean;
+  allUpperCase?: boolean;
+  regex?: RegExp;
+  regexReason?: string;
 }
 
 export interface INumberValidationOptions {
-  kind: "number";
   minValue?: number;
   maxValue?: number;
   wholeNumber?: boolean;
 }
 
-export enum VALIDATION_KINDS {
-  STRING = "string",
-  NUMBER = "number",
+export interface IEnumValidationOptions {
+  enum: any;
 }
