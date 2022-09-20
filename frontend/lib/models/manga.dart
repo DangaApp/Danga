@@ -22,15 +22,15 @@ class Manga {
         MangaDetails(authors, genres, releaseDate, status, description);
   }
 
-  factory Manga.fromJson(Map<String, dynamic> json) {
-    return Manga(
-        json["id"],
-        json["url"],
-        json["title"],
-        json["coverImageUrl"],
-        json["details"]["authors"],
-        json["details"]["genres"],
-        json["details"]["releaseDate"],
-        json["details"]["status"]);
-  }
+  // factory Manga.fromJson(Map<String, dynamic> json) {
+  //   return Manga(
+  //       json["id"],
+  //       json["url"],
+  //       json["title"],
+  //       json["coverImageUrl"],
+  //       json["details"]["authors"],
+  //       json["details"]["genres"],
+  //       json["details"]["releaseDate"],
+  //       json["details"]["status"]);
+  // }
 }
