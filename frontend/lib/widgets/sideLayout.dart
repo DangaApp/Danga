@@ -22,6 +22,11 @@ class SideLayout extends StatelessWidget {
                 onTap: () {},
               ),
               ListTile(
+                title: Text("Import", style: buttonStyle),
+                leading: Icon(Icons.import_export_rounded, color: textColor),
+                onTap: () {},
+              ),
+              ListTile(
                 title: Text("Library", style: buttonStyle),
                 leading: Icon(Icons.library_books, color: textColor),
                 onTap: () {},

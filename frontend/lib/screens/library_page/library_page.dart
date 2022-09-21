@@ -13,12 +13,6 @@ class LibraryPage extends StatelessWidget {
         MangaPhoto(
           onPress: () {},
         ));
-
-    List<MultiSelectItem<String>> sourceOptions = [
-      MultiSelectItem<String>("MangaLife", "Manga 4 Life"),
-      MultiSelectItem<String>("MangaDex", "Manga Dex"),
-      MultiSelectItem<String>("SomethingElse", "Something Else"),
-    ];
     return Container(
       child: Column(children: [
         Expanded(
@@ -27,15 +21,23 @@ class LibraryPage extends StatelessWidget {
             padding: EdgeInsets.only(top: 10, left: 10),
             color: Colors.red,
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                MultiSelectDialogField(
-                  items: sourceOptions,
-                  onConfirm: (List<String> list) {},
-                  buttonText: Text("Sources"),
-                  dialogWidth: MediaQuery.of(context).size.width * .15,
-                  dialogHeight: MediaQuery.of(context).size.height * .4,
-                  backgroundColor: Colors.purple,
+                TextButton(
+                  child: Text("View"),
+                  onPressed: () {},
                 ),
+                TextButton(
+                  child: Text("Filter"),
+                  onPressed: () {},
+                ),
+                TextButton(
+                  child: Text("Sort"),
+                  onPressed: () {},
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 10),
+                )
               ],
             ),
           ),
