@@ -15,6 +15,7 @@ export interface IManga {
 export interface IChapter {
   url: string;
   title: string;
+  number: number;
   mangaId: string;
 }
 

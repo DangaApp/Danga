@@ -1,8 +1,9 @@
 import NamingFormatTypes from "./NamingFormatTypes";
 import Manga from "../../models/mangas/Manga";
 import { NamingFormatIndentifierNotFoundException } from "../../exceptions/GeneralExceptions";
+import SettingsDB from "../../providers/settings.database";
 
-export function replacePathWithInfo(manga: Manga, chapterTitle: string, chapterNumber: number, fileFormat: string): string {
+function replacePathWithInfo(manga: Manga, chapterTitle: string, chapterNumber: number, fileFormat: string): string {
   const types = NamingFormatTypes.getInstance();
   const identifiers = types.getAllIdentifiers();
 
@@ -30,4 +31,18 @@ function getValueFromIdentifer(manga: Manga, chapterTitle: string, chapterNumber
     default:
       throw new NamingFormatIndentifierNotFoundException(identifier);
   }
+}
+
+export function retrieveAndReplaceDir(manga: Manga, chapterTitle: string, chapterNumber: number) {
+  const db = SettingsDB.getInstance();
+  const dirFormat = db.getDirectorySaveFormat();
+
+  return replacePathWithInfo(manga, chapterTitle, chapterNumber, dirFormat);
+}
+
+export function retrieveAndReplaceFile(manga: Manga, chapterTitle: string, chapterNumber: number) {
+  const db = SettingsDB.getInstance();
+  const fileFormat = db.getFileSaveFormat();
+
+  return replacePathWithInfo(manga, chapterTitle, chapterNumber, fileFormat);
 }

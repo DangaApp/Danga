@@ -12,6 +12,9 @@ import { Logger } from "../utils/Logger";
 import Files from "../utils/Files";
 import { DownloadManager } from "../utils/downloader/DownloadManager";
 
+import SettingsDB from "../providers/settings.database";
+import { retrieveAndReplaceDir, retrieveAndReplaceFile } from "../utils/namingFormat/namingFormat";
+
 import { InvalidSourceException } from "../exceptions/GeneralExceptions";
 
 export abstract class Sources {
@@ -85,6 +88,8 @@ export abstract class Sources {
   static async downloadChapter(sourceName: string, chapter: Chapter): Promise<void> {
     const pages = await this.getPages(sourceName, chapter);
     const manga = await this.getManga(sourceName, chapter.mangaId);
+
+    const db = SettingsDB.getInstance();
     return new Promise<void>(async (resolve, reject) => {
       if (pages.length > 0) {
         const downloadManager = DownloadManager.getInstance();
@@ -93,7 +98,8 @@ export abstract class Sources {
         const baseMangaPath = process.env.MANGA_DIR || "/manga";
 
         const downloadDir = path.resolve(baseDownloadPath, "tmp", chapter.mangaId, chapter.title);
-        const finalArchiveDir = path.resolve(baseMangaPath, manga.title);
+        const finalArchiveDir = path.resolve(baseMangaPath, retrieveAndReplaceDir(manga, chapter.title, chapter.number));
+        finalArchiveDir;
         const archiveName = `${chapter.title}.cbz`;
         Files.createDirectory(downloadDir);
 
