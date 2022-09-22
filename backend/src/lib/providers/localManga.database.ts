@@ -1,15 +1,13 @@
-import Enmap from "enmap";
+import Database from "../providers/database";
 
 import LocalManga from "../models/db/LocalManga";
 import { EntryMissingException } from "../exceptions/DBExceptions";
 
-export default class LocalMangaDB {
+export default class LocalMangaDB extends Database {
   private static instance: LocalMangaDB;
 
-  private db: Enmap;
-
   private constructor() {
-    this.db = new Enmap({ name: "localManga" });
+    super("localManga");
   }
 
   static getInstance() {

@@ -1,17 +1,15 @@
-import Enmap from "enmap";
+import Database from "../providers/database";
 
 import WatchedManga from "../models/db/WatchedManga";
 import { EntryMissingException } from "../exceptions/DBExceptions";
 import { IUpdateWatchedManga } from "../interfaces/db/watchedManga";
 import Time from "../utils/Time";
 
-export default class WatchedMangaDB {
+export default class WatchedMangaDB extends Database {
   private static instance: WatchedMangaDB;
 
-  private db: Enmap;
-
   private constructor() {
-    this.db = new Enmap({ name: "watchedManga" });
+    super("watchedManga");
   }
 
   static getInstance(): WatchedMangaDB {

@@ -1,16 +1,15 @@
-import Enmap from "enmap";
+import Database from "../providers/database";
+
 import User from "../models/auth/User";
 import * as authConfig from "../config/authentication.config.json";
 
 import bcrypt from "bcrypt";
 
-export default class UserDB {
+export default class UserDB extends Database {
   private static instance: UserDB;
 
-  private db;
-
   private constructor() {
-    this.db = new Enmap({ name: "users" });
+    super("users");
     this.ensureDefaultUser();
   }
 

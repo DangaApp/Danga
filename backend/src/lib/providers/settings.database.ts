@@ -1,15 +1,15 @@
-import Enmap from "enmap";
+import Database from "../providers/database";
 
 import { IMediaManagement, ISystem } from "../interfaces/db/settings";
 import { LOG_LEVEL, OUTPUT_TYPE } from "../utils/Logger";
 import { ArchiveFileEndings } from "../models/db/settings";
 
-export default class SettingsDB {
+export default class SettingsDB extends Database {
   private static instance: SettingsDB;
 
-  private db: Enmap;
-
   private constructor() {
+    super("settings");
+
     const defaults = {
       mediaManagement: {
         dirSaveFormat: "",
@@ -26,7 +26,6 @@ export default class SettingsDB {
       },
     };
 
-    this.db = new Enmap({ name: "settings" });
     if (!this.db.has("mediaManagement")) {
       this.db.set("mediaManagement", defaults.mediaManagement);
     }
