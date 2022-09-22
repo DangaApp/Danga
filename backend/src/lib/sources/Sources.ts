@@ -99,8 +99,8 @@ export abstract class Sources {
 
         const downloadDir = path.resolve(baseDownloadPath, "tmp", chapter.mangaId, chapter.title);
         const finalArchiveDir = path.resolve(baseMangaPath, retrieveAndReplaceDir(manga, chapter.title, chapter.number));
-        finalArchiveDir;
-        const archiveName = `${chapter.title}.cbz`;
+        const finalArchiveFileName = retrieveAndReplaceFile(manga, chapter.title, chapter.number);
+        const archiveName = `${finalArchiveFileName}${db.getArchiveFileEndings()}`;
         Files.createDirectory(downloadDir);
 
         const queueName = `${chapter.mangaId} - ${chapter.title}`;
