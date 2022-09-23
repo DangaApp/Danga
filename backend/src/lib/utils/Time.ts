@@ -32,4 +32,26 @@ export default abstract class Time {
     }
     return diff;
   }
+
+  static getBackupFormattedDate(): string {
+    let time = this.getCurrentTime();
+    let month = time.getMonth() + 1;
+    let day = time.getDate();
+    let year = time.getFullYear();
+
+    return `${month}-${day}-${year}`;
+  }
+
+  static getBackupFormattedDateWithTime(): string {
+    let time = this.getCurrentTime();
+    let month = time.getMonth() + 1;
+    let day = time.getDate();
+    let year = time.getFullYear();
+
+    let hour = time.getHours();
+    let minute = this.prefixZero(time.getMinutes());
+    let second = this.prefixZero(time.getSeconds());
+
+    return `${month}-${day}-${year}--${hour}:${minute}:${second}`;
+  }
 }

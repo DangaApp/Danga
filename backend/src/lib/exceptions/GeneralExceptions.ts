@@ -33,3 +33,9 @@ export class InvalidValidationInputException extends Error {
     super("Invalid validation input");
   }
 }
+
+export class InvalidDatabaseNameException extends Error {
+  constructor(dbName: string) {
+    super(`The database ${dbName} does not exist`);
+  }
+}

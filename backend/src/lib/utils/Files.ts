@@ -1,6 +1,7 @@
 import fs from "fs";
 import archiver from "archiver";
 import path from "path";
+import unzip from "unzip";
 
 import { Logger } from "./Logger";
 
@@ -71,6 +72,16 @@ export default abstract class Files {
   }
 
   /**
+   * Unzips a zip file
+   *
+   * @param zipPath - The directory of the zip file
+   * @param destDir - The directory where the file will be unzipped to
+   */
+  static unzip(zipPath: string, destDir: string): void {
+    fs.createReadStream(zipPath).pipe(unzip.Extract({ path: destDir }));
+  }
+
+  /**
    * Delete a file
    *
    * @param filePath - The path of the file to be deleted
@@ -125,5 +136,46 @@ export default abstract class Files {
         Logger.error(`Failed copying ${srcPath} to ${destPath}`, "copyFile");
       }
     }
+  }
+
+  /**
+   * Writes a string to a specified file
+   *
+   * @param str - The strin gto be written to the file
+   * @param path - The path of the file to write the string to
+   * @param overwrite Whether or not the file should be overwritten to. Defaults to false. When false the contents are appended
+   */
+  static writeStringToFile(str: string, filePath: string, overwrite: boolean = false): void {
+    let mode = "a";
+    if (overwrite) {
+      mode = "w";
+    }
+    fs.writeFileSync(filePath, str, { mode: mode });
+  }
+
+  /**
+   * Reads the contents of a file
+   *
+   * @param filePath - The path of the file to read the contents of
+   * @returns - A string containing the contents of the file
+   */
+  static readStringFromFile(filePath: string): string {
+    return fs.readFileSync(filePath).toString();
+  }
+
+  /**
+   * Gets the contents of a directory
+   *
+   * @param dir - The path of the directory to get the contents of
+   * @param includeDirs - Whether or not to include other directories in the results. Defaults to false.
+   * @returns - An array of the contents in the directory
+   */
+  static getFilesInDir(dir: string, includeDirs: boolean = false): Array<fs.Dirent> {
+    let contents = fs.readdirSync(dir, { withFileTypes: true });
+
+    if (!includeDirs) {
+      return contents.filter((file) => file.isFile() == true);
+    }
+    return contents;
   }
 }
