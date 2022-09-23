@@ -10,7 +10,7 @@ import Files from "../Files";
 import Time from "../Time";
 import { Logger } from "../Logger";
 
-import { BACKUPABLE_DBS } from "./backupableDBs";
+import { BACKUPABLE_DBS, BackupRestoreTransactionIDs } from "./common";
 
 function backupDB(dbName: BACKUPABLE_DBS, outDir: string): void {
   let db;

@@ -1,6 +1,6 @@
 import path from "path";
 
-import { BACKUPABLE_DBS } from "./backupableDBs";
+import { BACKUPABLE_DBS, BackupRestoreTransactionIDs } from "./common";
 import { backupSpecificDBs } from "./Backup";
 
 import Files from "../Files";
