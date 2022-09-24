@@ -8,6 +8,7 @@ import bodyParser from "body-parser";
 import * as dotenv from "dotenv";
 import path from "path";
 import passport from "passport";
+import fileUpload from "express-fileupload";
 
 /* -------------------------------------------------------------------------- */
 /*                                    Utils                                   */
@@ -70,6 +71,8 @@ const app = express();
 
 // Logging middleware
 app.use(loggerMiddleware.expressLogger);
+
+app.use(fileUpload({ createParentPath: true }));
 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));

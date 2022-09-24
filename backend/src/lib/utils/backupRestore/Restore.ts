@@ -13,39 +13,50 @@ import WatchedMangaDB from "../../providers/watchedManga.database";
 
 import { InvalidDatabaseNameException } from "../../exceptions/GeneralExceptions";
 
-export function restore(backupZipPath: string): void {
-  const unzipPath = `/tmp/${Time.getBackupFormattedDate()}`;
-  Files.createDirectory(unzipPath);
-  Files.unzip(backupZipPath, unzipPath);
+export function restore(backupZipPath: string): string {
+  const transIds = BackupRestoreTransactionIDs.getInstance();
 
-  let files = Files.getFilesInDir(unzipPath, false);
+  const id = transIds.createNewID();
+  let promise = new Promise<void>((resolve, reject) => {
+    const unzipPath = `/tmp/${Time.getBackupFormattedDate()}`;
+    Files.createDirectory(unzipPath);
+    Files.unzip(backupZipPath, unzipPath);
 
-  let dbsToRestore: Array<{ name: BACKUPABLE_DBS; fileName: string }> = [];
-  const dbNameRegex = /^.+_([a-zA-Z]+)\.json$/;
-  files.forEach((file) => {
-    let match = file.name.match(dbNameRegex);
-    if (match) {
-      let dbName = match[1];
+    let files = Files.getFilesInDir(unzipPath, false);
 
-      if ((dbName as BACKUPABLE_DBS) != undefined) {
-        dbsToRestore.push({ name: dbName as BACKUPABLE_DBS, fileName: file.name });
+    let dbsToRestore: Array<{ name: BACKUPABLE_DBS; fileName: string }> = [];
+    const dbNameRegex = /^.+_([a-zA-Z]+)\.json$/;
+    files.forEach((file) => {
+      let match = file.name.match(dbNameRegex);
+      if (match) {
+        let dbName = match[1];
+
+        if ((dbName as BACKUPABLE_DBS) != undefined) {
+          dbsToRestore.push({ name: dbName as BACKUPABLE_DBS, fileName: file.name });
+        }
       }
-    }
+    });
+
+    Logger.info(`Starting DB restore for the following databases: ${dbsToRestore.map((db) => db.name).join(", ")}`, "DB Restore");
+
+    // Backup databases before restoring
+    backupSpecificDBs("/backups", ...dbsToRestore.map((db) => db.name));
+
+    dbsToRestore.forEach((n) => {
+      // Get the contents of the file
+      let fileContents = Files.readStringFromFile(path.join(unzipPath, n.fileName));
+      restoreDB(n.name, fileContents);
+    });
+
+    Files.deleteDirectory(unzipPath, "Cleaning up unzipped restore files");
+    Logger.info(`Successfully restored the following DBs: ${dbsToRestore.map((db) => db.name).join(", ")}`, "DB Restore");
+    resolve();
   });
 
-  Logger.info(`Starting DB restore for the following databases: ${dbsToRestore.map((db) => db.name).join(", ")}`, "DB Restore");
-
-  // Backup databases before restoring
-  backupSpecificDBs("/backups", ...dbsToRestore.map((db) => db.name));
-
-  dbsToRestore.forEach((n) => {
-    // Get the contents of the file
-    let fileContents = Files.readStringFromFile(path.join(unzipPath, n.fileName));
-    restoreDB(n.name, fileContents);
+  promise.then(() => {
+    transIds.markIdComplete(id);
   });
-
-  Files.deleteDirectory(unzipPath, "Cleaning up unzipped restore files");
-  Logger.info(`Successfully restored the following DBs: ${dbsToRestore.map((db) => db.name).join(", ")}`, "DB Restore");
+  return id;
 }
 
 function restoreDB(dbName: BACKUPABLE_DBS, restoreString: string): void {

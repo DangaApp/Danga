@@ -20,3 +20,11 @@ router.get("/tailLog", checkAuthenticated, hasPerms(roles.ADMIN), adminControlle
 router.get("/downloadLog", checkAuthenticated, hasPerms(roles.ADMIN), adminController.downloadLog);
 
 router.get("/namingFormatTypes", checkAuthenticated, hasPerms(roles.ADMIN), adminController.getNamingFormatTypes);
+
+router.get("/getBackupableDBs", checkAuthenticated, hasPerms(roles.ADMIN), adminController.getBackupableDBs);
+
+router.post("/backupDBs", checkAuthenticated, hasPerms(roles.ADMIN), adminController.backupDBs);
+
+router.post("/restoreDBS", checkAuthenticated, hasPerms(roles.ADMIN), adminController.restoreDBs);
+
+router.post("/checkTransId", checkAuthenticated, hasPerms(roles.ADMIN), adminController.checkTransId);

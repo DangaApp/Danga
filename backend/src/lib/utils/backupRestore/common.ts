@@ -22,20 +22,33 @@ export class BackupRestoreTransactionIDs {
     return BackupRestoreTransactionIDs.instance;
   }
 
-  createNewID() {
+  createNewID(): string {
     const id = this.generateID();
     this.currentIDs.push(new TransactionID(id));
+    return id;
   }
 
   markIdComplete(id: string): void {
-    let obj = this.currentIDs.find((i) => i.id == id);
-    if (obj) {
-      obj.status = TRANSACTION_STATUS.COMPLETE;
+    let transId = this.findTransIdFromId(id);
+    if (transId) {
+      transId.status = TRANSACTION_STATUS.COMPLETE;
     }
+  }
+
+  getIdStatus(id: string): TRANSACTION_STATUS | undefined {
+    let transId = this.findTransIdFromId(id);
+    if (transId) {
+      return transId.status;
+    }
+    return undefined;
   }
 
   removeAllIDs(): void {
     this.currentIDs = [];
+  }
+
+  private findTransIdFromId(id: string): TransactionID | undefined {
+    return this.currentIDs.find((i) => i.id == id);
   }
 
   private generateID(): string {

@@ -1,15 +1,21 @@
 import { Response, Request } from "express";
+import path from "path";
 
 import Version from "../utils/Version";
 import JsonResponse from "../models/JsonResponse";
 import NamingFormatTypes from "../utils/namingFormat/NamingFormatTypes";
+import { TRANSACTION_STATUS } from "../interfaces/transactionID";
+import { backupSpecificDBs } from "../utils/backupRestore/Backup";
+import { restore } from "../utils/backupRestore/Restore";
+import { BackupRestoreTransactionIDs, BACKUPABLE_DBS } from "../utils/backupRestore/common";
+import Files from "../utils/Files";
 
 /**
  * Controller for getting the current version of the backend.
  * @param req - The http request
  * @param res - The http response
  */
-export function getVersion(req: Request, res: Response): void {
+export function getVersion(req: Request, res: Response) {
   let version = Version.getCurrentVersion();
   res.json(new JsonResponse(true, { version: version }));
 }
@@ -19,7 +25,7 @@ export function getVersion(req: Request, res: Response): void {
  * @param req - The http request
  * @param res - The http response
  */
-export function getAvailableBackendVersion(req: Request, res: Response): void {
+export function getAvailableBackendVersion(req: Request, res: Response) {
   let newVersion = Version.checkAvailableBackendVersion();
   res.json(new JsonResponse(true, { newBackendVersion: newVersion }));
 }
@@ -29,17 +35,67 @@ export function getAvailableBackendVersion(req: Request, res: Response): void {
  * @param req - The http request
  * @param res - The http response
  */
-export function getAvailableFrontendVersion(req: Request, res: Response): void {
+export function getAvailableFrontendVersion(req: Request, res: Response) {
   let newVersion = Version.checkAvailableFrontendVersion();
   res.json(new JsonResponse(true, { newFrontendVersion: newVersion }));
 }
 
-export function tailLog(req: Request, res: Response): void {}
+export function tailLog(req: Request, res: Response) {}
 
-export function downloadLog(req: Request, res: Response): void {}
+export function downloadLog(req: Request, res: Response) {}
 
-export function getNamingFormatTypes(req: Request, res: Response): void {
+export function getNamingFormatTypes(req: Request, res: Response) {
   const namingFormatTypes = NamingFormatTypes.getInstance();
   const types = namingFormatTypes.Types;
   res.json(new JsonResponse(true, types));
+}
+
+export function getBackupableDBs(req: Request, res: Response) {
+  let dbs = Object.values(BACKUPABLE_DBS);
+  res.json(new JsonResponse(true, dbs));
+}
+
+export function backupDBs(req: Request, res: Response) {
+  let dbNames = req.body.dbNames;
+  if (Array.isArray(dbNames) && dbNames.every((val) => typeof val == "string")) {
+    const id = backupSpecificDBs(dbNames.toString());
+    res.json(new JsonResponse(true, { id: id }));
+  } else {
+    res.status(400).json(new JsonResponse(false, "Invalid body format"));
+  }
+}
+
+export function restoreDBs(req: Request, res: Response) {
+  if (!req.files) {
+    return res.status(400).json(new JsonResponse(false, "Missing file to restore"));
+  }
+
+  let restoreFile = req.files.restoreFile;
+  if (restoreFile && !Array.isArray(restoreFile)) {
+    const uploadsLoc = "/tmp/uploads";
+    Files.createDirectory(uploadsLoc);
+    const fileLoc = path.join(uploadsLoc, restoreFile.name);
+    restoreFile.mv(fileLoc);
+    const id = restore(fileLoc);
+    return res.json(new JsonResponse(true, { id: id }));
+  } else {
+    return res.status(400).json(new JsonResponse(false, "Missing file to restore"));
+  }
+}
+
+export function checkTransId(req: Request, res: Response) {
+  const id = req.body.id;
+  if (id) {
+    const transIds = BackupRestoreTransactionIDs.getInstance();
+    const status = transIds.getIdStatus(id);
+    if (status) {
+      if (status == TRANSACTION_STATUS.COMPLETE) {
+        return res.json(new JsonResponse(true, "Complete"));
+      }
+      return res.json(new JsonResponse(true, "Running"));
+    }
+    return res.status(400).json(new JsonResponse(false, "There is no transaction with that ID"));
+  } else {
+    return res.status(400).json(new JsonResponse(false, "Missing id in body"));
+  }
 }

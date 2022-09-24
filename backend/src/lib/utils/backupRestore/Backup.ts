@@ -38,25 +38,32 @@ function backupDB(dbName: BACKUPABLE_DBS, outDir: string): void {
   }
 }
 
-export function backupSpecificDBs(outDir: string, ...dbs: BACKUPABLE_DBS[]): void {
+export function backupSpecificDBs(outDir: string, ...dbs: BACKUPABLE_DBS[]): string {
   Logger.info(`Starting backup for following DBs: ${dbs.join(", ")}`, "DB Backup");
-  // Create tmp directory in /tmp using the date as the directory name
-  const tmpDir = `/tmp/${Time.getBackupFormattedDate()}`;
-  Files.createDirectory(tmpDir);
 
-  dbs.forEach((db) => {
-    backupDB(db, tmpDir);
+  const transIds = BackupRestoreTransactionIDs.getInstance();
+
+  const id = transIds.createNewID();
+  let promise = new Promise<void>((resolve, reject) => {
+    // Create tmp directory in /tmp using the date as the directory name
+    const tmpDir = `/tmp/${Time.getBackupFormattedDate()}`;
+    Files.createDirectory(tmpDir);
+
+    dbs.forEach((db) => {
+      backupDB(db, tmpDir);
+    });
+
+    const zipFileName = `${Time.getBackupFormattedDateWithTime()}.zip`;
+    Files.zipDirectory(tmpDir, outDir, zipFileName);
+    Files.deleteDirectory(tmpDir, "Deleting temporary backup directory");
+    Logger.info(
+      `Successfully backed up DBs: ${dbs.join(", ")}. Backup can be found here: ${path.join(outDir, zipFileName)}`,
+      "DB Backup"
+    );
+    resolve();
   });
-
-  const zipFileName = `${Time.getBackupFormattedDateWithTime()}.zip`;
-  Files.zipDirectory(tmpDir, outDir, zipFileName);
-  Files.deleteDirectory(tmpDir, "Deleting temporary backup directory");
-  Logger.info(
-    `Successfully backed up DBs: ${dbs.join(", ")}. Backup can be found here: ${path.join(outDir, zipFileName)}`,
-    "DB Backup"
-  );
-}
-
-export function backupAllDBs(outDir: string): void {
-  backupSpecificDBs(outDir, BACKUPABLE_DBS.SETTINGS, BACKUPABLE_DBS.USERS, BACKUPABLE_DBS.WATCHED_MANGAS);
+  promise.then(() => {
+    transIds.markIdComplete(id);
+  });
+  return id;
 }
