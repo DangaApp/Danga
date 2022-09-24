@@ -1,3 +1,4 @@
+// Info for a UI element
 export default class Field {
   constructor(
     public name: string,
