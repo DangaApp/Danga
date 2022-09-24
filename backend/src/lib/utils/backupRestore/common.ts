@@ -1,5 +1,5 @@
 import TransactionID from "../../models/TransactionID";
-import { TRANSACTION_STATUS } from "../../interfaces/transactionID";
+import { TRANSACTION_STATUS, TRANSACTION_TYPE } from "../../interfaces/transactionID";
 
 // There is no point in backing up the localManga db since it gets blown away every time there is a scan
 export enum BACKUPABLE_DBS {
@@ -22,9 +22,9 @@ export class BackupRestoreTransactionIDs {
     return BackupRestoreTransactionIDs.instance;
   }
 
-  createNewID(): string {
+  createNewID(type: TRANSACTION_TYPE): string {
     const id = this.generateID();
-    this.currentIDs.push(new TransactionID(id));
+    this.currentIDs.push(new TransactionID(id, type));
     return id;
   }
 

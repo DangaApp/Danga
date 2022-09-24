@@ -11,6 +11,7 @@ import Time from "../Time";
 import { Logger } from "../Logger";
 
 import { BACKUPABLE_DBS, BackupRestoreTransactionIDs } from "./common";
+import { TRANSACTION_TYPE } from "../../interfaces/transactionID";
 
 function backupDB(dbName: BACKUPABLE_DBS, outDir: string): void {
   let db;
@@ -43,7 +44,7 @@ export function backupSpecificDBs(outDir: string, ...dbs: BACKUPABLE_DBS[]): str
 
   const transIds = BackupRestoreTransactionIDs.getInstance();
 
-  const id = transIds.createNewID();
+  const id = transIds.createNewID(TRANSACTION_TYPE.BACKUP);
   let promise = new Promise<void>((resolve, reject) => {
     // Create tmp directory in /tmp using the date as the directory name
     const tmpDir = `/tmp/${Time.getBackupFormattedDate()}`;

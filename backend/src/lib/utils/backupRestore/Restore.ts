@@ -2,6 +2,7 @@ import path from "path";
 
 import { BACKUPABLE_DBS, BackupRestoreTransactionIDs } from "./common";
 import { backupSpecificDBs } from "./Backup";
+import { TRANSACTION_TYPE } from "../../interfaces/transactionID";
 
 import Files from "../Files";
 import Time from "../Time";
@@ -16,7 +17,7 @@ import { InvalidDatabaseNameException } from "../../exceptions/GeneralExceptions
 export function restore(backupZipPath: string): string {
   const transIds = BackupRestoreTransactionIDs.getInstance();
 
-  const id = transIds.createNewID();
+  const id = transIds.createNewID(TRANSACTION_TYPE.RESTORE);
   let promise = new Promise<void>((resolve, reject) => {
     const unzipPath = `/tmp/${Time.getBackupFormattedDate()}`;
     Files.createDirectory(unzipPath);
