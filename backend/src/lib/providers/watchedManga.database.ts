@@ -9,7 +9,8 @@ export default class WatchedMangaDB extends Database {
   private static instance: WatchedMangaDB;
 
   private constructor() {
-    super("watchedManga");
+    const convertToNewSchema = () => {};
+    super("watchedManga", 1, convertToNewSchema);
   }
 
   static getInstance(): WatchedMangaDB {

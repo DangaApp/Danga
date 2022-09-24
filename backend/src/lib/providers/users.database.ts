@@ -9,7 +9,8 @@ export default class UserDB extends Database {
   private static instance: UserDB;
 
   private constructor() {
-    super("users");
+    const convertToNewSchema = () => {};
+    super("users", 1, convertToNewSchema);
     this.ensureDefaultUser();
   }
 

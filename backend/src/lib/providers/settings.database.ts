@@ -8,7 +8,8 @@ export default class SettingsDB extends Database {
   private static instance: SettingsDB;
 
   private constructor() {
-    super("settings");
+    const convertToNewSchema = () => {};
+    super("settings", 1, convertToNewSchema);
 
     const defaults = {
       mediaManagement: {

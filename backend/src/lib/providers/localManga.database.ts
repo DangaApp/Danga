@@ -7,7 +7,8 @@ export default class LocalMangaDB extends Database {
   private static instance: LocalMangaDB;
 
   private constructor() {
-    super("localManga");
+    const convertToNewSchema = () => {};
+    super("localManga", 1, convertToNewSchema);
   }
 
   static getInstance() {
