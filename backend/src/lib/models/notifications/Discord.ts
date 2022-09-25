@@ -1,4 +1,4 @@
-import fetch from "node-fetch";
+import axios from "axios";
 
 import Notification from "./Notification";
 import { Logger } from "../../utils/Logger";
@@ -17,14 +17,8 @@ export default class Discord extends Notification {
       content: message,
     };
 
-    fetch(this.webhookURL, {
-      method: "POST",
-      headers: {
-        "Content-type": "application/json",
-      },
-      body: JSON.stringify(params),
-    }).then((res) => {
-      Logger.info(res, `Discord notification: ${this.name}`);
+    axios.post(this.webhookURL, JSON.stringify(params), { headers: { "content-type": "application/json" } }).then((res) => {
+      Logger.info(res, "Discord Notification");
     });
   }
 
