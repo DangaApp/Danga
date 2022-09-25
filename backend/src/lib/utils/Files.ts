@@ -1,7 +1,7 @@
 import fs from "fs";
 import archiver from "archiver";
 import path from "path";
-import unzip from "unzip";
+import unzip from "unzipper";
 
 import { Logger } from "./Logger";
 
