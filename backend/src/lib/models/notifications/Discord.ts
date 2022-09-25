@@ -2,11 +2,12 @@ import axios from "axios";
 
 import Notification from "./Notification";
 import { Logger } from "../../utils/Logger";
+import Field from "./Field";
 
 export default class Discord extends Notification {
   private enabled: boolean;
-  constructor(private name: string, private webhookURL: string, private username: string, private avatarURL: string) {
-    super("Discord");
+  constructor(name: string, private webhookURL: string, private username: string, private avatarURL: string) {
+    super("Discord", name);
     this.enabled = true;
   }
 
@@ -22,12 +23,32 @@ export default class Discord extends Notification {
     });
   }
 
-  get Name() {
-    return this.name;
-  }
-
-  set Name(newName: string) {
-    this.name = newName;
+  getUIFields(): Array<Field> {
+    let fields: Array<Field> = [];
+    fields.push(new Field("name", "Name", "The name of the notification", "", true, "Discord"));
+    fields.push(new Field("webhookURL", "Webhook URL", "The webhook url to be used", "", true));
+    fields.push(
+      new Field(
+        "username",
+        "Username",
+        "The username that will appear in Discord when messages are sent over the webhook",
+        "",
+        false,
+        "Danga"
+      )
+    );
+    // TODO: Replace TBD with a URL to the danga logo
+    fields.push(
+      new Field(
+        "avatarURL",
+        "Avatar URL",
+        "The URL of the avatar image to be used when sending messages over the webhook",
+        "",
+        false,
+        "TBD"
+      )
+    );
+    return fields;
   }
 
   get WebHookURL() {

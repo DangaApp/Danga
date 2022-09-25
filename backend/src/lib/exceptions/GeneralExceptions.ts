@@ -39,3 +39,9 @@ export class InvalidDatabaseNameException extends Error {
     super(`The database ${dbName} does not exist`);
   }
 }
+
+export class InvalidNotificationTypesException extends Error {
+  constructor() {
+    super("Invalid notification type");
+  }
+}

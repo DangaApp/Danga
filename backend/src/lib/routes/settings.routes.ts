@@ -13,3 +13,14 @@ router.post("/mediaManagement", checkAuthenticated, hasPerms(roles.ADMIN), setti
 
 router.get("/system", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.getSystem);
 router.post("/system", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.setSystem);
+
+router.get("/notifications/types", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.getNotificationTypes);
+router.get(
+  "/notifications/fields/:type",
+  checkAuthenticated,
+  hasPerms(roles.ADMIN),
+  settingsController.getNotificationTypeFields
+);
+router.post("/notifications/addNew", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.addNotification);
+router.post("/notifications/delete", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.deleteNotification);
+router.post("/notifications/update", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.updateNotification);
