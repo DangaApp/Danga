@@ -1,5 +1,6 @@
 import TransactionID from "../../models/TransactionID";
 import { TRANSACTION_STATUS, TRANSACTION_TYPE } from "../../interfaces/transactionID";
+import { customAlphabet } from "nanoid";
 
 // There is no point in backing up the localManga db since it gets blown away every time there is a scan
 export enum BACKUPABLE_DBS {
@@ -43,28 +44,14 @@ export class BackupRestoreTransactionIDs {
     return undefined;
   }
 
-  removeAllIDs(): void {
-    this.currentIDs = [];
-  }
-
   private findTransIdFromId(id: string): TransactionID | undefined {
     return this.currentIDs.find((i) => i.id == id);
   }
 
   private generateID(): string {
-    let result = "";
-    const idLength = 5;
+    const idLength = 7;
     const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    do {
-      for (let i = 0; i < idLength; i++) {
-        result += characters.charAt(Math.floor(Math.random() * characters.length));
-      }
-    } while (this.doesIDExist(result));
-
-    return result;
-  }
-
-  private doesIDExist(id: string): boolean {
-    return this.currentIDs.findIndex((i) => i.id == id) != -1;
+    const nanoid = customAlphabet(characters, idLength);
+    return nanoid();
   }
 }
