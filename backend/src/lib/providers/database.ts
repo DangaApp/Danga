@@ -1,5 +1,4 @@
 import Enmap from "enmap";
-import "../types/enmap/index";
 export default abstract class Database {
   protected db: Enmap;
   private schemaKeyName = "version";
