@@ -24,7 +24,7 @@
     "express-session": "^1.17.3",
     "file-stream-rotator": "^0.6.1",
     "jsdom": "^19.0.0",
-    "nanoid": "^4.0.0",
+    "nanoid": "^3.0.0",
     "node-schedule": "^2.1.0",
     "passport": "^0.6.0",
     "passport-local": "^1.0.0",
