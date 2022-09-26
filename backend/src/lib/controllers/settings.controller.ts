@@ -27,7 +27,7 @@ export function getMediaManagement(req: Request, res: Response) {
 }
 
 export function setMediaManagement(req: Request, res: Response) {
-  const newSettings: Array<Setting> = req.body;
+  const newSettings: Array<Setting> = req.body.settings;
   let validationErrors: Array<SettingsValidationErrors> = [];
 
   const db = getDbInstance();
@@ -161,13 +161,13 @@ export function getNotificationTypeFields(req: Request, res: Response) {
 
 export function addNotification(req: Request, res: Response) {
   let type = req.body.type;
-  let options = req.body.options;
+  let options = JSON.parse(req.body.options);
   if (type && options) {
     let notif = notificationTypeToObject(type, options);
     const db = NotificationDB.getInstance();
-    let result = db.addNewNotification(notif);
-    if (result) {
-      return res.json(new JsonResponse(true, `Notification ${notif.name} added.`));
+    let key = db.addNewNotification(notif);
+    if (key) {
+      return res.json(new JsonResponse(true, `Notification ${notif.name} added.`, { key: key }));
     }
     return res.status(400).json(new JsonResponse(false, `Notification name ${notif.name} already exists.`));
   }
@@ -175,31 +175,38 @@ export function addNotification(req: Request, res: Response) {
 }
 
 export function deleteNotification(req: Request, res: Response) {
-  let name = req.body.name;
-  if (name) {
+  let key = req.body.key;
+  if (key) {
     const db = NotificationDB.getInstance();
-    let result = db.removeNotification(name);
+    let result = db.removeNotification(key);
     if (result) {
-      return res.json(new JsonResponse(true, `Notification ${name} removed.`));
+      return res.json(new JsonResponse(true, `Notification removed.`));
     }
-    return res.status(400).json(new JsonResponse(false, `No notification with the name ${name} found`));
+    return res.status(400).json(new JsonResponse(false, `No notification with the key ${key} found`));
   }
-  return res.status(400).json(new JsonResponse(false, "Body missing notification name"));
+  return res.status(400).json(new JsonResponse(false, "Body missing notification key"));
 }
 
 export function updateNotification(req: Request, res: Response) {
-  let type = req.body.type;
-  let options = req.body.options;
-  if (type && options) {
-    let notif = notificationTypeToObject(type, options);
+  let key = req.body.key;
+  let options = JSON.parse(req.body.options);
+  if (key && options) {
     const db = NotificationDB.getInstance();
-    let result = db.updateNotification(notif);
+    let type = db.getTypeFromKey(key);
+    let notif = notificationTypeToObject(type, options);
+    let result = db.updateNotification(key, notif);
     if (result) {
       return res.json(new JsonResponse(true, `Notification ${notif.name} updated.`));
     }
     return res.status(400).json(new JsonResponse(false, `Notification name ${notif.name} does not exist.`));
   }
   return res.status(400).json(new JsonResponse(false, "Body missing either the type or options."));
+}
+
+export function getNotifications(req: Request, res: Response) {
+  const db = NotificationDB.getInstance();
+  let notifications = db.getAllNotifications();
+  res.json(new JsonResponse(true, notifications));
 }
 
 // Private functions

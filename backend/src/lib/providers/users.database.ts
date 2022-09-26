@@ -80,7 +80,7 @@ export default class UserDB extends Database {
   }
 
   private async ensureDefaultUser() {
-    if (this.db.count == 0) {
+    if (this.db.count == 1) {
       this.addUser("admin", await bcrypt.hash("danga", 10), [authConfig.ROLES.ADMIN, authConfig.ROLES.USER]);
     }
   }

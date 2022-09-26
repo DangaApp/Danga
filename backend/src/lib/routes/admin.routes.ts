@@ -25,6 +25,6 @@ router.get("/getBackupableDBs", checkAuthenticated, hasPerms(roles.ADMIN), admin
 
 router.post("/backupDBs", checkAuthenticated, hasPerms(roles.ADMIN), adminController.backupDBs);
 
-router.post("/restoreDBS", checkAuthenticated, hasPerms(roles.ADMIN), adminController.restoreDBs);
+router.post("/restoreDBs", checkAuthenticated, hasPerms(roles.ADMIN), adminController.restoreDBs);
 
-router.post("/checkTransId", checkAuthenticated, hasPerms(roles.ADMIN), adminController.checkTransId);
+router.get("/checkTransId", checkAuthenticated, hasPerms(roles.ADMIN), adminController.checkTransId);

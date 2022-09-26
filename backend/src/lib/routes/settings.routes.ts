@@ -15,12 +15,8 @@ router.get("/system", checkAuthenticated, hasPerms(roles.ADMIN), settingsControl
 router.post("/system", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.setSystem);
 
 router.get("/notifications/types", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.getNotificationTypes);
-router.get(
-  "/notifications/fields/:type",
-  checkAuthenticated,
-  hasPerms(roles.ADMIN),
-  settingsController.getNotificationTypeFields
-);
-router.post("/notifications/addNew", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.addNotification);
-router.post("/notifications/delete", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.deleteNotification);
-router.post("/notifications/update", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.updateNotification);
+router.get("/notifications/fields", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.getNotificationTypeFields);
+router.post("/notification", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.addNotification);
+router.delete("/notification", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.deleteNotification);
+router.patch("/notification", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.updateNotification);
+router.get("/notifications", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.getNotifications);

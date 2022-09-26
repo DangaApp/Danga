@@ -16,34 +16,40 @@ export default class NotificationDB extends Database {
     return NotificationDB.instance;
   }
 
-  addNewNotification(notif: Notification): boolean {
+  addNewNotification(notif: Notification): number | undefined {
     if (this.isNameExists(notif.name)) {
-      return false;
+      return undefined;
     }
-    this.db.set(this.db.autonum, notif);
-    return true;
+    let autonum = this.db.autonum;
+    this.db.set(autonum, notif);
+    return autonum;
   }
 
-  removeNotification(notifName: string): boolean {
-    if (this.isNameExists(notifName)) {
-      const key = this.getKeyFromName(notifName);
-      if (key) {
-        this.db.delete(key);
-        return true;
-      }
+  removeNotification(key: number): boolean {
+    if (this.db.has(key)) {
+      this.db.delete(key);
+      return true;
     }
     return false;
   }
 
-  updateNotification(notif: Notification): boolean {
-    if (this.isNameExists(notif.name)) {
-      const key = this.getKeyFromName(notif.name);
-      if (key) {
-        this.db.update(key, notif);
-        return true;
-      }
+  updateNotification(key: number, notif: Notification): boolean {
+    if (this.db.has(key)) {
+      this.db.update(key, notif);
+      return true;
     }
     return false;
+  }
+
+  getAllNotifications(): Array<{}> {
+    let keys = Array.from(this.db).filter((val) => val[0] != "version");
+    let out = [];
+    if (keys && keys.length > 0) {
+      for (let i = 0; i < keys.length; i++) {
+        out.push({ key: keys[i][0], notification: keys[i][1] });
+      }
+    }
+    return out;
   }
 
   isNameExists(notifName: string): boolean {
@@ -53,5 +59,9 @@ export default class NotificationDB extends Database {
 
   getKeyFromName(notifName: string): string | number | undefined {
     return this.db.findKey((val) => val.name == notifName);
+  }
+
+  getTypeFromKey(key: number): NOTIFICATION_TYPES {
+    return this.db.get(key).type;
   }
 }
