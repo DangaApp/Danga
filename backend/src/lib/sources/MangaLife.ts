@@ -79,10 +79,12 @@ export class MangaLife extends Source {
     const [releasedateElem] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Released:']");
     const [statusElem] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Status:']");
     const [descriptionElem] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Description:']");
+    const [coverImage] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[1]");
 
     const details = new MangaDetails();
 
     let title = await page.evaluate((elem) => [...elem.querySelectorAll("h1")].map((a) => a.textContent).join(", "), titleElem);
+    let coverURL = await page.evaluate((elem) => [...elem.querySelectorAll("img")].map((img) => img.src).join(", "), coverImage);
     details.authors = await page.evaluate(
       (elem) => [...elem.querySelectorAll("a")].map((a) => a.textContent).join(", "),
       authorsElem
@@ -102,7 +104,7 @@ export class MangaLife extends Source {
     details.description = await page.evaluate((elem) => elem.querySelector("div").textContent, descriptionElem);
 
     await browser.close();
-    let manga = new Manga(mangaId, `https://manga4life.com/manga/${mangaId}`, title, details);
+    let manga = new Manga(mangaId, `https://manga4life.com/manga/${mangaId}`, title, coverURL, details);
     return manga;
   }
 
