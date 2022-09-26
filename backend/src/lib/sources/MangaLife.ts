@@ -49,7 +49,13 @@ export class MangaLife extends Source {
         const elem = elements.item(i);
         if (elem instanceof HTMLAnchorElement && elem.textContent != null) {
           if (elem.href != undefined) {
-            let title = [elem.textContent, elem.href.split("/").pop()!];
+            let posterURLRegex = /https:\/\/.+\.(png|jpg|jpeg)/;
+            let match = elem.outerHTML.match(posterURLRegex);
+            let posterURL = "";
+            if (match) {
+              posterURL = match[0];
+            }
+            let title = [elem.textContent, elem.href.split("/").pop()!, posterURL];
             results.push(title);
           }
         }
@@ -60,7 +66,7 @@ export class MangaLife extends Source {
     await browser.close();
 
     let titles = res.map((ele) => {
-      return new Title(ele[0], ele[1], [this.Name]);
+      return new Title(ele[0], ele[1], [this.Name], ele[2]);
     });
 
     return titles;
