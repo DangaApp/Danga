@@ -99,6 +99,6 @@ export default class WatchedMangaDB extends Database {
   }
 
   getAllManga(): Array<any> {
-    return Array.from(this.db.values());
+    return this.getAllValuesExceptSchema();
   }
 }

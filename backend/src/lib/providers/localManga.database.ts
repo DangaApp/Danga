@@ -64,4 +64,8 @@ export default class LocalMangaDB extends Database {
     }
     throw new EntryMissingException("localManga", "key", key);
   }
+
+  getAllManga(): Array<LocalManga> {
+    return this.getAllValuesExceptSchema();
+  }
 }

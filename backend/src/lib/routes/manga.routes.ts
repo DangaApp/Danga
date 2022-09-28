@@ -26,4 +26,4 @@ router.delete("/watching", checkAuthenticated, mangaController.stopWatching);
 
 router.patch("/watching", checkAuthenticated, mangaController.updateWatching);
 
-router.get("/watched", checkAuthenticated, mangaController.getWatching);
+router.get("/watching", checkAuthenticated, mangaController.getWatching);

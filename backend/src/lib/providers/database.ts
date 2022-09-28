@@ -21,6 +21,20 @@ export default abstract class Database {
     this.db.import(data, true, clear);
   }
 
+  getAllValuesExceptSchema(): Array<any> {
+    let arr = Array.from(this.db);
+    let index = -1;
+    for (let i = 0; i < arr.length; i++) {
+      if (arr[i][0] == this.schemaKeyName) {
+        index = i;
+        break;
+      }
+    }
+    arr.splice(index, 1);
+
+    return arr.map((val) => val[1]);
+  }
+
   getCurrentSchemaVersion(): number {
     return this.db.get(this.schemaKeyName);
   }
