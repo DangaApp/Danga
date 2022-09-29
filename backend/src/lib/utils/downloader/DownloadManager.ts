@@ -102,9 +102,12 @@ export class DownloadManager {
     for (let i = 0; i < this.queues.length; i++) {
       let queue: Array<DownloadJob> = this.queues[i].Queue;
       let queueName: string = this.queues[i].Name;
-      while (queue.length > 0 && this.downloadActive) {
+      for (let j = 0; j < queue.length && this.downloadActive; j++) {
+        if (queue[i].isComplete()) {
+          continue;
+        }
         try {
-          await queue[0].start();
+          await queue[i].start();
         } catch (error) {
           if (error instanceof DownloadError) {
             error.Name = queueName;
@@ -112,7 +115,7 @@ export class DownloadManager {
           }
           Logger.error(error, "DownloadManager");
         }
-        this.queues[i].removeFirst();
+        // this.queues[i].removeFirst();
       }
     }
 
