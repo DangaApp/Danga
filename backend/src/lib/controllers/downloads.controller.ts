@@ -1,5 +1,5 @@
 import { Response, Request } from "express";
-import { DownloadManager } from "../utils/downloader/DownloadManager";
+import DownloadManager from "../utils/downloader/DownloadManager";
 import JsonResponse from "../models/JsonResponse";
 
 /**
@@ -9,6 +9,6 @@ import JsonResponse from "../models/JsonResponse";
  */
 export const getQueue = (req: Request, res: Response): void => {
   let downloadManager = DownloadManager.getInstance();
-  let queues = downloadManager.Queues;
-  res.json(new JsonResponse(true, { queues: queues }));
+  // let queues = downloadManager.Queues;
+  // res.json(new JsonResponse(true, { queues: queues }));
 };

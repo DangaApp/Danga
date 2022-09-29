@@ -10,12 +10,14 @@ import Page from "../models/mangas/Page";
 
 import { Logger } from "../utils/Logger";
 import Files from "../utils/Files";
-import { DownloadManager } from "../utils/downloader/DownloadManager";
+import DownloadManager from "../utils/downloader/DownloadManager";
 
 import SettingsDB from "../providers/settings.database";
 import { retrieveAndReplaceDir, retrieveAndReplaceFile } from "../utils/namingFormat/namingFormat";
 
 import { InvalidSourceException } from "../exceptions/GeneralExceptions";
+
+import { IPageQueueState } from "../interfaces/downloader";
 
 export abstract class Sources {
   private static sources: Array<Source> = [new MangaLife()];
@@ -85,12 +87,12 @@ export abstract class Sources {
     }
   }
 
-  static async downloadChapter(sourceName: string, chapter: Chapter): Promise<void> {
+  static async downloadChapter(sourceName: string, chapter: Chapter): Promise<IPageQueueState> {
     const pages = await this.getPages(sourceName, chapter);
     const manga = await this.getManga(sourceName, chapter.mangaId);
 
     const db = SettingsDB.getInstance();
-    return new Promise<void>(async (resolve, reject) => {
+    return new Promise<IPageQueueState>(async (resolve, reject) => {
       if (pages.length > 0) {
         const downloadManager = DownloadManager.getInstance();
 
@@ -100,30 +102,23 @@ export abstract class Sources {
         const downloadDir = path.resolve(baseDownloadPath, "tmp", chapter.mangaId, chapter.title);
         const finalArchiveDir = path.resolve(baseMangaPath, retrieveAndReplaceDir(manga, chapter.title, chapter.number));
         const finalArchiveFileName = retrieveAndReplaceFile(manga, chapter.title, chapter.number);
-        const archiveName = `${finalArchiveFileName}${db.getArchiveFileEndings()}`;
-        Files.createDirectory(downloadDir);
 
         const queueName = `${chapter.mangaId} - ${chapter.title}`;
-        const queue = downloadManager.createQueue(queueName);
+        const pageQueue = downloadManager.addPageQueue(queueName, finalArchiveDir, finalArchiveFileName, downloadDir);
 
         Logger.debug(pages.length);
-        console.log(pages.length);
 
         for (let i = 0; i < pages.length; i++) {
           let page = pages[i];
           Logger.debug(`Adding job for page ${page.pageNumber} to queue ${queueName}`);
-          downloadManager.addJob(queueName, page.pageNumber.toString(), page.url, downloadDir);
+          pageQueue.addJob(page.pageNumber.toString(), page.url);
         }
+        let state = pageQueue.getState();
+        downloadManager.removePageQueue(queueName);
 
-        await queue.waitUtilAllComplete();
-
-        downloadManager.deleteQueue(queueName);
-        Files.createDirectory(finalArchiveDir);
-        await Files.zipDirectory(downloadDir, finalArchiveDir, archiveName);
-
-        // Files.deleteDirectory(downloadDir.split("/").slice(0, -1).join("/"), "Cleaning up after download");
-        resolve();
+        resolve(state);
       }
+      reject("No pages to download");
     });
   }
 

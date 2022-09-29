@@ -1,5 +1,5 @@
 import Database from "./database";
-import { PageQueue } from "../utils/downloader/PageQueue";
+import PageQueue from "../utils/downloader/PageQueue";
 
 export default class DownloadsDB extends Database {
   private static instance: DownloadsDB;
