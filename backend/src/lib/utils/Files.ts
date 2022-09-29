@@ -4,6 +4,7 @@ import path from "path";
 import unzip from "unzipper";
 
 import { Logger } from "./Logger";
+import File from "../models/File";
 
 export default abstract class Files {
   /**
@@ -177,5 +178,20 @@ export default abstract class Files {
       return contents.filter((file) => file.isFile() == true);
     }
     return contents;
+  }
+
+  static getAllFilesRecursive(dir: string): Array<File> {
+    let files: Array<File> = [];
+
+    let contents = this.getFilesInDir(dir, true);
+    for (let i = 0; i < contents.length; i++) {
+      if (contents[i].isDirectory()) {
+        let f = this.getAllFilesRecursive(path.join(dir, contents[i].name));
+        files.push(...f);
+      } else if (contents[i].isFile()) {
+        files.push(new File(dir, contents[i].name));
+      }
+    }
+    return files;
   }
 }
