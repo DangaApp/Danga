@@ -1,7 +1,11 @@
+import path from "path";
+
 import NamingFormatTypes from "./NamingFormatTypes";
 import Manga from "../../models/mangas/Manga";
 import { NamingFormatIndentifierNotFoundException } from "../../exceptions/GeneralExceptions";
 import SettingsDB from "../../providers/settings.database";
+import File from "../../models/File";
+import { IFileInfo } from "../../interfaces/namingFormatType";
 
 function replacePathWithInfo(manga: Manga, chapterTitle: string, chapterNumber: number, fileFormat: string): string {
   const types = NamingFormatTypes.getInstance();
@@ -45,4 +49,20 @@ export function retrieveAndReplaceFile(manga: Manga, chapterTitle: string, chapt
   const fileFormat = db.getFileSaveFormat();
 
   return replacePathWithInfo(manga, chapterTitle, chapterNumber, fileFormat);
+}
+
+export function pathToInfo(file: File): IFileInfo {
+  let info: IFileInfo = {};
+
+  const db = SettingsDB.getInstance();
+
+  const dirFormat = db.getDirectorySaveFormat();
+  const fileFormat = db.getFileSaveFormat();
+
+  const dirFormatPaths = dirFormat.split("/");
+
+  const fullFilePath = path.join(file.path, file.fileName);
+  const filePaths = fullFilePath.split("/");
+
+  return info;
 }
