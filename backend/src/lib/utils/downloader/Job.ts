@@ -4,7 +4,7 @@ import https from "https";
 import path from "path";
 
 import Time from "../Time";
-import { IJobState } from "../../interfaces/downloader";
+import { IJobState, IJobInfo } from "../../interfaces/downloader";
 import { Logger } from "../Logger";
 
 export default class Job {
@@ -93,6 +93,15 @@ export default class Job {
       state.errorReason = this.errorReason;
     }
     return state;
+  }
+
+  getInfo(): IJobInfo {
+    return {
+      name: this.name,
+      url: this.url,
+      downloadDir: this.downloadDestination,
+      state: this.getState(),
+    };
   }
 
   toString() {

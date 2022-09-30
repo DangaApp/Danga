@@ -1,5 +1,6 @@
 import Database from "./database";
 import PageQueue from "../utils/downloader/PageQueue";
+import { IPageQueueInfo } from "../interfaces/downloader";
 
 export default class DownloadsDB extends Database {
   private static instance: DownloadsDB;
@@ -16,8 +17,16 @@ export default class DownloadsDB extends Database {
     return DownloadsDB.instance;
   }
 
-  addQueue(name: string, queue: PageQueue): void {
-    this.db.set(name, queue);
+  addQueue(queue: IPageQueueInfo): void {
+    this.db.set(queue.name, queue);
+  }
+
+  updateQueue(queue: IPageQueueInfo): boolean {
+    if (this.hasQueue(queue.name)) {
+      this.db.update(queue.name, queue);
+      return true;
+    }
+    return false;
   }
 
   removeQueue(name: string): void {

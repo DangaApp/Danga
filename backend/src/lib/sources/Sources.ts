@@ -15,7 +15,7 @@ import DownloadManager from "../utils/downloader/DownloadManager";
 import SettingsDB from "../providers/settings.database";
 import { retrieveAndReplaceDir, retrieveAndReplaceFile } from "../utils/namingFormat/namingFormat";
 
-import { InvalidSourceException } from "../exceptions/GeneralExceptions";
+import { InvalidSourceException, QueueCreationException } from "../exceptions/GeneralExceptions";
 
 import { IPageQueueState } from "../interfaces/downloader";
 
@@ -105,12 +105,15 @@ export abstract class Sources {
 
         const queueName = `${chapter.mangaId} - ${chapter.title}`;
         const pageQueue = downloadManager.addPageQueue(queueName, finalArchiveDir, finalArchiveFileName, downloadDir);
+        if (!pageQueue) {
+          throw new QueueCreationException(queueName);
+        }
 
-        Logger.debug(pages.length);
+        Logger.debug(`Downloading ${pages.length}`, "Download Chapter");
 
         for (let i = 0; i < pages.length; i++) {
           let page = pages[i];
-          Logger.debug(`Adding job for page ${page.pageNumber} to queue ${queueName}`);
+          Logger.debug(`Adding job for page ${page.pageNumber} to queue ${queueName}`, "Download Chapter");
           pageQueue.addJob(page.pageNumber.toString(), page.url);
         }
         let state = pageQueue.getState();

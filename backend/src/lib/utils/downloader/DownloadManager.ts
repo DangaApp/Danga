@@ -1,14 +1,21 @@
 import _ from "lodash";
 
 import PageQueue from "./PageQueue";
+import Sleep from "../Sleep";
+import DownloadsDB from "../../providers/downloads.database";
 
 export default class DownloadManager {
   private static instance: DownloadManager;
 
   private pageQueues: Array<PageQueue>;
+  private currentPageQueue: PageQueue | undefined;
+  private activeDownload: boolean;
 
   private constructor() {
     this.pageQueues = [];
+    this.activeDownload = false;
+
+    this.loadQueuesFromDB();
   }
 
   static getInstance(): DownloadManager {
@@ -18,13 +25,25 @@ export default class DownloadManager {
     return DownloadManager.instance;
   }
 
-  addPageQueue(name: string, archiveDir: string, archiveName: string, downloadDir: string): PageQueue {
-    return new PageQueue(name, archiveDir, archiveName, downloadDir);
+  loadQueuesFromDB() {
+    // Read in the queues that are stored in the database
+  }
+
+  addPageQueue(name: string, archiveDir: string, archiveName: string, downloadDir: string): PageQueue | undefined {
+    if (this.hasPageQueueWithName(name)) {
+      return undefined;
+    }
+    let pageQueue = new PageQueue(name, archiveDir, archiveName, downloadDir);
+    const db = DownloadsDB.getInstance();
+    db.addQueue(pageQueue.getInfo());
+    return pageQueue;
   }
 
   removePageQueue(name: string): boolean {
     let index = this.getIndexOfPageQueueWithName(name);
     if (index != -1) {
+      const db = DownloadsDB.getInstance();
+      db.removeQueue(this.pageQueues[index].name);
       this.pageQueues = _.pullAt(this.pageQueues, index);
       return true;
     }
@@ -33,6 +52,24 @@ export default class DownloadManager {
 
   getPageQueueFromName(name: string): PageQueue | undefined {
     return this.pageQueues.find((queue) => queue.name == name);
+  }
+
+  async startDownload() {
+    this.activeDownload = true;
+    while (this.activeDownload) {
+      for (let i = 0; i < this.pageQueues.length; i++) {
+        this.currentPageQueue = this.pageQueues[i];
+        if (this.currentPageQueue.isReady()) {
+          await this.currentPageQueue.start();
+        }
+      }
+      await Sleep.sleepSec(1);
+    }
+  }
+
+  stopDownload() {
+    this.currentPageQueue?.stop();
+    this.activeDownload = false;
   }
 
   private getIndexOfPageQueueWithName(name: string): number {

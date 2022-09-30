@@ -4,10 +4,13 @@ import path from "path";
 import Job from "./Job";
 import { Logger } from "../Logger";
 import Sleep from "../Sleep";
-import { IPageQueueState, IJobState } from "../../interfaces/downloader";
+import Time from "../Time";
+import { IPageQueueState, IJobState, IPageQueueInfo, IJobInfo } from "../../interfaces/downloader";
 import Files from "../Files";
 import { retrieveAndReplaceFile } from "../namingFormat/namingFormat";
 import SettingsDB from "../../providers/settings.database";
+import DownloadsDB from "../../providers/downloads.database";
+import { info } from "console";
 
 export default class PageQueue {
   readonly name: string;
@@ -18,6 +21,9 @@ export default class PageQueue {
   private queue: Array<Job>;
   private currentJob: Job | undefined;
   private activeDownload: boolean;
+  private readyToDownload: boolean;
+
+  private createDate: number;
 
   constructor(name: string, archiveDir: string, archiveName: string, downloadDir: string) {
     this.name = name;
@@ -32,15 +38,20 @@ export default class PageQueue {
     this.queue = [];
 
     this.activeDownload = false;
+    this.readyToDownload = false;
+    this.createDate = Time.getCurrentTime().getTime();
   }
 
   // This is to be run after all of the jobs are added to the queue
   async start(): Promise<IPageQueueState> {
+    const db = DownloadsDB.getInstance();
+    this.activeDownload = true;
     for (let i = 0; i < this.queue.length && this.activeDownload; i++) {
       this.currentJob = this.queue[i];
       let state = this.currentJob.getState();
       if (!state.completed && !state.errored) {
         this.currentJob.start();
+        db.updateQueue(this.getInfo());
       }
     }
 
@@ -80,12 +91,39 @@ export default class PageQueue {
     };
   }
 
+  getInfo(): IPageQueueInfo {
+    return {
+      name: this.name,
+      createDate: this.createDate,
+      queueLength: this.queue.length,
+      allComplete: this.allComplete(),
+      activeDownload: this.activeDownload,
+      jobInfos: this.getJobInfos(),
+    };
+  }
+
+  setReady() {
+    this.readyToDownload = true;
+  }
+
+  isReady(): boolean {
+    return this.readyToDownload;
+  }
+
   private getJobStates(): Array<IJobState> {
     let states: Array<IJobState> = [];
     for (let i = 0; i < this.queue.length; i++) {
       states.push(this.queue[i].getState());
     }
     return states;
+  }
+
+  private getJobInfos(): Array<IJobInfo> {
+    let infos: Array<IJobInfo> = [];
+    for (let i = 0; i < this.queue.length; i++) {
+      infos.push(this.queue[i].getInfo());
+    }
+    return infos;
   }
 
   private waitUntilAllComplete(): Promise<void> {
