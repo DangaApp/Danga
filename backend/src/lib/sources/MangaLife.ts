@@ -16,17 +16,21 @@ import MangaDetails from "../models/mangas/MangaDetails";
 
 import Sleep from "../utils/Sleep";
 
-const browserOptions = {
-  headless: true,
-  args: ["--disable-gpu", "--disable-dev-shm-usage", "--disable-setuid-sandbox", "--no-sandbox"],
-  dumpio: true,
-};
+let browserOptions: {};
 
 // For when running in Docker container
-// const browserOptions = {
-//   headless: true,
-//   executablePath: path.normalize(path.join(__dirname, "..", "..", "chromium", "chrome.exe")),
-// };
+if (process.env.DOCKER == "true") {
+  browserOptions = {
+    headless: true,
+    executablePath: path.normalize(path.join(__dirname, "..", "..", "chromium", "chrome.exe")),
+  };
+} else {
+  browserOptions = {
+    headless: true,
+    args: ["--disable-gpu", "--disable-dev-shm-usage", "--disable-setuid-sandbox", "--no-sandbox"],
+    dumpio: true,
+  };
+}
 
 export class MangaLife extends Source {
   constructor() {
