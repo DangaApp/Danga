@@ -34,7 +34,9 @@ const loggerMiddleware = LoggerMiddleware.getInstance();
 /* -------------------------------------------------------------------------- */
 /*                                dotenv config                               */
 /* -------------------------------------------------------------------------- */
-dotenv.config({ path: path.resolve(process.cwd(), "src/lib/config/.env") });
+if (process.env.DOCKER != "true") {
+  dotenv.config({ path: path.resolve(process.cwd(), "src/lib/config/.env") });
+}
 
 /* -------------------------------------------------------------------------- */
 /*                                 Log Rotator                                */
@@ -48,12 +50,12 @@ if (process.platform === "linux" && process.env.DOCKER == "true") {
   const maxLogs = db.getLogsToKeep();
 
   let logRotator = fileStreamRotator.getStream({
-    filename: "/log/danga-%DATE%.log",
+    filename: "/logs/danga-%DATE%.log",
     frequency: "daily",
     verbose: true,
     date_format: "YYYY-MM-DD",
     maxlogs: maxLogs,
-    auditFile: "/log",
+    auditFile: "/logs",
   });
 }
 
