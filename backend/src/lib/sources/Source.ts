@@ -42,7 +42,7 @@ export abstract class Source {
       this.mangasCache = await this.fetchTitles();
       this.timeOfLastUpdate = Time.getCurrentTime().getTime();
     } catch (err) {
-      Logger.error(err, "getMangas");
+      Logger.error(err, "getTitles");
     }
     return this.mangasCache;
   }

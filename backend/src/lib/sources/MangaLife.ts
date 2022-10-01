@@ -13,6 +13,7 @@ import Title from "../models/mangas/Title";
 import Chapter from "../models/mangas/Chapter";
 import Page from "../models/mangas/Page";
 import MangaDetails from "../models/mangas/MangaDetails";
+import { Logger } from "../utils/Logger";
 
 import Sleep from "../utils/Sleep";
 
@@ -20,11 +21,13 @@ let browserOptions: {};
 
 // For when running in Docker container
 if (process.env.DOCKER == "true") {
+  Logger.debug("Setting Docker browser options", "MangaLife");
   browserOptions = {
-    headless: true,
-    executablePath: path.normalize(path.join(__dirname, "..", "..", "chromium", "chrome.exe")),
+    executablePath: "/usr/bin/google-chrome",
+    args: ["--no-sandbox"],
   };
 } else {
+  Logger.debug("Setting non-Docker browser options", "MangaLife");
   browserOptions = {
     headless: true,
     args: ["--disable-gpu", "--disable-dev-shm-usage", "--disable-setuid-sandbox", "--no-sandbox"],
