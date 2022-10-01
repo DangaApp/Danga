@@ -1,3 +1,16 @@
+# Build typescript into javascript
+FROM node:16 AS BUILDER
+
+WORKDIR /usr/src/build
+
+COPY package*.json .
+
+RUN npm ci
+
+COPY . .
+
+RUN npx tsc
+
 FROM node:16
 
 RUN apt-get update -y && apt-get install -y fonts-liberation \
@@ -37,13 +50,12 @@ WORKDIR /usr/src/app
 
 COPY package*.json .
 
-RUN npm install
+RUN npm install --production
 
 RUN chmod -R o+rwx node_modules/puppeteer/.local-chromium
 
-COPY . .
+COPY --from=BUILDER /usr/src/build/dist/* .
 
 EXPOSE 5000
 
-CMD ["node", "server.js"]
-# ENTRYPOINT ["tail", "-f", "/dev/null"]
+CMD ["npm", "run", "runprod"]
