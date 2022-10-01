@@ -44,4 +44,6 @@ export default class DownloadsDB extends Database {
   getAllQueues(): Array<IPageQueueInfo> {
     return Array.from(this.db.values());
   }
+
+  //TODO: Add functions for updating single jobs
 }
