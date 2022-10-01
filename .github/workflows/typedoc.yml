@@ -34,7 +34,7 @@ jobs:
         uses: actions/configure-pages@v2
       - name: Install dependencies
         working-directory: backend
-        run: npm run installDev
+        run: npm install
       - name: Build typedocs
         working-directory: backend
         run: npm run docs
