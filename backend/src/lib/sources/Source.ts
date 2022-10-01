@@ -32,10 +32,10 @@ export abstract class Source {
     }
     // Return the cached Mangas
     if (this.mangasCache.length > 0 && !forceDownload) {
-      Logger.debug("Sending cached mangas");
+      Logger.debug("Sending cached titles");
       return this.mangasCache;
     }
-    Logger.debug("Downloading mangas");
+    Logger.debug("Downloading titles");
 
     // Download the manga list since the cache was empty
     try {
