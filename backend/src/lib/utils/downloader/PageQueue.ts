@@ -69,7 +69,7 @@ export default class PageQueue {
   }
 
   addJob(name: string, url: string) {
-    let job = new Job(name, url, this.downloadDir);
+    let job = new Job(this.name, name, url, this.downloadDir);
     Logger.debug(`Job added. ${job.toString()}`);
     this.queue.push(job);
   }

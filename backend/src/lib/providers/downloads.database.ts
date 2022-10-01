@@ -1,6 +1,6 @@
 import Database from "./database";
 import PageQueue from "../utils/downloader/PageQueue";
-import { IPageQueueInfo } from "../interfaces/downloader";
+import { IPageQueueInfo, IJobInfo } from "../interfaces/downloader";
 
 export default class DownloadsDB extends Database {
   private static instance: DownloadsDB;
@@ -42,8 +42,14 @@ export default class DownloadsDB extends Database {
   }
 
   getAllQueues(): Array<IPageQueueInfo> {
-    return Array.from(this.db.values());
+    return this.getAllValuesExceptSchema();
   }
 
-  //TODO: Add functions for updating single jobs
+  updateJob(queueName: string, info: IJobInfo) {
+    let queue: IPageQueueInfo = this.db.get(queueName);
+    let infos = queue.jobInfos;
+    let index = infos.findIndex((val) => val.name == info.name);
+    infos[index] = info;
+    this.db.update(queueName, queue);
+  }
 }

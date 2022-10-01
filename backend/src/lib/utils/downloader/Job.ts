@@ -6,8 +6,11 @@ import path from "path";
 import Time from "../Time";
 import { IJobState, IJobInfo } from "../../interfaces/downloader";
 import { Logger } from "../Logger";
+import DownloadsDB from "../../providers/downloads.database";
 
 export default class Job {
+  readonly pageQueueName: string;
+
   readonly name: string;
   readonly url: string;
   readonly downloadDestination: string;
@@ -21,7 +24,8 @@ export default class Job {
   private activeDownload: boolean;
   private downloadObj: ClientRequest | undefined;
 
-  constructor(name: string, url: string, downloadDestination: string) {
+  constructor(pageQueueName: string, name: string, url: string, downloadDestination: string) {
+    this.pageQueueName = pageQueueName;
     this.name = name;
     this.url = url;
     this.downloadDestination = downloadDestination;
@@ -43,24 +47,29 @@ export default class Job {
             this.setComplete();
             filePath.close();
             Logger.info(`Download Completed for ${this.url}`, "DownloadJob");
+            this.updateDB();
             resolve(this.getState());
           });
 
           filePath.on("error", (err: Error) => {
             this.setError(err.message);
             Logger.error(`Error downloading ${this.url}: ${err}`, "DownloadJob");
+            this.updateDB();
             reject(this.getState());
           });
         });
       } else {
+        this.updateDB();
         reject(this.getState());
       }
     });
   }
 
   stop() {
+    const db = DownloadsDB.getInstance();
     if (this.activeDownload && this.downloadObj) {
       this.activeDownload = false;
+      this.updateDB();
       this.downloadObj.end();
     }
     Logger.info(`Download Stopped for ${this.url}`, "DownloadJob");
@@ -75,6 +84,11 @@ export default class Job {
   private setComplete() {
     this.completed = true;
     this.completedAt = Time.getCurrentTime().getTime();
+  }
+
+  private updateDB() {
+    const db = DownloadsDB.getInstance();
+    db.updateJob(this.pageQueueName, this.getInfo());
   }
 
   isComplete(): boolean {
