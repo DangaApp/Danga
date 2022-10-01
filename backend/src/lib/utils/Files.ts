@@ -27,7 +27,7 @@ export default abstract class Files {
   static deleteDirectory(dirPath: string, reason: string): void {
     Logger.info(`Deleting directory: ${dirPath}. Reason: ${reason}`);
     try {
-      fs.rmdirSync(dirPath, { recursive: true });
+      fs.rmSync(path.join(dirPath, ".."), { recursive: true });
     } catch (err) {
       if (err instanceof Error) {
         Logger.error(`${err.name}: ${err.message}`, "deleteDirectory");

@@ -67,6 +67,12 @@ const tasks = Tasks.getInstance();
 tasks.createTaskJobs();
 
 /* -------------------------------------------------------------------------- */
+/*                              Download Manager                              */
+/* -------------------------------------------------------------------------- */
+import DownloadManager from "./lib/utils/downloader/DownloadManager";
+DownloadManager.getInstance().startDownload();
+
+/* -------------------------------------------------------------------------- */
 /*                               Express Config                               */
 /* -------------------------------------------------------------------------- */
 const app = express();
@@ -103,7 +109,7 @@ passportConfig(passport);
 /* -------------------------------------------------------------------------- */
 import * as adminRouter from "./lib/routes/admin.routes";
 import * as mangaRouter from "./lib/routes/manga.routes";
-// import * as downloadRouter from "./lib/routes/download.routes";
+import * as downloadsRouter from "./lib/routes/downloads.routes";
 import * as userRouter from "./lib/routes/users.routes";
 import * as settingsRouter from "./lib/routes/settings.routes";
 
@@ -115,7 +121,7 @@ app.use("/api/auth", userRouter.router);
 app.use("/api/admin", adminRouter.router);
 app.use("/api/manga", mangaRouter.router);
 app.use("/api/settings", settingsRouter.router);
-// app.use("/api/downloads", downloadsRouter.router);
+app.use("/api/downloads", downloadsRouter.router);
 
 /* -------------------------------------------------------------------------- */
 /*                              Start Express App                             */

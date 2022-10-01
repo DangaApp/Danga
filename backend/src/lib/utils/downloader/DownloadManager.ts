@@ -34,6 +34,7 @@ export default class DownloadManager {
       return undefined;
     }
     let pageQueue = new PageQueue(name, archiveDir, archiveName, downloadDir);
+    this.pageQueues.push(pageQueue);
     const db = DownloadsDB.getInstance();
     db.addQueue(pageQueue.getInfo());
     return pageQueue;
@@ -59,7 +60,7 @@ export default class DownloadManager {
     while (this.activeDownload) {
       for (let i = 0; i < this.pageQueues.length; i++) {
         this.currentPageQueue = this.pageQueues[i];
-        if (this.currentPageQueue.isReady()) {
+        if (this.currentPageQueue.isReady() && !this.currentPageQueue.allComplete()) {
           await this.currentPageQueue.start();
         }
       }

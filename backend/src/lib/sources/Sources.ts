@@ -99,7 +99,7 @@ export abstract class Sources {
         const baseDownloadPath = process.env.DOWNLOAD_DIR || "/downloads";
         const baseMangaPath = process.env.MANGA_DIR || "/manga";
 
-        const downloadDir = path.resolve(baseDownloadPath, "tmp", chapter.mangaId, chapter.title);
+        const downloadDir = path.resolve(baseDownloadPath, chapter.mangaId, chapter.title);
         const finalArchiveDir = path.resolve(baseMangaPath, retrieveAndReplaceDir(manga, chapter.title, chapter.number));
         const finalArchiveFileName = retrieveAndReplaceFile(manga, chapter.title, chapter.number);
 
@@ -116,8 +116,9 @@ export abstract class Sources {
           Logger.debug(`Adding job for page ${page.pageNumber} to queue ${queueName}`, "Download Chapter");
           pageQueue.addJob(page.pageNumber.toString(), page.url);
         }
+        pageQueue.setReady();
+
         let state = pageQueue.getState();
-        downloadManager.removePageQueue(queueName);
 
         resolve(state);
       }

@@ -46,12 +46,12 @@ export default class PageQueue {
   async start(): Promise<IPageQueueState> {
     const db = DownloadsDB.getInstance();
     this.activeDownload = true;
+    db.updateQueue(this.getInfo());
     for (let i = 0; i < this.queue.length && this.activeDownload; i++) {
       this.currentJob = this.queue[i];
       let state = this.currentJob.getState();
       if (!state.completed && !state.errored) {
         this.currentJob.start();
-        db.updateQueue(this.getInfo());
       }
     }
 
@@ -135,7 +135,7 @@ export default class PageQueue {
     });
   }
 
-  private allComplete(): boolean {
+  allComplete(): boolean {
     return this.queue.every((job) => job.isComplete());
   }
 

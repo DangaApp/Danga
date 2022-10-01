@@ -37,7 +37,11 @@ export default class DownloadsDB extends Database {
     return this.db.has(name);
   }
 
-  getQueueByName(name: string): PageQueue {
+  getQueueByName(name: string): IPageQueueInfo {
     return this.db.get(name);
+  }
+
+  getAllQueues(): Array<IPageQueueInfo> {
+    return Array.from(this.db.values());
   }
 }

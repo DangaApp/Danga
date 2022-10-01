@@ -21,14 +21,14 @@ function replacePathWithInfo(manga: Manga, chapterTitle: string, chapterNumber: 
 
 function getValueFromIdentifer(manga: Manga, chapterTitle: string, chapterNumber: number, identifier: string): any {
   switch (identifier) {
-    case "%Title%":
+    case "%TITLE%":
       return manga.title;
-    case "%CHAPTER_TITLE":
+    case "%CHAPTER_TITLE%":
       return chapterTitle;
-    case "%CHAPTER_NUM":
+    case "%CHAPTER_NUM%":
       return chapterNumber;
-    case "%AUTHOR":
-      let authorName = manga.details.authors[0].split(" ");
+    case "%AUTHOR%":
+      let authorName = manga.details.authors.split(" ");
       return authorName[authorName.length - 1];
     case "%YEAR%":
       return manga.details.releaseDate;

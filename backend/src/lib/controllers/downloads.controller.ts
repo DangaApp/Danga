@@ -1,5 +1,6 @@
 import { Response, Request } from "express";
 import DownloadManager from "../utils/downloader/DownloadManager";
+import DownloadsDB from "../providers/downloads.database";
 import JsonResponse from "../models/JsonResponse";
 
 /**
@@ -8,7 +9,6 @@ import JsonResponse from "../models/JsonResponse";
  * @param res - The http response
  */
 export const getQueue = (req: Request, res: Response): void => {
-  let downloadManager = DownloadManager.getInstance();
-  // let queues = downloadManager.Queues;
-  // res.json(new JsonResponse(true, { queues: queues }));
+  const db = DownloadsDB.getInstance();
+  res.json(new JsonResponse(true, db.getAllQueues()));
 };

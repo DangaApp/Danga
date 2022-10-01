@@ -14,7 +14,7 @@ export default class SettingsDB extends Database {
     const defaults = {
       mediaManagement: {
         dirSaveFormat: "%AUTHOR%/%TITLE%",
-        fileSaveFormat: "%CHAPTER_TITLE",
+        fileSaveFormat: "%CHAPTER_TITLE%",
         archiveFileEndings: ".cbz",
       },
       system: {

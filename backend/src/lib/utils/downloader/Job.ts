@@ -36,7 +36,7 @@ export default class Job {
     return new Promise<IJobState>((resolve, reject) => {
       if (!this.activeDownload && !this.completed && !this.errored) {
         this.downloadObj = https.get(this.url, (res) => {
-          Logger.debug(`Downloading ${this.url}`);
+          Logger.debug(`Downloading ${this.url}`, "DownloadJob");
           const filePath = fs.createWriteStream(path.resolve(this.downloadDestination, `${this.name}.png`));
           res.pipe(filePath);
           filePath.on("finish", () => {
