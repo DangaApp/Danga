@@ -5,6 +5,7 @@ import JsonResponse from "../models/JsonResponse";
 import WatchedManga from "../providers/watchedManga.database";
 import { IUpdateWatchedManga } from "../interfaces/db/watchedManga";
 import Time from "../utils/Time";
+import { Logger } from "../utils/Logger";
 
 /**
  * Controller for getting the available sources.
@@ -27,8 +28,6 @@ export async function getTitles(req: Request, res: Response) {
     qForceDownload = qForceDownload.toLowerCase();
     forceDownload = qForceDownload == "true";
   }
-  console.log(qForceDownload);
-  console.log(forceDownload);
   let titles = await Sources.getTitles(req.params.source, forceDownload);
   res.json(new JsonResponse(true, titles));
 }
@@ -74,7 +73,7 @@ export async function getChapters(req: Request, res: Response) {
  * @param res - The http response
  */
 export async function getPages(req: Request, res: Response) {
-  let chapters = req.body.chapters;
+  let chapters = JSON.parse(req.body.chapters);
   if (Array.isArray(chapters)) {
     for (let i = 0; i < chapters.length; i++) {
       let chapter = chapters[i];
@@ -82,7 +81,6 @@ export async function getPages(req: Request, res: Response) {
     }
     res.status(200).json(new JsonResponse(true, "Chapters downloaded"));
   } else {
-    console.error(req.body);
     res.status(400).json(new JsonResponse(false, "Chapters must be an array."));
   }
 }
