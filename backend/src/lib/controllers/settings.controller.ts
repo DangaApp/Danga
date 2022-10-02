@@ -6,11 +6,7 @@ import { Setting, SettingsValidationErrors, ArchiveFileEndings } from "../models
 import { StringValidation, NumberValidation, EnumValidation } from "../validation/Validation";
 import { IStringValidationOptions, INumberValidationOptions, IEnumValidationOptions } from "../interfaces/validation";
 import { LOG_LEVEL, OUTPUT_TYPE } from "../utils/Logger";
-import {
-  getFieldsFromNotificationType,
-  NOTIFICATION_TYPES,
-  notificationTypeToObject,
-} from "../models/notifications/notifications";
+import { getFieldsFromNotificationType, NOTIFICATION_TYPES, notificationTypeToObject } from "../utils/notifications";
 import NotificationDB from "../providers/notifications.database";
 
 export function getMediaManagement(req: Request, res: Response) {

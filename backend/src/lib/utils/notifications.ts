@@ -1,10 +1,12 @@
-import { INotificationOptions } from "../../interfaces/notifications";
+import { INotificationOptions } from "../interfaces/notifications";
 
-import Discord from "./Discord";
-import Notification from "./Notification";
-import Field from "./Field";
+import Discord from "../models/notifications/Discord";
+import Notification from "../models/notifications/Notification";
+import Field from "../models/notifications/Field";
 
-import { InvalidNotificationTypesException } from "../../exceptions/GeneralExceptions";
+import NotificationDB from "../providers/notifications.database";
+
+import { InvalidNotificationTypesException } from "../exceptions/GeneralExceptions";
 
 export enum NOTIFICATION_TYPES {
   DISCORD = "Discord",
@@ -27,4 +29,12 @@ export function getFieldsFromNotificationType(type: NOTIFICATION_TYPES): Array<F
     default:
       throw new InvalidNotificationTypesException();
   }
+}
+
+export function sendMessageToAll(message: string): void {
+  const db = NotificationDB.getInstance();
+  let notifs = db.getAllNotifications();
+  notifs.forEach((notif) => {
+    notif.notification.sendMessage(message);
+  });
 }

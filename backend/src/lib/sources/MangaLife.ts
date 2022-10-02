@@ -1,5 +1,3 @@
-// TODO: Fix errors in file
-
 import * as path from "path";
 import * as puppeteer from "puppeteer";
 import axios from "axios";

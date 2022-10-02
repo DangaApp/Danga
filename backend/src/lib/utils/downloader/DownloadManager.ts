@@ -3,6 +3,8 @@ import _ from "lodash";
 import PageQueue from "./PageQueue";
 import Sleep from "../Sleep";
 import DownloadsDB from "../../providers/downloads.database";
+import Chapter from "../../models/mangas/Chapter";
+import Manga from "../../models/mangas/Manga";
 
 export default class DownloadManager {
   private static instance: DownloadManager;
@@ -25,15 +27,23 @@ export default class DownloadManager {
     return DownloadManager.instance;
   }
 
+  // TODO: Implement
   loadQueuesFromDB() {
     // Read in the queues that are stored in the database
   }
 
-  addPageQueue(name: string, archiveDir: string, archiveName: string, downloadDir: string): PageQueue | undefined {
+  addPageQueue(
+    name: string,
+    archiveDir: string,
+    archiveName: string,
+    downloadDir: string,
+    manga: Manga,
+    chapter: Chapter
+  ): PageQueue | undefined {
     if (this.hasPageQueueWithName(name)) {
       return undefined;
     }
-    let pageQueue = new PageQueue(name, archiveDir, archiveName, downloadDir);
+    let pageQueue = new PageQueue(name, archiveDir, archiveName, downloadDir, manga, chapter);
     this.pageQueues.push(pageQueue);
     const db = DownloadsDB.getInstance();
     db.addQueue(pageQueue.getInfo());

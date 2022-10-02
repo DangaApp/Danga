@@ -1,5 +1,5 @@
 import Database from "./database";
-import { NOTIFICATION_TYPES, notificationTypeToObject } from "../models/notifications/notifications";
+import { NOTIFICATION_TYPES, notificationTypeToObject } from "../utils/notifications";
 import Notification from "../models/notifications/Notification";
 
 export default class NotificationDB extends Database {
@@ -41,7 +41,7 @@ export default class NotificationDB extends Database {
     return false;
   }
 
-  getAllNotifications(): Array<{}> {
+  getAllNotifications(): Array<{ key: string | number; notification: Notification }> {
     let keys = Array.from(this.db).filter((val) => val[0] != "version");
     let out = [];
     if (keys && keys.length > 0) {

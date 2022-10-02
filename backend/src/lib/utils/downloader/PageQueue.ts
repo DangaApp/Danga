@@ -1,5 +1,4 @@
 import _ from "lodash";
-import path from "path";
 
 import Job from "./Job";
 import { Logger } from "../Logger";
@@ -7,16 +6,20 @@ import Sleep from "../Sleep";
 import Time from "../Time";
 import { IPageQueueState, IJobState, IPageQueueInfo, IJobInfo } from "../../interfaces/downloader";
 import Files from "../Files";
-import { retrieveAndReplaceFile } from "../namingFormat/namingFormat";
 import SettingsDB from "../../providers/settings.database";
 import DownloadsDB from "../../providers/downloads.database";
-import { info } from "console";
+import { sendMessageToAll } from "../notifications";
+import Manga from "../../models/mangas/Manga";
+import Chapter from "../../models/mangas/Chapter";
 
 export default class PageQueue {
   readonly name: string;
   readonly archiveDir: string;
   readonly archiveName: string;
   readonly downloadDir: string;
+
+  readonly manga: Manga;
+  readonly chapter: Chapter;
 
   private queue: Array<Job>;
   private currentJob: Job | undefined;
@@ -25,7 +28,7 @@ export default class PageQueue {
 
   private createDate: number;
 
-  constructor(name: string, archiveDir: string, archiveName: string, downloadDir: string) {
+  constructor(name: string, archiveDir: string, archiveName: string, downloadDir: string, manga: Manga, chapter: Chapter) {
     this.name = name;
     this.archiveDir = archiveDir;
 
@@ -40,6 +43,9 @@ export default class PageQueue {
     this.activeDownload = false;
     this.readyToDownload = false;
     this.createDate = Time.getCurrentTime().getTime();
+
+    this.manga = manga;
+    this.chapter = chapter;
   }
 
   // This is to be run after all of the jobs are added to the queue
@@ -58,6 +64,8 @@ export default class PageQueue {
     if (this.activeDownload) {
       await this.waitUntilAllComplete();
       await this.compressDownloads();
+      sendMessageToAll(`Downloaded: Chapter ${this.chapter.number} of ${this.manga.title}`);
+      this.updateDB();
     }
 
     return this.getState();
@@ -65,6 +73,7 @@ export default class PageQueue {
 
   stop(): IPageQueueState {
     this.activeDownload = false;
+    this.updateDB();
     return this.getState();
   }
 
@@ -144,5 +153,10 @@ export default class PageQueue {
     Files.createDirectory(this.archiveDir);
     await Files.zipDirectory(this.downloadDir, this.archiveDir, this.archiveName);
     Files.deleteDirectory(this.downloadDir, "Cleaning up after download");
+  }
+
+  private updateDB() {
+    const db = DownloadsDB.getInstance();
+    db.updateQueue(this.getInfo());
   }
 }

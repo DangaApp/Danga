@@ -7,6 +7,10 @@ export default abstract class Notification {
 
   abstract getUIFields(): Array<Field>;
 
+  test() {
+    this.sendMessage("This is a test message");
+  }
+
   get Name() {
     return this.name;
   }

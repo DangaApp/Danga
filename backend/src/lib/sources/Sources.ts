@@ -104,7 +104,14 @@ export abstract class Sources {
         const finalArchiveFileName = retrieveAndReplaceFile(manga, chapter.title, chapter.number);
 
         const queueName = `${chapter.mangaId} - ${chapter.title}`;
-        const pageQueue = downloadManager.addPageQueue(queueName, finalArchiveDir, finalArchiveFileName, downloadDir);
+        const pageQueue = downloadManager.addPageQueue(
+          queueName,
+          finalArchiveDir,
+          finalArchiveFileName,
+          downloadDir,
+          manga,
+          chapter
+        );
         if (!pageQueue) {
           throw new QueueCreationException(queueName);
         }
