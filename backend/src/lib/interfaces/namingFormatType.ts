@@ -5,6 +5,7 @@ export interface INamingFormatType {
 }
 
 export interface IFileInfo {
+  mangaId?: string;
   mangaTitle?: string;
   chapterTitle?: string;
   chapterNumber?: number;

@@ -17,6 +17,7 @@ export default class NamingFormatTypes {
   }
 
   private init() {
+    this.types.push(new NamingFormatType("Id", "%ID%", "The id of the manga"));
     this.types.push(new NamingFormatType("Title", "%TITLE%", "The title of the manga"));
     this.types.push(new NamingFormatType("Chapter Title", "%CHAPTER_TITLE%", "The title of the chapter"));
     this.types.push(new NamingFormatType("Chapter number", "%CHAPTER_NUM%", "The number of the chapter"));

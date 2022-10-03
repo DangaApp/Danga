@@ -17,7 +17,7 @@ export class FileScannerTask extends Task {
     for (let i = 0; i < files.length; i++) {
       let file = files[0];
       let info = pathToInfo(file);
-      if (info.formatNotMatched == true) {
+      if (info && info.formatNotMatched == true) {
         Logger.warning(`${file.toString()} does not match expected file structure`, "File Scanner");
         continue;
       }

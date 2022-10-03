@@ -6,6 +6,7 @@ import { NamingFormatIndentifierNotFoundException } from "../../exceptions/Gener
 import SettingsDB from "../../providers/settings.database";
 import File from "../../models/File";
 import { IFileInfo } from "../../interfaces/namingFormatType";
+import { Logger } from "../Logger";
 
 function replacePathWithInfo(manga: Manga, chapterTitle: string, chapterNumber: number, fileFormat: string): string {
   const types = NamingFormatTypes.getInstance();
@@ -21,6 +22,8 @@ function replacePathWithInfo(manga: Manga, chapterTitle: string, chapterNumber: 
 
 function getValueFromIdentifer(manga: Manga, chapterTitle: string, chapterNumber: number, identifier: string): any {
   switch (identifier) {
+    case "%ID%":
+      return manga.id;
     case "%TITLE%":
       return manga.title;
     case "%CHAPTER_TITLE%":
@@ -51,7 +54,7 @@ export function retrieveAndReplaceFile(manga: Manga, chapterTitle: string, chapt
   return replacePathWithInfo(manga, chapterTitle, chapterNumber, fileFormat);
 }
 
-export function pathToInfo(file: File): IFileInfo {
+export function pathToInfo(file: File): IFileInfo | undefined {
   let info: IFileInfo = {};
 
   const db = SettingsDB.getInstance();
@@ -60,9 +63,72 @@ export function pathToInfo(file: File): IFileInfo {
   const fileFormat = db.getFileSaveFormat();
 
   const dirFormatPaths = dirFormat.split("/");
+  dirFormatPaths.push(fileFormat);
 
   const fullFilePath = path.join(file.path, file.fileName);
   const filePaths = fullFilePath.split("/");
 
+  if (filePaths.length != dirFormatPaths.length) {
+    Logger.error("The expected path and the actual path are not the same length");
+    return undefined;
+  }
+
+  for (let i = 0; i < dirFormatPaths.length; i++) {
+    const dirFormatPath = dirFormatPaths[i];
+    const filePath = filePaths[i];
+
+    const ids = getAllIdentifiers(dirFormatPath);
+
+    const dirIdRegex = createRegex(dirFormatPath);
+    let matches = filePath.match(dirIdRegex);
+    if (matches) {
+      for (let j = 1; j < matches.length; j++) {
+        let match = matches[j];
+        let id = ids[j - 1];
+
+        switch (id) {
+          case "%ID%":
+            info.mangaId = match;
+            break;
+          case "%TITLE%":
+            info.mangaTitle = match;
+            break;
+          case "%CHAPTER_TITLE%":
+            info.chapterTitle = match;
+            break;
+          case "%CHAPTER_NUM%":
+            info.chapterNumber = parseInt(match);
+            break;
+          case "%AUTHOR%":
+            info.author = match;
+            break;
+          case "%YEAR%":
+            info.releaseYear = parseInt(match);
+            break;
+          default:
+            throw new NamingFormatIndentifierNotFoundException(id);
+        }
+      }
+    }
+  }
+
   return info;
+}
+
+function createRegex(format: string): string {
+  const identifierRegex = /%[A-Z_]+%/g;
+  const replaceRegex = "([A-Za-z0-9-_]+)";
+  return format.replace(identifierRegex, replaceRegex);
+}
+
+function getAllIdentifiers(format: string): Array<string> {
+  const ids: Array<string> = [];
+  const identifierRegex = /%[A-Z_]+%/g;
+  let matches = format.match(identifierRegex);
+  if (matches) {
+    for (let i = 0; i < matches.length; i++) {
+      ids.push(matches[i].toString());
+    }
+  }
+  return ids;
 }
