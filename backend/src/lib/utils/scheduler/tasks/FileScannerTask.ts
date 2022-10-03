@@ -21,6 +21,11 @@ export class FileScannerTask extends Task {
         Logger.warning(`${file.toString()} does not match expected file structure`, "File Scanner");
         continue;
       }
+
+      if (info) {
+        // TODO: Implement the part that adds the scanned manga to the database
+        // Will probably need a function for converting the title to the id
+      }
     }
   }
 }

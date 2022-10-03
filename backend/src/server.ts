@@ -112,6 +112,7 @@ import * as mangaRouter from "./lib/routes/manga.routes";
 import * as downloadsRouter from "./lib/routes/downloads.routes";
 import * as userRouter from "./lib/routes/users.routes";
 import * as settingsRouter from "./lib/routes/settings.routes";
+import * as debugRouter from "./lib/routes/debug.routes";
 
 import JsonResponse from "./lib/models/JsonResponse";
 import * as constants from "./lib/config/constants.config.json";
@@ -122,6 +123,7 @@ app.use("/api/admin", adminRouter.router);
 app.use("/api/manga", mangaRouter.router);
 app.use("/api/settings", settingsRouter.router);
 app.use("/api/downloads", downloadsRouter.router);
+app.use("/api/debug", debugRouter.router);
 
 /* -------------------------------------------------------------------------- */
 /*                              Start Express App                             */

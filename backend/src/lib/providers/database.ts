@@ -35,6 +35,13 @@ export default abstract class Database {
     return arr.map((val) => val[1]);
   }
 
+  getAllKeysAndValues(): Array<{ key: string | number; value: any }> {
+    let arr = Array.from(this.db);
+    return arr.map((val) => {
+      return { key: val[0], value: val[1] };
+    });
+  }
+
   getCurrentSchemaVersion(): number {
     return this.db.get(this.schemaKeyName);
   }
