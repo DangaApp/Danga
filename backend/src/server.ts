@@ -16,6 +16,19 @@ import fileUpload from "express-fileupload";
 import { Logger } from "./lib/utils/Logger";
 
 /* -------------------------------------------------------------------------- */
+/*                               Error Handling                               */
+/* -------------------------------------------------------------------------- */
+// TODO: Probably get rid of the error one.  The warning one might be okay to keep
+// process.on("unhandledRejection", (err, p) => {
+//   Logger.error(err, "unhandledRejection");
+// });
+
+// process.on("warning", (warning) => {
+//   Logger.warning(warning.message, warning.name);
+//   Logger.warning(warning.stack, warning.name);
+// });
+
+/* -------------------------------------------------------------------------- */
 /*                                 Exceptions                                 */
 /* -------------------------------------------------------------------------- */
 import { MissingAccessTokenSecretException } from "./lib/exceptions/GeneralExceptions";
