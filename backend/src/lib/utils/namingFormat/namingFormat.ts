@@ -1,4 +1,5 @@
 import path from "path";
+import _ from "lodash";
 
 import NamingFormatTypes from "./NamingFormatTypes";
 import Manga from "../../models/mangas/Manga";
@@ -62,11 +63,11 @@ export function pathToInfo(file: File): IFileInfo | undefined {
   const dirFormat = db.getDirectorySaveFormat();
   const fileFormat = db.getFileSaveFormat();
 
-  const dirFormatPaths = dirFormat.split("/");
+  const dirFormatPaths = _.pull(dirFormat.split("/"), "");
   dirFormatPaths.push(fileFormat);
 
   const fullFilePath = path.join(file.path, file.fileName);
-  const filePaths = fullFilePath.split("/");
+  const filePaths = _.pull(fullFilePath.split("/"), "");
 
   if (filePaths.length != dirFormatPaths.length) {
     Logger.error("The expected path and the actual path are not the same length");
@@ -75,7 +76,12 @@ export function pathToInfo(file: File): IFileInfo | undefined {
 
   for (let i = 0; i < dirFormatPaths.length; i++) {
     const dirFormatPath = dirFormatPaths[i];
-    const filePath = filePaths[i];
+    let filePath = filePaths[i];
+
+    // If its the file remove the extension
+    if (i == filePaths.length - 1) {
+      filePath = filePath.replace(/\.[a-z0-9]+$/, "");
+    }
 
     const ids = getAllIdentifiers(dirFormatPath);
 
@@ -95,6 +101,8 @@ export function pathToInfo(file: File): IFileInfo | undefined {
             break;
           case "%CHAPTER_TITLE%":
             info.chapterTitle = match;
+            let num = match.match(/[0-9]+$/);
+            info.chapterNumber = num ? parseInt(num[0].toString()) : undefined;
             break;
           case "%CHAPTER_NUM%":
             info.chapterNumber = parseInt(match);
@@ -111,13 +119,12 @@ export function pathToInfo(file: File): IFileInfo | undefined {
       }
     }
   }
-
   return info;
 }
 
 function createRegex(format: string): string {
   const identifierRegex = /%[A-Z_]+%/g;
-  const replaceRegex = "([A-Za-z0-9-_]+)";
+  const replaceRegex = "([A-Za-z0-9-_ ]+)";
   return format.replace(identifierRegex, replaceRegex);
 }
 

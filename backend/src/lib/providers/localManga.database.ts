@@ -2,6 +2,8 @@ import Database from "../providers/database";
 
 import LocalManga from "../models/db/LocalManga";
 import { EntryMissingException } from "../exceptions/DBExceptions";
+import Manga from "../models/mangas/Manga";
+import { Logger } from "../utils/Logger";
 
 export default class LocalMangaDB extends Database {
   private static instance: LocalMangaDB;
@@ -18,51 +20,36 @@ export default class LocalMangaDB extends Database {
     return LocalMangaDB.instance;
   }
 
-  addMangaObj(manga: LocalManga): void {
-    this.db.set(this.db.autonum, manga);
-  }
-
-  addManga(path: string, title: string, chapters: Array<number>): void {
-    this.db.set(this.db.autonum, new LocalManga(path, title, chapters));
-  }
-
-  getKeyByTitle(title: string): number | undefined {
-    let key = this.db.findKey((val) => val.title == title);
-    if (typeof key == "number") {
-      return key;
+  addManga(dirPath: string, manga: Manga, sources: Array<string>, chapters: Array<number>): boolean {
+    if (!this.db.has(manga.id)) {
+      this.db.set(manga.id, new LocalManga(dirPath, manga, sources, chapters));
+      return true;
     }
+    return false;
   }
 
-  updateKeyObj(key: number, manga: LocalManga): void {
-    this.db.update(key, manga);
-  }
-
-  updateKey(key: number, path: string, title: string, chapters: Array<number>): void {
-    let localManga = new LocalManga(path, title, chapters);
-    this.db.update(key, localManga);
-  }
-
-  deleteKey(key: number): void {
-    this.db.delete(key);
-  }
-
-  deleteAll(): void {
-    this.db.clear();
-  }
-
-  getMangaByTitle(title: string): LocalManga {
-    let key = this.getKeyByTitle(title);
-    if (key) {
-      return this.db.get(key);
+  deleteManga(id: string): boolean {
+    if (this.db.has(id)) {
+      this.db.delete(id);
+      return true;
     }
-    throw new EntryMissingException("localManga", "title", title);
+    return false;
   }
 
-  getMangaByKey(key: number): LocalManga {
-    if (this.db.has(key)) {
-      return this.db.get(key);
+  addChapter(id: string, chapter: number): boolean {
+    if (this.db.has(id)) {
+      let localManga: LocalManga = this.db.get(id);
+      if (!localManga.chapters.includes(chapter)) {
+        localManga.chapters.push(chapter);
+        this.db.set(id, localManga);
+        return true;
+      }
     }
-    throw new EntryMissingException("localManga", "key", key);
+    return false;
+  }
+
+  hasManga(id: string): boolean {
+    return this.db.has(id);
   }
 
   getAllManga(): Array<LocalManga> {

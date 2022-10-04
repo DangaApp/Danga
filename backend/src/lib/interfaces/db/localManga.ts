@@ -1,5 +1,8 @@
+import Manga from "../../models/mangas/Manga";
+
 export interface ILocalManga {
-  path: string;
-  title: string;
+  dirPath: string;
+  manga: Manga;
+  sources: Array<string>;
   chapters: Array<number>;
 }

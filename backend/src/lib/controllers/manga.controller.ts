@@ -6,6 +6,7 @@ import WatchedManga from "../providers/watchedManga.database";
 import { IUpdateWatchedManga } from "../interfaces/db/watchedManga";
 import Time from "../utils/Time";
 import { Logger } from "../utils/Logger";
+import { FileScannerTask } from "../utils/scheduler/tasks/FileScannerTask";
 
 /**
  * Controller for getting the available sources.
@@ -73,13 +74,13 @@ export async function getChapters(req: Request, res: Response) {
  * @param res - The http response
  */
 export async function getPages(req: Request, res: Response) {
-  let chapters = JSON.parse(req.body.chapters);
+  let chapters = req.body.chapters;
   if (Array.isArray(chapters)) {
     for (let i = 0; i < chapters.length; i++) {
       let chapter = chapters[i];
       await Sources.downloadChapter(req.params.source, chapter);
     }
-    res.status(200).json(new JsonResponse(true, "Chapters downloaded"));
+    res.status(200).json(new JsonResponse(true, "Chapter(s) added to download queue."));
   } else {
     res.status(400).json(new JsonResponse(false, "Chapters must be an array."));
   }
@@ -133,4 +134,13 @@ export function getWatching(req: Request, res: Response) {
 
   const allMangas = db.getAllManga();
   res.json(new JsonResponse(true, allMangas));
+}
+
+export function forceScan(req: Request, res: Response) {
+  const scanningTask = new FileScannerTask();
+  Logger.debug("Forced local manga scan started", "mangaController forceScan");
+  scanningTask.run().then(() => {
+    Logger.debug("Forced local manga scan complete", "mangaController forceScan");
+  });
+  res.json(new JsonResponse(true, "Scan started"));
 }

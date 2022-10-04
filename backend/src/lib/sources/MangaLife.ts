@@ -142,11 +142,9 @@ export class MangaLife extends Source {
   async fetchPages(chapter: Chapter): Promise<Page[]> {
     const browser = await puppeteer.launch(browserOptions);
     const [page] = await browser.pages();
-    console.log("loading page...");
     await page.goto(chapter.url, { waitUntil: "domcontentloaded" });
     await page.waitForSelector("div.ImageGallery div[ng-repeat] img");
     await Sleep.sleepMilliSec(500);
-    console.log("page loaded");
     const imageUrls = await page.evaluate(() =>
       [...document.querySelectorAll("div.ImageGallery div[ng-repeat] img")].map((elem) => {
         if (elem instanceof HTMLImageElement) {
@@ -156,7 +154,6 @@ export class MangaLife extends Source {
       })
     );
 
-    console.log("page parsed");
     const pages = [];
     for (let i = 0; i < imageUrls.length; i++) {
       const url: string = imageUrls[i];

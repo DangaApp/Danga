@@ -60,6 +60,31 @@ export abstract class Sources {
     }
   }
 
+  static async getIdFromTitle(title: string): Promise<{ id: string; sources: Array<string> } | undefined> {
+    title = this.sanitizeName(title);
+
+    const titles = await this.getAllTitles();
+    let found = titles.find((ti) => {
+      let t = this.sanitizeName(ti.title);
+      return t == title;
+    });
+    if (found) {
+      return { id: found.id, sources: found.sources };
+    }
+    return undefined;
+  }
+
+  private static sanitizeName(name: string): string {
+    name = name.toLowerCase();
+
+    // Remove bad characters
+    name = name.replace(/[#_\-\.\(\)]/g, "");
+
+    // Replace $ with s
+    name = name.replace(/\$/g, "s");
+    return name;
+  }
+
   static getManga(sourceName: string, mangaId: string): Promise<Manga> {
     const source = this.getSourceByName(sourceName);
     if (source) {

@@ -46,6 +46,15 @@ export default abstract class Database {
     return this.db.get(this.schemaKeyName);
   }
 
+  removeAllExceptSchemaVersion() {
+    const keys = Array.from(this.db.keys());
+    keys.forEach((key) => {
+      if (key != this.schemaKeyName) {
+        this.db.delete(key);
+      }
+    });
+  }
+
   private hasSchemaVersion(): boolean {
     return this.db.has(this.schemaKeyName);
   }

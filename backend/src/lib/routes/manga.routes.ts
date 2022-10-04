@@ -27,3 +27,5 @@ router.delete("/watching", checkAuthenticated, mangaController.stopWatching);
 router.patch("/watching", checkAuthenticated, mangaController.updateWatching);
 
 router.get("/watching", checkAuthenticated, mangaController.getWatching);
+
+router.post("/forceScan", checkAuthenticated, mangaController.forceScan);
