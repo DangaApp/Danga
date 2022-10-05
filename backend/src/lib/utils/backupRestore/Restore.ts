@@ -12,8 +12,6 @@ import SettingsDB from "../../providers/settings.database";
 import UsersDB from "../../providers/users.database";
 import WatchedMangaDB from "../../providers/watchedManga.database";
 
-import { InvalidDatabaseNameException } from "../../exceptions/GeneralExceptions";
-
 export function restore(backupZipPath: string): string {
   const transIds = BackupRestoreTransactionIDs.getInstance();
 
@@ -72,8 +70,6 @@ function restoreDB(dbName: BACKUPABLE_DBS, restoreString: string): void {
     case BACKUPABLE_DBS.WATCHED_MANGAS:
       db = WatchedMangaDB.getInstance();
       break;
-    default:
-      throw new InvalidDatabaseNameException(dbName);
   }
 
   if (db) {

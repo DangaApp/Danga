@@ -3,7 +3,6 @@ import _ from "lodash";
 
 import NamingFormatTypes from "./NamingFormatTypes";
 import Manga from "../../models/mangas/Manga";
-import { NamingFormatIndentifierNotFoundException } from "../../exceptions/GeneralExceptions";
 import SettingsDB from "../../providers/settings.database";
 import File from "../../models/File";
 import { IFileInfo } from "../../interfaces/namingFormatType";
@@ -16,12 +15,14 @@ function replacePathWithInfo(manga: Manga, chapterTitle: string, chapterNumber: 
   for (let i = 0; i < identifiers.length; i++) {
     const indentifier = identifiers[i];
     let value = getValueFromIdentifer(manga, chapterTitle, chapterNumber, indentifier);
-    fileFormat = fileFormat.replace(indentifier, value);
+    if (value) {
+      fileFormat = fileFormat.replace(indentifier, value);
+    }
   }
   return fileFormat;
 }
 
-function getValueFromIdentifer(manga: Manga, chapterTitle: string, chapterNumber: number, identifier: string): any {
+function getValueFromIdentifer(manga: Manga, chapterTitle: string, chapterNumber: number, identifier: string): any | undefined {
   switch (identifier) {
     case "%ID%":
       return manga.id;
@@ -37,7 +38,7 @@ function getValueFromIdentifer(manga: Manga, chapterTitle: string, chapterNumber
     case "%YEAR%":
       return manga.details.releaseDate;
     default:
-      throw new NamingFormatIndentifierNotFoundException(identifier);
+      return undefined;
   }
 }
 
@@ -113,8 +114,6 @@ export function pathToInfo(file: File): IFileInfo | undefined {
           case "%YEAR%":
             info.releaseYear = parseInt(match);
             break;
-          default:
-            throw new NamingFormatIndentifierNotFoundException(id);
         }
       }
     }

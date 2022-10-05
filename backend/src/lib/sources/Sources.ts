@@ -15,8 +15,6 @@ import DownloadManager from "../utils/downloader/DownloadManager";
 import SettingsDB from "../providers/settings.database";
 import { retrieveAndReplaceDir, retrieveAndReplaceFile } from "../utils/namingFormat/namingFormat";
 
-import { InvalidSourceException, QueueCreationException } from "../exceptions/GeneralExceptions";
-
 import { IPageQueueState } from "../interfaces/downloader";
 
 export abstract class Sources {
@@ -45,18 +43,20 @@ export abstract class Sources {
     let titles: Array<Title> = [];
     for (let i = 0; i < sourceNames.length; i++) {
       let sourceTitles = await this.getTitles(sourceNames[i], forceDownload);
-      titles = titles.concat(sourceTitles);
-      titles = this.removeDuplicateTitles(titles);
+      if (sourceTitles) {
+        titles = titles.concat(sourceTitles);
+        titles = this.removeDuplicateTitles(titles);
+      }
     }
     return titles;
   }
 
-  static getTitles(sourceName: string, forceDownload: boolean = false): Promise<Array<Title>> {
+  static getTitles(sourceName: string, forceDownload: boolean = false): Promise<Array<Title>> | undefined {
     const source = this.getSourceByName(sourceName);
     if (source) {
       return source.fetchTitlesWithCache(forceDownload);
     } else {
-      throw new InvalidSourceException(sourceName);
+      return undefined;
     }
   }
 
@@ -85,30 +85,30 @@ export abstract class Sources {
     return name;
   }
 
-  static getManga(sourceName: string, mangaId: string): Promise<Manga> {
+  static getManga(sourceName: string, mangaId: string): Promise<Manga> | undefined {
     const source = this.getSourceByName(sourceName);
     if (source) {
       return source.fetchManga(mangaId);
     } else {
-      throw new InvalidSourceException(sourceName);
+      return undefined;
     }
   }
 
-  static getChapters(sourceName: string, mangaId: string): Promise<Array<Chapter>> {
+  static getChapters(sourceName: string, mangaId: string): Promise<Array<Chapter>> | undefined {
     const source = this.getSourceByName(sourceName);
     if (source) {
       return source.fetchChapters(mangaId);
     } else {
-      throw new InvalidSourceException(sourceName);
+      return undefined;
     }
   }
 
-  static getPages(sourceName: string, chapter: Chapter): Promise<Array<Page>> {
+  static getPages(sourceName: string, chapter: Chapter): Promise<Array<Page>> | undefined {
     const source = this.getSourceByName(sourceName);
     if (source) {
       return source.fetchPages(chapter);
     } else {
-      throw new InvalidSourceException(sourceName);
+      return undefined;
     }
   }
 
@@ -118,7 +118,7 @@ export abstract class Sources {
 
     const db = SettingsDB.getInstance();
     return new Promise<IPageQueueState>(async (resolve, reject) => {
-      if (pages.length > 0) {
+      if (pages && pages.length > 0 && manga) {
         const downloadManager = DownloadManager.getInstance();
 
         const baseDownloadPath = process.env.DOWNLOAD_DIR || "/downloads";
@@ -138,7 +138,7 @@ export abstract class Sources {
           chapter
         );
         if (!pageQueue) {
-          throw new QueueCreationException(queueName);
+          return reject("Failed to create page queue");
         }
 
         Logger.debug(`Downloading ${pages.length}`, "Download Chapter");
@@ -154,7 +154,7 @@ export abstract class Sources {
 
         resolve(state);
       }
-      reject("No pages to download");
+      return reject("No pages to download");
     });
   }
 

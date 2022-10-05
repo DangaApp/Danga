@@ -6,28 +6,26 @@ import Field from "../models/notifications/Field";
 
 import NotificationDB from "../providers/notifications.database";
 
-import { InvalidNotificationTypesException } from "../exceptions/GeneralExceptions";
-
 export enum NOTIFICATION_TYPES {
   DISCORD = "Discord",
 }
 
-export function notificationTypeToObject(type: NOTIFICATION_TYPES, options: INotificationOptions): Notification {
+export function notificationTypeToObject(type: NOTIFICATION_TYPES, options: INotificationOptions): Notification | undefined {
   switch (type) {
     case NOTIFICATION_TYPES.DISCORD:
       return new Discord(options.name, options.webhookURL, options.username, options.avatarURL);
     default:
-      throw new InvalidNotificationTypesException();
+      return undefined;
   }
 }
 
-export function getFieldsFromNotificationType(type: NOTIFICATION_TYPES): Array<Field> {
+export function getFieldsFromNotificationType(type: NOTIFICATION_TYPES): Array<Field> | undefined {
   switch (type) {
     case NOTIFICATION_TYPES.DISCORD:
       let notif = new Discord("", "", "", "");
       return notif.getUIFields();
     default:
-      throw new InvalidNotificationTypesException();
+      return undefined;
   }
 }
 

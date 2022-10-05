@@ -30,7 +30,11 @@ export async function getTitles(req: Request, res: Response) {
     forceDownload = qForceDownload == "true";
   }
   let titles = await Sources.getTitles(req.params.source, forceDownload);
-  res.json(new JsonResponse(true, titles));
+  if (titles) {
+    res.json(new JsonResponse(true, titles));
+  } else {
+    res.status(400).json(new JsonResponse(false, "Invalid source"));
+  }
 }
 
 /**
@@ -55,7 +59,10 @@ export async function getAllTitles(req: Request, res: Response) {
  */
 export async function getManga(req: Request, res: Response) {
   let manga = await Sources.getManga(req.params.source, req.params.mangaId);
-  res.json(new JsonResponse(true, manga));
+  if (manga) {
+    return res.json(new JsonResponse(true, manga));
+  }
+  return res.status(400).json(new JsonResponse(false, "Invalid source"));
 }
 
 /**
@@ -65,7 +72,10 @@ export async function getManga(req: Request, res: Response) {
  */
 export async function getChapters(req: Request, res: Response) {
   let chapters = await Sources.getChapters(req.params.source, req.params.mangaId);
-  res.json(new JsonResponse(true, chapters));
+  if (chapters) {
+    return res.json(new JsonResponse(true, chapters));
+  }
+  return res.status(400).json(new JsonResponse(false, "Invalid source"));
 }
 
 /**

@@ -4,8 +4,6 @@ import SettingsDB from "../../providers/settings.database";
 import UsersDB from "../../providers/users.database";
 import WatchedMangaDB from "../../providers/watchedManga.database";
 
-import { InvalidDatabaseNameException } from "../../exceptions/GeneralExceptions";
-
 import Files from "../Files";
 import Time from "../Time";
 import { Logger } from "../Logger";
@@ -25,8 +23,6 @@ function backupDB(dbName: BACKUPABLE_DBS, outDir: string): void {
     case BACKUPABLE_DBS.WATCHED_MANGAS:
       db = WatchedMangaDB.getInstance();
       break;
-    default:
-      throw new InvalidDatabaseNameException(dbName);
   }
 
   if (db) {

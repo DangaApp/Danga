@@ -1,7 +1,6 @@
 import Database from "../providers/database";
 
 import WatchedManga from "../models/db/WatchedManga";
-import { EntryMissingException } from "../exceptions/DBExceptions";
 import { IUpdateWatchedManga } from "../interfaces/db/watchedManga";
 import Time from "../utils/Time";
 
@@ -40,22 +39,23 @@ export default class WatchedMangaDB extends Database {
     if (typeof key == "number") {
       return key;
     }
+    return undefined;
   }
 
-  getMangaById(id: string): WatchedManga {
+  getMangaById(id: string): WatchedManga | undefined {
     let manga = this.db.find((val) => val.id == id);
     if (manga) {
       return manga;
     }
-    throw new EntryMissingException("watchedManga", "id", id);
+    return undefined;
   }
 
-  getMangaByTitle(title: string): WatchedManga {
+  getMangaByTitle(title: string): WatchedManga | undefined {
     let manga = this.db.find((val) => val.title == title);
     if (manga) {
       return manga;
     }
-    throw new EntryMissingException("watchedManga", "title", title);
+    return undefined;
   }
 
   getMangasBySource(source: string): Array<WatchedManga> {

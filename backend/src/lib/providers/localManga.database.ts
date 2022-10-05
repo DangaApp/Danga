@@ -1,7 +1,6 @@
 import Database from "../providers/database";
 
 import LocalManga from "../models/db/LocalManga";
-import { EntryMissingException } from "../exceptions/DBExceptions";
 import Manga from "../models/mangas/Manga";
 import { Logger } from "../utils/Logger";
 

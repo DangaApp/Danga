@@ -160,12 +160,15 @@ export function addNotification(req: Request, res: Response) {
   let options = JSON.parse(req.body.options);
   if (type && options) {
     let notif = notificationTypeToObject(type, options);
-    const db = NotificationDB.getInstance();
-    let key = db.addNewNotification(notif);
-    if (key) {
-      return res.json(new JsonResponse(true, `Notification ${notif.name} added.`, { key: key }));
+    if (notif) {
+      const db = NotificationDB.getInstance();
+      let key = db.addNewNotification(notif);
+      if (key) {
+        return res.json(new JsonResponse(true, `Notification ${notif.name} added.`, { key: key }));
+      }
+      return res.status(400).json(new JsonResponse(false, `Notification name ${notif.name} already exists.`));
     }
-    return res.status(400).json(new JsonResponse(false, `Notification name ${notif.name} already exists.`));
+    return res.status(400).json(new JsonResponse(false, "Invalid notification type"));
   }
   return res.status(400).json(new JsonResponse(false, "Body missing either the type or options."));
 }
@@ -190,11 +193,14 @@ export function updateNotification(req: Request, res: Response) {
     const db = NotificationDB.getInstance();
     let type = db.getTypeFromKey(key);
     let notif = notificationTypeToObject(type, options);
-    let result = db.updateNotification(key, notif);
-    if (result) {
-      return res.json(new JsonResponse(true, `Notification ${notif.name} updated.`));
+    if (notif) {
+      let result = db.updateNotification(key, notif);
+      if (result) {
+        return res.json(new JsonResponse(true, `Notification ${notif.name} updated.`));
+      }
+      return res.status(400).json(new JsonResponse(false, `Notification name ${notif.name} does not exist.`));
     }
-    return res.status(400).json(new JsonResponse(false, `Notification name ${notif.name} does not exist.`));
+    return res.status(400).json(new JsonResponse(false, "Invalid notification type"));
   }
   return res.status(400).json(new JsonResponse(false, "Body missing either the type or options."));
 }
