@@ -7,6 +7,7 @@ import { IUpdateWatchedManga } from "../interfaces/db/watchedManga";
 import Time from "../utils/Time";
 import { Logger } from "../utils/Logger";
 import { FileScannerTask } from "../utils/scheduler/tasks/FileScannerTask";
+import LocalMangaDB from "../providers/localManga.database";
 
 /**
  * Controller for getting the available sources.
@@ -153,4 +154,10 @@ export function forceScan(req: Request, res: Response) {
     Logger.debug("Forced local manga scan complete", "mangaController forceScan");
   });
   res.json(new JsonResponse(true, "Scan started"));
+}
+
+export function getLocalManga(req: Request, res: Response) {
+  const db = LocalMangaDB.getInstance();
+
+  res.json(new JsonResponse(true, db.getAllManga()));
 }
