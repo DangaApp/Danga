@@ -19,6 +19,8 @@ router.get("/tailLog", checkAuthenticated, hasPerms(roles.ADMIN), adminControlle
 
 router.get("/downloadLog", checkAuthenticated, hasPerms(roles.ADMIN), adminController.downloadLog);
 
+router.get("/logFiles", checkAuthenticated, hasPerms(roles.ADMIN), adminController.getLogFilenames);
+
 router.get("/namingFormatTypes", checkAuthenticated, hasPerms(roles.ADMIN), adminController.getNamingFormatTypes);
 
 router.get("/getBackupableDBs", checkAuthenticated, hasPerms(roles.ADMIN), adminController.getBackupableDBs);

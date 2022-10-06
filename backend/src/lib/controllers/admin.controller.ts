@@ -1,5 +1,6 @@
 import { Response, Request } from "express";
 import path from "path";
+import fs from "fs";
 
 import Version from "../utils/Version";
 import JsonResponse from "../models/JsonResponse";
@@ -40,9 +41,32 @@ export function getAvailableFrontendVersion(req: Request, res: Response) {
   res.json(new JsonResponse(true, { newFrontendVersion: newVersion }));
 }
 
-export function tailLog(req: Request, res: Response) {}
+export function tailLog(req: Request, res: Response) {
+  const logFile = "/logs/danga.log";
+  const fileStream = fs.createReadStream(logFile);
+  fileStream.pipe(res);
+}
 
-export function downloadLog(req: Request, res: Response) {}
+export function downloadLog(req: Request, res: Response) {
+  let logFilename: string = req.body.filename;
+  if (!logFilename) {
+    logFilename = "danga.log";
+  }
+
+  if (
+    Files.getFilesInDir("/logs", false)
+      .map((file) => file.name)
+      .includes(logFilename)
+  ) {
+    return res.download(path.join("/logs", logFilename));
+  }
+  return res.status(400).json(new JsonResponse(false, `Log file with name: ${logFilename} does not exist`));
+}
+
+export function getLogFilenames(req: Request, res: Response) {
+  const files = Files.getFilesInDir("/logs", false).map((file) => file.name);
+  res.json(new JsonResponse(true, files));
+}
 
 export function getNamingFormatTypes(req: Request, res: Response) {
   const namingFormatTypes = NamingFormatTypes.getInstance();

@@ -18,7 +18,7 @@ export default class SettingsDB extends Database {
         archiveFileEndings: ".cbz",
       },
       system: {
-        loggingType: 0,
+        loggingType: 1,
         loggingLevel: 3,
         logsToKeep: 5,
         enableAutoBackup: true,
