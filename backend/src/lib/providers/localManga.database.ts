@@ -51,6 +51,13 @@ export default class LocalMangaDB extends Database {
     return this.db.has(id);
   }
 
+  getMangaById(id: string): LocalManga | undefined {
+    if (this.hasManga(id)) {
+      return this.db.get(id);
+    }
+    return undefined;
+  }
+
   getAllManga(): Array<LocalManga> {
     return this.getAllValuesExceptSchema();
   }

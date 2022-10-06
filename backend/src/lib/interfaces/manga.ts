@@ -17,6 +17,7 @@ export interface IChapter {
   title: string;
   number: number;
   mangaId: string;
+  source?: string;
 }
 
 export interface IPage {

@@ -1,7 +1,7 @@
 import Database from "../providers/database";
 
 import WatchedManga from "../models/db/WatchedManga";
-import { IUpdateWatchedManga } from "../interfaces/db/watchedManga";
+import { IUpdateWatchedManga, IWhatToWatch } from "../interfaces/db/watchedManga";
 import Time from "../utils/Time";
 
 export default class WatchedMangaDB extends Database {
@@ -23,8 +23,8 @@ export default class WatchedMangaDB extends Database {
     this.db.set(this.db.autonum, manga);
   }
 
-  addManga(title: string, id: string, source: string, chapters: Array<number>): void {
-    this.db.set(this.db.autonum, new WatchedManga(title, id, source, chapters));
+  addManga(title: string, id: string, sources: Array<string>, whatToWatch: IWhatToWatch): void {
+    this.db.set(this.db.autonum, new WatchedManga(title, id, sources, whatToWatch));
   }
 
   getKeyByTitle(title: string): number | undefined {
@@ -98,7 +98,7 @@ export default class WatchedMangaDB extends Database {
     return false;
   }
 
-  getAllManga(): Array<any> {
+  getAllManga(): Array<WatchedManga> {
     return this.getAllValuesExceptSchema();
   }
 }
