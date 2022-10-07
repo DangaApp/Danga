@@ -161,3 +161,13 @@ export function getLocalManga(req: Request, res: Response) {
 
   res.json(new JsonResponse(true, db.getAllManga()));
 }
+
+export async function getCoverPhotos(req: Request, res: Response) {
+  const titles = await Sources.getAllTitles();
+  res.json(
+    new JsonResponse(
+      true,
+      titles.map((title) => title.posterUrl)
+    )
+  );
+}
