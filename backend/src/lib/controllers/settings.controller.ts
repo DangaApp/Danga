@@ -141,6 +141,28 @@ export function setSystem(req: Request, res: Response) {
   return res.json(new JsonResponse(true, "Settings set"));
 }
 
+export function getMangaDex(req: Request, res: Response) {
+  const db = SettingsDB.getInstance();
+
+  return res.json(new JsonResponse(true, db.getMangaDex));
+}
+
+export function setMangaDex(req: Request, res: Response) {
+  const db = SettingsDB.getInstance();
+  const { username, password } = req.body;
+
+  if (username && password) {
+    db.setMangaDexUsername(username);
+    db.setMangaDexPassword(password);
+    return res.json(new JsonResponse(true, "Credentials saved"));
+  } else if (!username && password) {
+    return res.status(400).json(new JsonResponse(false, "Missing username"));
+  } else if (username && !password) {
+    return res.status(400).json(new JsonResponse(false, "Missing password"));
+  }
+  return res.status(400).json(new JsonResponse(false, "Missing username and password"));
+}
+
 export function getNotificationTypes(req: Request, res: Response) {
   const types = Object.values(NOTIFICATION_TYPES);
   res.json(new JsonResponse(true, { types: types }));

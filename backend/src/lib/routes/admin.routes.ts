@@ -30,3 +30,5 @@ router.post("/backupDBs", checkAuthenticated, hasPerms(roles.ADMIN), adminContro
 router.post("/restoreDBs", checkAuthenticated, hasPerms(roles.ADMIN), adminController.restoreDBs);
 
 router.get("/checkTransId", checkAuthenticated, hasPerms(roles.ADMIN), adminController.checkTransId);
+
+router.get("/firstTimeLogin", checkAuthenticated, hasPerms(roles.ADMIN), adminController.checkFirstTimeLogin);

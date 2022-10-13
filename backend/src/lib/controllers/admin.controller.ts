@@ -10,6 +10,7 @@ import { backupSpecificDBs } from "../utils/backupRestore/Backup";
 import { restore } from "../utils/backupRestore/Restore";
 import { BackupRestoreTransactionIDs, BACKUPABLE_DBS } from "../utils/backupRestore/common";
 import Files from "../utils/Files";
+import SettingsDB from "../providers/settings.database";
 
 /**
  * Controller for getting the current version of the backend.
@@ -122,4 +123,9 @@ export function checkTransId(req: Request, res: Response) {
   } else {
     return res.status(400).json(new JsonResponse(false, "Missing id in body"));
   }
+}
+
+export function checkFirstTimeLogin(req: Request, res: Response) {
+  const db = SettingsDB.getInstance();
+  return res.json(new JsonResponse(true, db.getFirstTimeSetupNeeded()));
 }

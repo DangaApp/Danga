@@ -14,6 +14,9 @@ router.post("/mediaManagement", checkAuthenticated, hasPerms(roles.ADMIN), setti
 router.get("/system", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.getSystem);
 router.post("/system", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.setSystem);
 
+router.get("/mangaDex", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.getMangaDex);
+router.post("/mangaDex", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.setMangaDex);
+
 router.get("/notifications/types", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.getNotificationTypes);
 router.get("/notifications/fields", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.getNotificationTypeFields);
 router.post("/notification", checkAuthenticated, hasPerms(roles.ADMIN), settingsController.addNotification);

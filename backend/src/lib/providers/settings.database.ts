@@ -1,6 +1,6 @@
 import Database from "../providers/database";
 
-import { IMediaManagement, ISystem } from "../interfaces/db/settings";
+import { IMediaManagementSettings, ISystemSettings, IMangaDexSettings } from "../interfaces/db/settings";
 import { LOG_LEVEL, OUTPUT_TYPE } from "../utils/Logger";
 import { ArchiveFileEndings } from "../models/db/settings";
 
@@ -11,11 +11,21 @@ export default class SettingsDB extends Database {
     const convertToNewSchema = () => {};
     super("settings", 1, convertToNewSchema);
 
-    const defaults = {
+    const defaults: {
+      firstTimeSetupNeeded: boolean;
+      mangaDex: IMangaDexSettings;
+      mediaManagement: IMediaManagementSettings;
+      system: ISystemSettings;
+    } = {
+      firstTimeSetupNeeded: true,
+      mangaDex: {
+        username: "",
+        password: "",
+      },
       mediaManagement: {
         dirSaveFormat: "%AUTHOR%/%TITLE%",
         fileSaveFormat: "%CHAPTER_TITLE%",
-        archiveFileEndings: ".cbz",
+        archiveFileEndings: ArchiveFileEndings.CBZ,
       },
       system: {
         loggingType: 1,
@@ -26,6 +36,14 @@ export default class SettingsDB extends Database {
         autoBackupsToKeep: 5,
       },
     };
+
+    if (!this.db.has("firstTimeSetupNeeded")) {
+      this.db.set("firstTimeSetupNeeded", defaults.firstTimeSetupNeeded);
+    }
+
+    if (!this.db.has("mangaDex")) {
+      this.db.set("mangaDex", defaults.mangaDex);
+    }
 
     if (!this.db.has("mediaManagement")) {
       this.db.set("mediaManagement", defaults.mediaManagement);
@@ -44,12 +62,16 @@ export default class SettingsDB extends Database {
   }
 
   // Categories
-  getMediaManagement(): IMediaManagement {
+  getMediaManagement(): IMediaManagementSettings {
     return this.db.get("mediaManagement");
   }
 
-  getSystem(): ISystem {
+  getSystem(): ISystemSettings {
     return this.db.get("system");
+  }
+
+  getMangaDex(): IMangaDexSettings {
+    return this.db.get("mangaDex");
   }
 
   // Media Management
@@ -124,5 +146,37 @@ export default class SettingsDB extends Database {
 
   getAutoBackupsToKeep(): number {
     return this.db.get("system", "autoBackupsToKeep");
+  }
+
+  // Mangadex settings
+  setMangaDexUsername(newUsername: string): void {
+    this.db.set("mangaDex", newUsername, "username");
+    if (!this.getFirstTimeSetupNeeded()) {
+      this.setFirstTimeSetupNeeded(true);
+    }
+  }
+
+  getMangaDexUsername(): string {
+    return this.db.get("mangaDex", "username");
+  }
+
+  setMangaDexPassword(newPassword: string): void {
+    this.db.set("mangaDex", newPassword, "password");
+    if (!this.getFirstTimeSetupNeeded()) {
+      this.setFirstTimeSetupNeeded(true);
+    }
+  }
+
+  getMangaDexPassword(): string {
+    return this.db.get("mangaDex", "password");
+  }
+
+  // First time setup needed
+  private setFirstTimeSetupNeeded(newVal: boolean): void {
+    this.db.set("firstTimeSetupNeeded", newVal);
+  }
+
+  getFirstTimeSetupNeeded(): boolean {
+    return this.db.get("firstTimeSetupNeeded");
   }
 }
