@@ -33,3 +33,5 @@ router.post("/forceScan", checkAuthenticated, mangaController.forceScan);
 router.get("/localManga", checkAuthenticated, mangaController.getLocalManga);
 
 router.get("/coverPhotos", mangaController.getCoverPhotos);
+
+router.get("/mangaDex", checkAuthenticated, mangaController.getMangaDex);

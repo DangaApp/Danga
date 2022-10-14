@@ -8,6 +8,7 @@ import Time from "../utils/Time";
 import { Logger } from "../utils/Logger";
 import { FileScannerTask } from "../utils/scheduler/tasks/FileScannerTask";
 import LocalMangaDB from "../providers/localManga.database";
+import { MangaIndex } from "../utils/mangaIndex/mangadex";
 
 /**
  * Controller for getting the available sources.
@@ -170,4 +171,13 @@ export async function getCoverPhotos(req: Request, res: Response) {
       titles.map((title) => title.posterUrl)
     )
   );
+}
+
+export async function getMangaDex(req: Request, res: Response) {
+  const { page, pageSize } = req.body;
+  if (!page || !pageSize) {
+    return res.status(400).json(new JsonResponse(false, "Missing parameters"));
+  }
+  const mIndex = new MangaIndex();
+  return res.json(new JsonResponse(true, await mIndex.getTitleList(page, pageSize)));
 }
