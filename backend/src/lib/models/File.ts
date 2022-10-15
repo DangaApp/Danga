@@ -1,8 +1,8 @@
 import p from "path";
 
 export default class File {
-  readonly path: string;
-  readonly fileName: string;
+  path: string;
+  fileName: string;
 
   constructor(path: string, fileName: string) {
     this.path = path;
