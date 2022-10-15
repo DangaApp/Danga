@@ -2,30 +2,29 @@ import { Manga, Author, Cover } from "mangadex-full-api";
 
 export class MangaDexTitle {
   private ready: boolean;
-
-  private id: string;
-  private title: string;
-  private altTitles: Array<string>;
-  private authors: Array<MangaDexAuthor>;
-  private artists: Array<MangaDexAuthor>;
-  private contentRating: MangaDexContentRating;
-  private createdAt: Date;
-  private description: string;
-  private isLocked: boolean;
-  private lastChapter: string;
-  private lastVolume: string;
-  private localizedAltTitles: Array<MangaDexLocalizedString>;
-  private localizedDescription: MangaDexLocalizedString;
-  private localizedTitle: MangaDexLocalizedString;
-  private mainCover: MangaDexCover | undefined; // Set in the init method
-  private originalLanguage: string;
-  private publicationDemographic: MangaDexPublicationDemographic;
-  private state: string;
-  private status: MangaDexStatus;
-  private tags: Array<MangaDexTag>;
-  private updatedAt: Date;
-  private version: number;
-  private year: number;
+  readonly id: string;
+  readonly title: string;
+  readonly altTitles: Array<string>;
+  readonly authors: Array<MangaDexAuthor>;
+  readonly artists: Array<MangaDexAuthor>;
+  readonly contentRating: MangaDexContentRating;
+  readonly createdAt: Date;
+  readonly description: string;
+  readonly isLocked: boolean;
+  readonly lastChapter: string;
+  readonly lastVolume: string;
+  readonly localizedAltTitles: Array<MangaDexLocalizedString>;
+  readonly localizedDescription: MangaDexLocalizedString;
+  readonly localizedTitle: MangaDexLocalizedString;
+  private _mainCover: MangaDexCover | undefined; // Set in the init method
+  readonly originalLanguage: string;
+  readonly publicationDemographic: MangaDexPublicationDemographic;
+  readonly state: string;
+  readonly status: MangaDexStatus;
+  readonly tags: Array<MangaDexTag>;
+  readonly updatedAt: Date;
+  readonly version: number;
+  readonly year: number;
 
   constructor(m: Manga) {
     this.ready = false;
@@ -72,23 +71,27 @@ export class MangaDexTitle {
   }
 
   private async init(m: Manga) {
-    this.mainCover = new MangaDexCover(await Cover.get(m.mainCover.id));
+    this._mainCover = new MangaDexCover(await Cover.get(m.mainCover.id));
     this.ready = true;
   }
 
   isReady(): boolean {
     return this.ready;
   }
+
+  get mainCover(): MangaDexCover | undefined {
+    return this._mainCover;
+  }
 }
 
 export class MangaDexAuthor {
-  id: string;
-  biography: Array<String>;
-  createdAt: Date;
-  imageUrl: string;
-  mangaIds: Array<string>;
-  name: string;
-  updatedAt: Date;
+  readonly id: string;
+  readonly biography: Array<String>;
+  readonly createdAt: Date;
+  readonly imageUrl: string;
+  readonly mangaIds: Array<string>;
+  readonly name: string;
+  readonly updatedAt: Date;
 
   constructor(a: Author) {
     this.id = a.id;
@@ -102,16 +105,16 @@ export class MangaDexAuthor {
 }
 
 export class MangaDexCover {
-  id: string;
-  createdAt: Date;
-  description: string;
-  image256: string;
-  image512: string;
-  imageSource: string;
-  locale: string;
-  mangaId: string;
-  updatedAt: Date;
-  volume: string;
+  readonly id: string;
+  readonly createdAt: Date;
+  readonly description: string;
+  readonly image256: string;
+  readonly image512: string;
+  readonly imageSource: string;
+  readonly locale: string;
+  readonly mangaId: string;
+  readonly updatedAt: Date;
+  readonly volume: string;
 
   constructor(c: Cover) {
     this.id = c.id;
@@ -128,12 +131,12 @@ export class MangaDexCover {
 }
 
 export class MangaDexTag {
-  id: string;
-  name: string;
-  description: string;
-  localizedName: MangaDexLocalizedString;
-  localizedDescription: MangaDexLocalizedString;
-  group: string;
+  readonly id: string;
+  readonly name: string;
+  readonly description: string;
+  readonly localizedName: MangaDexLocalizedString;
+  readonly localizedDescription: MangaDexLocalizedString;
+  readonly group: string;
 
   constructor(t: any) {
     this.id = t.id;
@@ -152,8 +155,8 @@ export type MangaDexPublicationDemographic = "shounen" | "shoujo" | "josei" | "s
 export type MangaDexStatus = "ongoing" | "completed" | "hiatus" | "cancelled";
 
 export class MangaDexLocalizedString {
-  locale: string;
-  string: string;
+  readonly locale: string;
+  readonly string: string;
 
   constructor(localizedString: any) {
     this.locale = localizedString.availableLocales[0];

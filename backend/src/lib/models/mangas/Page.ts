@@ -1,5 +1,10 @@
 import { IPage } from "../../interfaces/manga";
 
 export default class Page implements IPage {
-  constructor(public url: string, public fileName: string, public pageNumber: number, public chapterTitle: string) {}
+  constructor(
+    public readonly url: string,
+    public readonly fileName: string,
+    public readonly pageNumber: number,
+    public readonly chapterTitle: string
+  ) {}
 }
