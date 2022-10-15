@@ -20,38 +20,33 @@ export function getSources(req: Request, res: Response) {
 }
 
 /**
- * Controller for getting all of the available manga titles for a particular source.
+ * Controller for getting a specific page of Manga titles
  * @param req - The http request
  * @param res - The http response
  */
 export async function getTitles(req: Request, res: Response) {
-  let qForceDownload = req.query.forceDownload;
-  let forceDownload = false;
-  if (typeof qForceDownload === "string") {
-    qForceDownload = qForceDownload.toLowerCase();
-    forceDownload = qForceDownload == "true";
+  const { page, pageSize } = req.body;
+  if (!page || !pageSize) {
+    return res.status(400).json(new JsonResponse(false, "Missing parameters"));
   }
-  let titles = await Sources.getTitles(req.params.source, forceDownload);
-  if (titles) {
-    res.json(new JsonResponse(true, titles));
-  } else {
-    res.status(400).json(new JsonResponse(false, "Invalid source"));
-  }
+  const mIndex = new MangaIndex();
+  return res.json(new JsonResponse(true, await mIndex.getTitleList(page, pageSize)));
 }
 
-/**
- * Controller for getting all of the available manga titles
- * @param req - The http request
- * @param res - The http response
- */
-export async function getAllTitles(req: Request, res: Response) {
-  let qForceDownload = req.query.forceDownload;
-  let forceDownload = false;
-  if (typeof qForceDownload === "boolean") {
-    forceDownload = qForceDownload;
+export async function searchForTitle(req: Request, res: Response) {
+  const { searchTerm, page, pageSize } = req.body;
+
+  if (!searchTerm || !page || !pageSize) {
+    return res.status(400).json(new JsonResponse(false, "Missing parameters"));
   }
-  let titles = await Sources.getAllTitles(forceDownload);
-  res.json(new JsonResponse(true, titles));
+  const mIndex = new MangaIndex();
+  return res.json(new JsonResponse(true, await mIndex.searchTitle(searchTerm, page, pageSize)));
+}
+
+export async function getTitle(req: Request, res: Response) {
+  const { id } = req.body;
+  const mIndex = new MangaIndex();
+  return res.json(new JsonResponse(true, await mIndex.getMangaFromId(id)));
 }
 
 /**
@@ -166,23 +161,4 @@ export function getLocalManga(req: Request, res: Response) {
 export async function getCoverPhotos(req: Request, res: Response) {
   const mangaIndex = new MangaIndex();
   res.json(new JsonResponse(true, mangaIndex.getMangaCovers()));
-}
-
-export async function getMangaDex(req: Request, res: Response) {
-  const { page, pageSize } = req.body;
-  if (!page || !pageSize) {
-    return res.status(400).json(new JsonResponse(false, "Missing parameters"));
-  }
-  const mIndex = new MangaIndex();
-  return res.json(new JsonResponse(true, await mIndex.getTitleList(page, pageSize)));
-}
-
-export async function searchMangaDex(req: Request, res: Response) {
-  const { searchTerm, page, pageSize } = req.body;
-
-  if (!searchTerm || !page || !pageSize) {
-    return res.status(400).json(new JsonResponse(false, "Missing parameters"));
-  }
-  const mIndex = new MangaIndex();
-  return res.json(new JsonResponse(true, await mIndex.searchTitle(searchTerm, page, pageSize)));
 }

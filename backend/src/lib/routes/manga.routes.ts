@@ -10,9 +10,9 @@ export const router = express.Router();
 
 router.get("/sources", checkAuthenticated, mangaController.getSources);
 
-router.get("/:source/titles", checkAuthenticated, mangaController.getTitles);
+router.get("/titles", checkAuthenticated, mangaController.getTitles);
 
-router.get("/titles", checkAuthenticated, mangaController.getAllTitles);
+router.get("/titleSearch", checkAuthenticated, mangaController.searchForTitle);
 
 router.get("/:source/mangas/:mangaId", checkAuthenticated, mangaController.getManga);
 
@@ -33,7 +33,3 @@ router.post("/forceScan", checkAuthenticated, mangaController.forceScan);
 router.get("/localManga", checkAuthenticated, mangaController.getLocalManga);
 
 router.get("/coverPhotos", mangaController.getCoverPhotos);
-
-router.get("/mangaDex", checkAuthenticated, mangaController.getMangaDex);
-
-router.get("/mangaSearch", checkAuthenticated, mangaController.searchMangaDex);
