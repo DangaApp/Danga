@@ -1,4 +1,5 @@
 import { Manga, Author, Cover } from "mangadex-full-api";
+import Sleep from "../../utils/Sleep";
 
 export class MangaDexTitle {
   private ready: boolean;
@@ -16,7 +17,7 @@ export class MangaDexTitle {
   localizedAltTitles: Array<MangaDexLocalizedString>;
   localizedDescription: MangaDexLocalizedString;
   localizedTitle: MangaDexLocalizedString;
-  private _mainCover: MangaDexCover | undefined; // Set in the init method
+  mainCover: MangaDexCover | undefined; // Set in the init method
   originalLanguage: string;
   publicationDemographic: MangaDexPublicationDemographic;
   state: string;
@@ -71,7 +72,7 @@ export class MangaDexTitle {
   }
 
   private async init(m: Manga) {
-    this._mainCover = new MangaDexCover(await Cover.get(m.mainCover.id));
+    this.mainCover = new MangaDexCover(await Cover.get(m.mainCover.id));
     this.ready = true;
   }
 
@@ -79,8 +80,13 @@ export class MangaDexTitle {
     return this.ready;
   }
 
-  get mainCover(): MangaDexCover | undefined {
-    return this._mainCover;
+  waitUnitReady(): Promise<void> {
+    return new Promise<void>(async (resolve, reject) => {
+      while (!this.ready) {
+        await Sleep.sleepMilliSec(500);
+      }
+      resolve();
+    });
   }
 }
 

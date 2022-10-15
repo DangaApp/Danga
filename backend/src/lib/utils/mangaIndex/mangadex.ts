@@ -20,12 +20,14 @@ export class MangaIndex {
     const offset = pageSize * (page - 1);
     const limit = pageSize * page;
 
-    console.log(`Offset: ${offset}  Limit: ${limit}`);
-
     await this.login();
     let res = await MFA.Manga.search({ offset: offset, limit: limit }, true);
     let mangas: Array<MangaDexTitle> = [];
-    res.forEach((val) => mangas.push(new MangaDexTitle(val)));
+    for (let i = 0; i < res.length; i++) {
+      let m = new MangaDexTitle(res[i]);
+      await m.waitUnitReady();
+      mangas.push(m);
+    }
     return mangas;
   }
 }
