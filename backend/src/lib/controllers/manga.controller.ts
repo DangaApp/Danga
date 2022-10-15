@@ -164,13 +164,8 @@ export function getLocalManga(req: Request, res: Response) {
 }
 
 export async function getCoverPhotos(req: Request, res: Response) {
-  const titles = await Sources.getAllTitles();
-  res.json(
-    new JsonResponse(
-      true,
-      titles.map((title) => title.posterUrl)
-    )
-  );
+  const mangaIndex = new MangaIndex();
+  res.json(new JsonResponse(true, mangaIndex.getMangaCovers()));
 }
 
 export async function getMangaDex(req: Request, res: Response) {
@@ -180,4 +175,14 @@ export async function getMangaDex(req: Request, res: Response) {
   }
   const mIndex = new MangaIndex();
   return res.json(new JsonResponse(true, await mIndex.getTitleList(page, pageSize)));
+}
+
+export async function searchMangaDex(req: Request, res: Response) {
+  const { searchTerm, page, pageSize } = req.body;
+
+  if (!searchTerm || !page || !pageSize) {
+    return res.status(400).json(new JsonResponse(false, "Missing parameters"));
+  }
+  const mIndex = new MangaIndex();
+  return res.json(new JsonResponse(true, await mIndex.searchTitle(searchTerm, page, pageSize)));
 }
