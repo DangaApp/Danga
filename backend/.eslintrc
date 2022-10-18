@@ -11,7 +11,7 @@
   "rules": {
     "prettier/prettier": "error",
     "no-unused-vars": "warn",
-    "camelcase": "warn",
+    "camelcase": "off",
     "class-methods-use-this": "error",
     "no-unreachable": "warn",
     "consistent-return": "error",
