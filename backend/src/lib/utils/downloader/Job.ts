@@ -96,7 +96,7 @@ export default class Job {
   }
 
   getState(): IJobState {
-    let state: IJobState = { completed: this.completed, errored: this.errored, activeDownload: this.activeDownload };
+    const state: IJobState = { completed: this.completed, errored: this.errored, activeDownload: this.activeDownload };
 
     if (this.completed) {
       state.completedAt = this.completedAt;

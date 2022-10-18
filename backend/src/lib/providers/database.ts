@@ -17,12 +17,12 @@ export default abstract class Database {
     return this.db.export();
   }
 
-  import(data: string, clear: boolean = false): void {
+  import(data: string, clear = false): void {
     this.db.import(data, true, clear);
   }
 
   getAllValuesExceptSchema(): Array<any> {
-    let arr = Array.from(this.db);
+    const arr = Array.from(this.db);
     let index = -1;
     for (let i = 0; i < arr.length; i++) {
       if (arr[i][0] == this.schemaKeyName) {
@@ -36,7 +36,7 @@ export default abstract class Database {
   }
 
   getAllKeysAndValues(): Array<{ key: string | number; value: any }> {
-    let arr = Array.from(this.db);
+    const arr = Array.from(this.db);
     return arr.map((val) => {
       return { key: val[0], value: val[1] };
     });

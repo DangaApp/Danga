@@ -1,6 +1,6 @@
 export interface IUser {
   username: string;
   hashedPassword: string;
-  creationDate: Number;
+  creationDate: number;
   permissions: Array<number>;
 }

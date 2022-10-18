@@ -49,7 +49,7 @@ if (process.platform === "linux" && process.env.DOCKER == "true") {
   const db = SettingsDB.getInstance();
   const maxLogs = db.getLogsToKeep();
 
-  let logRotator = fileStreamRotator.getStream({
+  const logRotator = fileStreamRotator.getStream({
     filename: "/logs/danga-%DATE%.log",
     frequency: "daily",
     verbose: true,
@@ -117,9 +117,7 @@ import * as debugRouter from "./lib/routes/debug.routes";
 import JsonResponse from "./lib/models/JsonResponse";
 import * as constants from "./lib/config/constants.config.json";
 
-app.get("/api", (req: Request, res: Response) =>
-  res.json(new JsonResponse(true, constants.backendOnline))
-);
+app.get("/api", (req: Request, res: Response) => res.json(new JsonResponse(true, constants.backendOnline)));
 app.use("/api/auth", userRouter.router);
 app.use("/api/admin", adminRouter.router);
 app.use("/api/manga", mangaRouter.router);

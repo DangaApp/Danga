@@ -24,7 +24,7 @@ export class SearchWatchedTask extends Task {
 
       if (localChapters) {
         watched.sources.forEach(async (source) => {
-          let chap = await Sources.getChapters(source, watched.id);
+          const chap = await Sources.getChapters(source, watched.id);
           if (chap) {
             chap.map((c) => {
               c.source = source;
@@ -55,7 +55,11 @@ export class SearchWatchedTask extends Task {
           });
         } else if (whatToWatch.specificChapters) {
           chaptersToDownload = availableChapters.filter((val) => {
-            if (whatToWatch.chapters && whatToWatch.chapters.includes(val.number) && !localChapters.includes(val.number)) {
+            if (
+              whatToWatch.chapters &&
+              whatToWatch.chapters.includes(val.number) &&
+              !localChapters.includes(val.number)
+            ) {
               return val;
             }
           });

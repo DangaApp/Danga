@@ -20,7 +20,7 @@ export default class NotificationDB extends Database {
     if (this.isNameExists(notif.name)) {
       return undefined;
     }
-    let autonum = this.db.autonum;
+    const autonum = this.db.autonum;
     this.db.set(autonum, notif);
     return autonum;
   }
@@ -42,8 +42,8 @@ export default class NotificationDB extends Database {
   }
 
   getAllNotifications(): Array<{ key: string | number; notification: Notification }> {
-    let keys = Array.from(this.db).filter((val) => val[0] != "version");
-    let out = [];
+    const keys = Array.from(this.db).filter((val) => val[0] != "version");
+    const out = [];
     if (keys && keys.length > 0) {
       for (let i = 0; i < keys.length; i++) {
         out.push({ key: keys[i][0], notification: keys[i][1] });

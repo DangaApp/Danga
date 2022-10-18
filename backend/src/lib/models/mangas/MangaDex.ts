@@ -92,7 +92,7 @@ export class MangaDexTitle {
 
 export class MangaDexAuthor {
   id: string;
-  biography: Array<String>;
+  biography: Array<string>;
   createdAt: Date;
   imageUrl: string;
   mangaIds: Array<string>;

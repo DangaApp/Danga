@@ -18,7 +18,7 @@ import SettingsDB from "../providers/settings.database";
  * @param res - The http response
  */
 export function getVersion(req: Request, res: Response) {
-  let version = Version.getCurrentVersion();
+  const version = Version.getCurrentVersion();
   res.json(new JsonResponse(true, { version: version }));
 }
 
@@ -28,7 +28,7 @@ export function getVersion(req: Request, res: Response) {
  * @param res - The http response
  */
 export function getAvailableBackendVersion(req: Request, res: Response) {
-  let newVersion = Version.checkAvailableBackendVersion();
+  const newVersion = Version.checkAvailableBackendVersion();
   res.json(new JsonResponse(true, { newBackendVersion: newVersion }));
 }
 
@@ -38,7 +38,7 @@ export function getAvailableBackendVersion(req: Request, res: Response) {
  * @param res - The http response
  */
 export function getAvailableFrontendVersion(req: Request, res: Response) {
-  let newVersion = Version.checkAvailableFrontendVersion();
+  const newVersion = Version.checkAvailableFrontendVersion();
   res.json(new JsonResponse(true, { newFrontendVersion: newVersion }));
 }
 
@@ -76,12 +76,12 @@ export function getNamingFormatTypes(req: Request, res: Response) {
 }
 
 export function getBackupableDBs(req: Request, res: Response) {
-  let dbs = Object.values(BACKUPABLE_DBS);
+  const dbs = Object.values(BACKUPABLE_DBS);
   res.json(new JsonResponse(true, dbs));
 }
 
 export function backupDBs(req: Request, res: Response) {
-  let dbNames = req.body.dbNames;
+  const dbNames = req.body.dbNames;
   if (Array.isArray(dbNames) && dbNames.every((val) => typeof val == "string")) {
     const id = backupSpecificDBs(dbNames.toString());
     res.json(new JsonResponse(true, { id: id }));
@@ -95,7 +95,7 @@ export function restoreDBs(req: Request, res: Response) {
     return res.status(400).json(new JsonResponse(false, "Missing file to restore"));
   }
 
-  let restoreFile = req.files.restoreFile;
+  const restoreFile = req.files.restoreFile;
   if (restoreFile && !Array.isArray(restoreFile)) {
     const uploadsLoc = "/tmp/uploads";
     Files.createDirectory(uploadsLoc);

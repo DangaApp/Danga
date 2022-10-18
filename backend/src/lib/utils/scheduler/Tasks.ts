@@ -20,8 +20,8 @@ export class Tasks {
 
   createTaskJobs(): void {
     for (let i = 0; i < this.tasks.length; i++) {
-      let task = new this.tasks[i]();
-      let job = schedule.scheduleJob(task.Cron, task.run);
+      const task = new this.tasks[i]();
+      const job = schedule.scheduleJob(task.Cron, task.run);
       this.jobs.push(job);
 
       job.on("run", () => {

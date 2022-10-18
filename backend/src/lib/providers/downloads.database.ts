@@ -46,9 +46,9 @@ export default class DownloadsDB extends Database {
   }
 
   updateJob(queueName: string, info: IJobInfo) {
-    let queue: IPageQueueInfo = this.db.get(queueName);
-    let infos = queue.jobInfos;
-    let index = infos.findIndex((val) => val.name == info.name);
+    const queue: IPageQueueInfo = this.db.get(queueName);
+    const infos = queue.jobInfos;
+    const index = infos.findIndex((val) => val.name == info.name);
     infos[index] = info;
     this.db.update(queueName, queue);
   }

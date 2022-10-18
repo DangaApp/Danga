@@ -18,12 +18,7 @@ export default class LocalMangaDB extends Database {
     return LocalMangaDB.instance;
   }
 
-  addManga(
-    dirPath: string,
-    manga: Manga,
-    sources: Array<string>,
-    chapters: Array<number>
-  ): boolean {
+  addManga(dirPath: string, manga: Manga, sources: Array<string>, chapters: Array<number>): boolean {
     if (!this.db.has(manga.id)) {
       this.db.set(manga.id, new LocalManga(dirPath, manga, sources, chapters));
       return true;

@@ -12,8 +12,8 @@ import NotificationDB from "../providers/notifications.database";
 export function getMediaManagement(req: Request, res: Response) {
   const db = getDbInstance();
 
-  let settings: Array<Setting> = [];
-  let values = db.getMediaManagement();
+  const settings: Array<Setting> = [];
+  const values = db.getMediaManagement();
 
   settings.push(new Setting("dirSaveFormat", values.dirSaveFormat));
   settings.push(new Setting("fileSaveFormat", values.fileSaveFormat));
@@ -24,7 +24,7 @@ export function getMediaManagement(req: Request, res: Response) {
 
 export function setMediaManagement(req: Request, res: Response) {
   const newSettings: Array<Setting> = req.body.settings;
-  let validationErrors: Array<SettingsValidationErrors> = [];
+  const validationErrors: Array<SettingsValidationErrors> = [];
 
   const db = getDbInstance();
 
@@ -67,8 +67,8 @@ export function setMediaManagement(req: Request, res: Response) {
 export function getSystem(req: Request, res: Response) {
   const db = getDbInstance();
 
-  let settings: Array<Setting> = [];
-  let values = db.getSystem();
+  const settings: Array<Setting> = [];
+  const values = db.getSystem();
 
   settings.push(new Setting("loggingType", values.loggingType));
   settings.push(new Setting("loggingLevel", values.loggingLevel));
@@ -82,7 +82,7 @@ export function getSystem(req: Request, res: Response) {
 
 export function setSystem(req: Request, res: Response) {
   const newSettings: Array<Setting> = req.body;
-  let validationErrors: Array<SettingsValidationErrors> = [];
+  const validationErrors: Array<SettingsValidationErrors> = [];
 
   const db = getDbInstance();
 
@@ -169,7 +169,7 @@ export function getNotificationTypes(req: Request, res: Response) {
 }
 
 export function getNotificationTypeFields(req: Request, res: Response) {
-  let type = req.body.type;
+  const type = req.body.type;
   if (type) {
     const fields = getFieldsFromNotificationType(type);
     return res.json(new JsonResponse(true, { fields: fields }));
@@ -178,13 +178,13 @@ export function getNotificationTypeFields(req: Request, res: Response) {
 }
 
 export function addNotification(req: Request, res: Response) {
-  let type = req.body.type;
-  let options = JSON.parse(req.body.options);
+  const type = req.body.type;
+  const options = JSON.parse(req.body.options);
   if (type && options) {
-    let notif = notificationTypeToObject(type, options);
+    const notif = notificationTypeToObject(type, options);
     if (notif) {
       const db = NotificationDB.getInstance();
-      let key = db.addNewNotification(notif);
+      const key = db.addNewNotification(notif);
       if (key) {
         return res.json(new JsonResponse(true, `Notification ${notif.name} added.`, { key: key }));
       }
@@ -196,10 +196,10 @@ export function addNotification(req: Request, res: Response) {
 }
 
 export function deleteNotification(req: Request, res: Response) {
-  let key = req.body.key;
+  const key = req.body.key;
   if (key) {
     const db = NotificationDB.getInstance();
-    let result = db.removeNotification(key);
+    const result = db.removeNotification(key);
     if (result) {
       return res.json(new JsonResponse(true, `Notification removed.`));
     }
@@ -209,14 +209,14 @@ export function deleteNotification(req: Request, res: Response) {
 }
 
 export function updateNotification(req: Request, res: Response) {
-  let key = req.body.key;
-  let options = JSON.parse(req.body.options);
+  const key = req.body.key;
+  const options = JSON.parse(req.body.options);
   if (key && options) {
     const db = NotificationDB.getInstance();
-    let type = db.getTypeFromKey(key);
-    let notif = notificationTypeToObject(type, options);
+    const type = db.getTypeFromKey(key);
+    const notif = notificationTypeToObject(type, options);
     if (notif) {
-      let result = db.updateNotification(key, notif);
+      const result = db.updateNotification(key, notif);
       if (result) {
         return res.json(new JsonResponse(true, `Notification ${notif.name} updated.`));
       }
@@ -229,7 +229,7 @@ export function updateNotification(req: Request, res: Response) {
 
 export function getNotifications(req: Request, res: Response) {
   const db = NotificationDB.getInstance();
-  let notifications = db.getAllNotifications();
+  const notifications = db.getAllNotifications();
   res.json(new JsonResponse(true, notifications));
 }
 

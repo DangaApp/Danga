@@ -14,7 +14,7 @@ function replacePathWithInfo(manga: Manga, chapterTitle: string, chapterNumber: 
 
   for (let i = 0; i < identifiers.length; i++) {
     const indentifier = identifiers[i];
-    let value = getValueFromIdentifer(manga, chapterTitle, chapterNumber, indentifier);
+    const value = getValueFromIdentifer(manga, chapterTitle, chapterNumber, indentifier);
     if (value) {
       fileFormat = fileFormat.replace(indentifier, value);
     }
@@ -22,7 +22,12 @@ function replacePathWithInfo(manga: Manga, chapterTitle: string, chapterNumber: 
   return fileFormat;
 }
 
-function getValueFromIdentifer(manga: Manga, chapterTitle: string, chapterNumber: number, identifier: string): any | undefined {
+function getValueFromIdentifer(
+  manga: Manga,
+  chapterTitle: string,
+  chapterNumber: number,
+  identifier: string
+): any | undefined {
   switch (identifier) {
     case "%ID%":
       return manga.id;
@@ -33,7 +38,7 @@ function getValueFromIdentifer(manga: Manga, chapterTitle: string, chapterNumber
     case "%CHAPTER_NUM%":
       return chapterNumber;
     case "%AUTHOR%":
-      let authorName = manga.details.authors.split(" ");
+      const authorName = manga.details.authors.split(" ");
       return authorName[authorName.length - 1];
     case "%YEAR%":
       return manga.details.releaseDate;
@@ -57,7 +62,7 @@ export function retrieveAndReplaceFile(manga: Manga, chapterTitle: string, chapt
 }
 
 export function pathToInfo(file: File): IFileInfo | undefined {
-  let info: IFileInfo = {};
+  const info: IFileInfo = {};
 
   const db = SettingsDB.getInstance();
 
@@ -87,11 +92,11 @@ export function pathToInfo(file: File): IFileInfo | undefined {
     const ids = getAllIdentifiers(dirFormatPath);
 
     const dirIdRegex = createRegex(dirFormatPath);
-    let matches = filePath.match(dirIdRegex);
+    const matches = filePath.match(dirIdRegex);
     if (matches) {
       for (let j = 1; j < matches.length; j++) {
-        let match = matches[j];
-        let id = ids[j - 1];
+        const match = matches[j];
+        const id = ids[j - 1];
 
         switch (id) {
           case "%ID%":
@@ -102,7 +107,7 @@ export function pathToInfo(file: File): IFileInfo | undefined {
             break;
           case "%CHAPTER_TITLE%":
             info.chapterTitle = match;
-            let num = match.match(/[0-9]+$/);
+            const num = match.match(/[0-9]+$/);
             info.chapterNumber = num ? parseInt(num[0].toString()) : undefined;
             break;
           case "%CHAPTER_NUM%":
@@ -130,7 +135,7 @@ function createRegex(format: string): string {
 function getAllIdentifiers(format: string): Array<string> {
   const ids: Array<string> = [];
   const identifierRegex = /%[A-Z_]+%/g;
-  let matches = format.match(identifierRegex);
+  const matches = format.match(identifierRegex);
   if (matches) {
     for (let i = 0; i < matches.length; i++) {
       ids.push(matches[i].toString());
