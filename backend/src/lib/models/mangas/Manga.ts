@@ -1,4 +1,3 @@
-import MangaDetails from "./MangaDetails";
 import { IManga } from "../../interfaces/manga";
 
 export default class Manga implements IManga {

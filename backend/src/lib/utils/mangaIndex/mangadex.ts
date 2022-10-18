@@ -52,7 +52,7 @@ export class MangaIndex {
   }
 
   private async mangaToMangaDexTitle(mangas: Array<MFA.Manga>): Promise<Array<MangaDexTitle>> {
-    return new Promise<Array<MangaDexTitle>>(async (resolve, reject) => {
+    return new Promise<Array<MangaDexTitle>>(async (resolve) => {
       const titles: Array<MangaDexTitle> = mangas.map((manga) => new MangaDexTitle(manga));
       while (!titles.every((val) => val.isReady())) {
         await Sleep.sleepMilliSec(100);

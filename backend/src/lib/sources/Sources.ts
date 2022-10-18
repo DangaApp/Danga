@@ -9,10 +9,8 @@ import Chapter from "../models/mangas/Chapter";
 import Page from "../models/mangas/Page";
 
 import { Logger } from "../utils/Logger";
-import Files from "../utils/Files";
 import DownloadManager from "../utils/downloader/DownloadManager";
 
-import SettingsDB from "../providers/settings.database";
 import { retrieveAndReplaceDir, retrieveAndReplaceFile } from "../utils/namingFormat/namingFormat";
 
 import { IPageQueueState } from "../interfaces/downloader";
@@ -116,7 +114,6 @@ export abstract class Sources {
     const pages = await this.getPages(sourceName, chapter);
     const manga = await this.getManga(sourceName, chapter.mangaId);
 
-    const db = SettingsDB.getInstance();
     return new Promise<IPageQueueState>(async (resolve, reject) => {
       if (pages && pages.length > 0 && manga) {
         const downloadManager = DownloadManager.getInstance();

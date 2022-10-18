@@ -66,7 +66,6 @@ export default class Job {
   }
 
   stop() {
-    const db = DownloadsDB.getInstance();
     if (this.activeDownload && this.downloadObj) {
       this.activeDownload = false;
       this.updateDB();

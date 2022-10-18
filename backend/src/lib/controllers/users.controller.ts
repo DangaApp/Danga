@@ -8,8 +8,6 @@ import * as constants from "../config/constants.config.json";
 import { ROLES } from "../config/authentication.config.json";
 import { UsernameValidation, PasswordValidation, ValidationError } from "../validation/Validation";
 
-const usersDb = UsersDB.getInstance();
-
 export async function register(req: Request, res: Response) {
   const db = UsersDB.getInstance();
   try {

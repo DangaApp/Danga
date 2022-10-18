@@ -49,7 +49,7 @@ if (process.platform === "linux" && process.env.DOCKER == "true") {
   const db = SettingsDB.getInstance();
   const maxLogs = db.getLogsToKeep();
 
-  const logRotator = fileStreamRotator.getStream({
+  fileStreamRotator.getStream({
     filename: "/logs/danga-%DATE%.log",
     frequency: "daily",
     verbose: true,

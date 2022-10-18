@@ -1,5 +1,5 @@
 import Database from "./database";
-import { NOTIFICATION_TYPES, notificationTypeToObject } from "../utils/notifications";
+import { NOTIFICATION_TYPES } from "../utils/notifications";
 import Notification from "../models/notifications/Notification";
 
 export default class NotificationDB extends Database {

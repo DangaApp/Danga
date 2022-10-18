@@ -9,7 +9,7 @@
     "rundev": "node /usr/src/app/src/server.js",
     "build": "tsc -w",
     "docs": "npx typedoc --entryPointStrategy expand ./src --name Danga",
-    "lint": "npx eslint ."
+    "lint": "npx eslint . --fix"
   },
   "author": "Matt Strenk",
   "license": "MIT",

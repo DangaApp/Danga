@@ -16,7 +16,7 @@ export function restore(backupZipPath: string): string {
   const transIds = BackupRestoreTransactionIDs.getInstance();
 
   const id = transIds.createNewID(TRANSACTION_TYPE.RESTORE);
-  const promise = new Promise<void>((resolve, reject) => {
+  const promise = new Promise<void>((resolve) => {
     const unzipPath = `/tmp/${Time.getBackupFormattedDate()}`;
     Files.createDirectory(unzipPath);
     Files.unzip(backupZipPath, unzipPath);

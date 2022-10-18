@@ -3,7 +3,7 @@ export default abstract class Database {
   protected db: Enmap;
   private schemaKeyName = "version";
 
-  constructor(protected name: string, protected schemaVersion: number, protected convertToNewSchema: Function) {
+  constructor(protected name: string, protected schemaVersion: number, protected convertToNewSchema: () => void) {
     this.db = new Enmap({ name: name });
     if (!this.hasSchemaVersion()) {
       this.db.set(this.schemaKeyName, this.schemaVersion);

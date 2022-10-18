@@ -1,5 +1,4 @@
 import Database from "./database";
-import PageQueue from "../utils/downloader/PageQueue";
 import { IPageQueueInfo, IJobInfo } from "../interfaces/downloader";
 
 export default class DownloadsDB extends Database {

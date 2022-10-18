@@ -1,4 +1,3 @@
-import * as path from "path";
 import * as puppeteer from "puppeteer";
 import axios from "axios";
 import axiosRetry from "axios-retry";
@@ -10,12 +9,11 @@ import Manga from "../models/mangas/Manga";
 import Title from "../models/mangas/Title";
 import Chapter from "../models/mangas/Chapter";
 import Page from "../models/mangas/Page";
-import MangaDetails from "../models/mangas/MangaDetails";
 import { Logger } from "../utils/Logger";
 
 import Sleep from "../utils/Sleep";
 
-let browserOptions: {};
+let browserOptions: Record<string, unknown>;
 
 // For when running in Docker container
 if (process.env.DOCKER == "true") {

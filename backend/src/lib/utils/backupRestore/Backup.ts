@@ -41,7 +41,7 @@ export function backupSpecificDBs(outDir: string, ...dbs: BACKUPABLE_DBS[]): str
   const transIds = BackupRestoreTransactionIDs.getInstance();
 
   const id = transIds.createNewID(TRANSACTION_TYPE.BACKUP);
-  const promise = new Promise<void>((resolve, reject) => {
+  const promise = new Promise<void>((resolve) => {
     // Create tmp directory in /tmp using the date as the directory name
     const tmpDir = `/tmp/${Time.getBackupFormattedDate()}`;
     Files.createDirectory(tmpDir);

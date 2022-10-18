@@ -2,10 +2,10 @@ import { IJsonResponse } from "../interfaces/jsonResponse";
 
 export default class JsonResponse implements IJsonResponse {
   success: boolean;
-  data: {};
+  data: unknown;
   message: string;
 
-  constructor(success: boolean, arg: string | {}, arg2?: string | {}) {
+  constructor(success: boolean, arg: string | unknown, arg2?: string | unknown) {
     this.success = success;
 
     if (typeof arg == "string") {

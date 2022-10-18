@@ -81,7 +81,7 @@ export class MangaDexTitle {
   }
 
   waitUnitReady(): Promise<void> {
-    return new Promise<void>(async (resolve, reject) => {
+    return new Promise<void>(async (resolve) => {
       while (!this.ready) {
         await Sleep.sleepMilliSec(500);
       }

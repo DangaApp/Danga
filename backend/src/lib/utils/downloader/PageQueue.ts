@@ -1,5 +1,3 @@
-import _ from "lodash";
-
 import Job from "./Job";
 import { Logger } from "../Logger";
 import Sleep from "../Sleep";
@@ -143,7 +141,7 @@ export default class PageQueue {
   }
 
   private waitUntilAllComplete(): Promise<void> {
-    return new Promise(async (resolve, reject) => {
+    return new Promise(async (resolve) => {
       while (!this.allComplete()) {
         await Sleep.sleepMilliSec(500);
       }

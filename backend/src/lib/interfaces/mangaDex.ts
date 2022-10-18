@@ -1,1 +1,1 @@
-export interface IMangaDexManga {}
+// export interface IMangaDexManga {}
