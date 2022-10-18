@@ -1,4 +1,3 @@
-import * as path from "path";
 import * as puppeteer from "puppeteer";
 import axios from "axios";
 import axiosRetry from "axios-retry";
@@ -10,12 +9,11 @@ import Manga from "../models/mangas/Manga";
 import Title from "../models/mangas/Title";
 import Chapter from "../models/mangas/Chapter";
 import Page from "../models/mangas/Page";
-import MangaDetails from "../models/mangas/MangaDetails";
 import { Logger } from "../utils/Logger";
 
 import Sleep from "../utils/Sleep";
 
-let browserOptions: {};
+let browserOptions: Record<string, unknown>;
 
 // For when running in Docker container
 if (process.env.DOCKER == "true") {
@@ -54,13 +52,13 @@ export class MangaLife extends Source {
         const elem = elements.item(i);
         if (elem instanceof HTMLAnchorElement && elem.textContent != null) {
           if (elem.href != undefined) {
-            let posterURLRegex = /https:\/\/.+\.(png|jpg|jpeg)/;
-            let match = elem.outerHTML.match(posterURLRegex);
+            const posterURLRegex = /https:\/\/.+\.(png|jpg|jpeg)/;
+            const match = elem.outerHTML.match(posterURLRegex);
             let posterURL = "";
             if (match) {
               posterURL = match[0];
             }
-            let title = [elem.textContent, elem.href.split("/").pop()!, posterURL];
+            const title = [elem.textContent, elem.href.split("/").pop()!, posterURL];
             results.push(title);
           }
         }
@@ -70,7 +68,7 @@ export class MangaLife extends Source {
 
     await browser.close();
 
-    let titles = res.map((ele) => {
+    const titles = res.map((ele) => {
       return new Title(ele[0], ele[1], [this.Name], ele[2]);
     });
 
@@ -87,15 +85,25 @@ export class MangaLife extends Source {
     const [titleElem] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li");
     const [authorsElem] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Author(s):']");
     const [genresElem] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Genre(s):']");
-    const [releasedateElem] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Released:']");
+    const [releasedateElem] = await page.$x(
+      "/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Released:']"
+    );
     const [statusElem] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Status:']");
-    const [descriptionElem] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Description:']");
+    const [descriptionElem] = await page.$x(
+      "/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Description:']"
+    );
     const [coverImage] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[1]");
 
     const details = new MangaDetails();
 
-    let title = await page.evaluate((elem) => [...elem.querySelectorAll("h1")].map((a) => a.textContent).join(", "), titleElem);
-    let coverURL = await page.evaluate((elem) => [...elem.querySelectorAll("img")].map((img) => img.src).join(", "), coverImage);
+    const title = await page.evaluate(
+      (elem) => [...elem.querySelectorAll("h1")].map((a) => a.textContent).join(", "),
+      titleElem
+    );
+    const coverURL = await page.evaluate(
+      (elem) => [...elem.querySelectorAll("img")].map((img) => img.src).join(", "),
+      coverImage
+    );
     details.authors = await page.evaluate(
       (elem) => [...elem.querySelectorAll("a")].map((a) => a.textContent).join(", "),
       authorsElem
@@ -115,7 +123,7 @@ export class MangaLife extends Source {
     details.description = await page.evaluate((elem) => elem.querySelector("div").textContent, descriptionElem);
 
     await browser.close();
-    let manga = new Manga(mangaId, `https://manga4life.com/manga/${mangaId}`, title, coverURL, details);
+    const manga = new Manga(mangaId, `https://manga4life.com/manga/${mangaId}`, title, coverURL, details);
     return manga;
   }
 
@@ -159,7 +167,7 @@ export class MangaLife extends Source {
       const url: string = imageUrls[i];
       const extension = url?.split(/[#?]/)[0]?.split(".")?.pop()?.trim();
       const filename = `${i + 1}.${extension}`;
-      let page = new Page(url, filename, i + 1, chapter.title);
+      const page = new Page(url, filename, i + 1, chapter.title);
       pages.push(page);
     }
     await browser.close();

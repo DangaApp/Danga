@@ -49,7 +49,7 @@ if (process.platform === "linux" && process.env.DOCKER == "true") {
   const db = SettingsDB.getInstance();
   const maxLogs = db.getLogsToKeep();
 
-  let logRotator = fileStreamRotator.getStream({
+  fileStreamRotator.getStream({
     filename: "/logs/danga-%DATE%.log",
     frequency: "daily",
     verbose: true,
@@ -128,4 +128,6 @@ app.use("/api/debug", debugRouter.router);
 /* -------------------------------------------------------------------------- */
 /*                              Start Express App                             */
 /* -------------------------------------------------------------------------- */
-app.listen(expressConfig.port, expressConfig.host, () => Logger.info(`Running on port ${expressConfig.port}`, "express"));
+app.listen(expressConfig.port, expressConfig.host, () =>
+  Logger.info(`Running on port ${expressConfig.port}`, "express")
+);

@@ -146,7 +146,7 @@ export default abstract class Files {
    * @param path - The path of the file to write the string to
    * @param overwrite Whether or not the file should be overwritten to. Defaults to false. When false the contents are appended
    */
-  static writeStringToFile(str: string, filePath: string, overwrite: boolean = false): void {
+  static writeStringToFile(str: string, filePath: string, overwrite = false): void {
     let mode = "a";
     if (overwrite) {
       mode = "w";
@@ -171,8 +171,8 @@ export default abstract class Files {
    * @param includeDirs - Whether or not to include other directories in the results. Defaults to false.
    * @returns - An array of the contents in the directory
    */
-  static getFilesInDir(dir: string, includeDirs: boolean = false): Array<fs.Dirent> {
-    let contents = fs.readdirSync(dir, { withFileTypes: true });
+  static getFilesInDir(dir: string, includeDirs = false): Array<fs.Dirent> {
+    const contents = fs.readdirSync(dir, { withFileTypes: true });
 
     if (!includeDirs) {
       return contents.filter((file) => file.isFile() == true);
@@ -181,12 +181,12 @@ export default abstract class Files {
   }
 
   static getAllFilesRecursive(dir: string): Array<File> {
-    let files: Array<File> = [];
+    const files: Array<File> = [];
 
-    let contents = this.getFilesInDir(dir, true);
+    const contents = this.getFilesInDir(dir, true);
     for (let i = 0; i < contents.length; i++) {
       if (contents[i].isDirectory()) {
-        let f = this.getAllFilesRecursive(path.join(dir, contents[i].name));
+        const f = this.getAllFilesRecursive(path.join(dir, contents[i].name));
         files.push(...f);
       } else if (contents[i].isFile()) {
         files.push(new File(dir, contents[i].name));

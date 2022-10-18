@@ -8,7 +8,7 @@ import Time from "../utils/Time";
 
 export abstract class Source {
   private mangasCache: Array<Title> = [];
-  private timeOfLastUpdate: number = 0;
+  private timeOfLastUpdate = 0;
 
   constructor(private name: string, private url: string) {}
 
@@ -24,9 +24,9 @@ export abstract class Source {
     this.mangasCache = [];
   }
 
-  async fetchTitlesWithCache(forceDownload: boolean = false): Promise<Array<Title>> {
+  async fetchTitlesWithCache(forceDownload = false): Promise<Array<Title>> {
     // Force redownload the cache if the cache is older than an hour
-    let timeSinceUpdate = Time.timeSince(this.timeOfLastUpdate);
+    const timeSinceUpdate = Time.timeSince(this.timeOfLastUpdate);
     if (timeSinceUpdate > 3600000) {
       forceDownload = true;
     }

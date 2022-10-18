@@ -22,15 +22,15 @@ export class FileScannerTask extends Task {
     // Everything is deleted now incase the user deleted a folder or file
     db.removeAllExceptSchemaVersion();
 
-    let files = Files.getAllFilesRecursive(mangaDir);
+    const files = Files.getAllFilesRecursive(mangaDir);
     for (let i = 0; i < files.length; i++) {
-      let file = files[i];
+      const file = files[i];
       file.path = file.path.replace(mangaDir, "");
       if (!supportedExtensions.includes(path.parse(file.fileName).ext)) {
         Logger.warning(`${file.toString()} is not one of the supported file extensions`, "File Scanner");
         continue;
       }
-      let info = pathToInfo(file);
+      const info = pathToInfo(file);
       if (info && info.formatNotMatched == true) {
         Logger.warning(`${file.toString()} does not match expected file structure`, "File Scanner");
         continue;

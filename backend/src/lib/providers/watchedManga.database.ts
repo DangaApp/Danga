@@ -28,14 +28,14 @@ export default class WatchedMangaDB extends Database {
   }
 
   getKeyByTitle(title: string): number | undefined {
-    let key = this.db.findKey((val) => val.title == title);
+    const key = this.db.findKey((val) => val.title == title);
     if (typeof key == "number") {
       return key;
     }
   }
 
   getKeyById(id: string): number | undefined {
-    let key = this.db.findKey((val) => val.id == id);
+    const key = this.db.findKey((val) => val.id == id);
     if (typeof key == "number") {
       return key;
     }
@@ -43,7 +43,7 @@ export default class WatchedMangaDB extends Database {
   }
 
   getMangaById(id: string): WatchedManga | undefined {
-    let manga = this.db.find((val) => val.id == id);
+    const manga = this.db.find((val) => val.id == id);
     if (manga) {
       return manga;
     }
@@ -51,7 +51,7 @@ export default class WatchedMangaDB extends Database {
   }
 
   getMangaByTitle(title: string): WatchedManga | undefined {
-    let manga = this.db.find((val) => val.title == title);
+    const manga = this.db.find((val) => val.title == title);
     if (manga) {
       return manga;
     }
@@ -63,7 +63,7 @@ export default class WatchedMangaDB extends Database {
   }
 
   deleteMangaByTitle(title: string): boolean {
-    let key = this.getKeyByTitle(title);
+    const key = this.getKeyByTitle(title);
     if (key) {
       this.db.delete(key);
       return true;
@@ -72,7 +72,7 @@ export default class WatchedMangaDB extends Database {
   }
 
   deleteMangaById(id: string): boolean {
-    let key = this.getKeyById(id);
+    const key = this.getKeyById(id);
     if (key) {
       this.db.delete(key);
       return true;

@@ -10,7 +10,10 @@ export enum NOTIFICATION_TYPES {
   DISCORD = "Discord",
 }
 
-export function notificationTypeToObject(type: NOTIFICATION_TYPES, options: INotificationOptions): Notification | undefined {
+export function notificationTypeToObject(
+  type: NOTIFICATION_TYPES,
+  options: INotificationOptions
+): Notification | undefined {
   switch (type) {
     case NOTIFICATION_TYPES.DISCORD:
       return new Discord(options.name, options.webhookURL, options.username, options.avatarURL);
@@ -22,7 +25,7 @@ export function notificationTypeToObject(type: NOTIFICATION_TYPES, options: INot
 export function getFieldsFromNotificationType(type: NOTIFICATION_TYPES): Array<Field> | undefined {
   switch (type) {
     case NOTIFICATION_TYPES.DISCORD:
-      let notif = new Discord("", "", "", "");
+      const notif = new Discord("", "", "", "");
       return notif.getUIFields();
     default:
       return undefined;
@@ -31,7 +34,7 @@ export function getFieldsFromNotificationType(type: NOTIFICATION_TYPES): Array<F
 
 export function sendMessageToAll(message: string): void {
   const db = NotificationDB.getInstance();
-  let notifs = db.getAllNotifications();
+  const notifs = db.getAllNotifications();
   notifs.forEach((notif) => {
     notif.notification.sendMessage(message);
   });

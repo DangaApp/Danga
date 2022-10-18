@@ -66,7 +66,6 @@ export default class Job {
   }
 
   stop() {
-    const db = DownloadsDB.getInstance();
     if (this.activeDownload && this.downloadObj) {
       this.activeDownload = false;
       this.updateDB();
@@ -96,7 +95,7 @@ export default class Job {
   }
 
   getState(): IJobState {
-    let state: IJobState = { completed: this.completed, errored: this.errored, activeDownload: this.activeDownload };
+    const state: IJobState = { completed: this.completed, errored: this.errored, activeDownload: this.activeDownload };
 
     if (this.completed) {
       state.completedAt = this.completedAt;

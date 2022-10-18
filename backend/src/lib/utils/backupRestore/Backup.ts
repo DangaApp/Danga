@@ -26,9 +26,9 @@ function backupDB(dbName: BACKUPABLE_DBS, outDir: string): void {
   }
 
   if (db) {
-    let exportStr = db.export();
-    let fileName = `${Time.getBackupFormattedDate()}_${dbName}.json`;
-    let outPath = path.join(outDir, fileName);
+    const exportStr = db.export();
+    const fileName = `${Time.getBackupFormattedDate()}_${dbName}.json`;
+    const outPath = path.join(outDir, fileName);
 
     Logger.info(`Backing up db: ${dbName}`, "DB Backup");
     Files.writeStringToFile(exportStr, outPath, true);
@@ -41,7 +41,7 @@ export function backupSpecificDBs(outDir: string, ...dbs: BACKUPABLE_DBS[]): str
   const transIds = BackupRestoreTransactionIDs.getInstance();
 
   const id = transIds.createNewID(TRANSACTION_TYPE.BACKUP);
-  let promise = new Promise<void>((resolve, reject) => {
+  const promise = new Promise<void>((resolve) => {
     // Create tmp directory in /tmp using the date as the directory name
     const tmpDir = `/tmp/${Time.getBackupFormattedDate()}`;
     Files.createDirectory(tmpDir);

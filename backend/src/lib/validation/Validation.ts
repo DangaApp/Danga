@@ -22,7 +22,7 @@ export class StringValidation extends Validation {
   }
 
   validate(value: string): Array<ValidationError> {
-    let errors: Array<ValidationError> = [];
+    const errors: Array<ValidationError> = [];
     if (this.options.maximumLength && value.length > this.options.maximumLength) {
       errors.push(new ValidationError(`Must not be longer than ${this.options.maximumLength} characters`));
     }
@@ -36,7 +36,7 @@ export class StringValidation extends Validation {
     }
 
     if (this.options.allLowerCase) {
-      const lowercaseRegex: RegExp = /^[a-z]*$/;
+      const lowercaseRegex = /^[a-z]*$/;
       const match = value.match(lowercaseRegex)?.length == 1 ? true : false;
       if (!match) {
         errors.push(new ValidationError(`Must be all lowercase`));
@@ -44,7 +44,7 @@ export class StringValidation extends Validation {
     }
 
     if (this.options.allUpperCase) {
-      const uppercaseRegex: RegExp = /^[A-Z]*$/;
+      const uppercaseRegex = /^[A-Z]*$/;
       const match = value.match(uppercaseRegex)?.length == 1 ? true : false;
       if (!match) {
         errors.push(new ValidationError(`Must be all uppercase`));
@@ -72,7 +72,7 @@ export class NumberValidation extends Validation {
   }
 
   validate(value: number): Array<ValidationError> {
-    let errors: Array<ValidationError> = [];
+    const errors: Array<ValidationError> = [];
 
     if (this.options.minValue && value < this.options.minValue) {
       errors.push(new ValidationError(`Must be greater than or equal to ${this.options.minValue}`));
@@ -96,10 +96,10 @@ export class EnumValidation extends Validation {
   }
 
   validate(value: any): Array<ValidationError> {
-    let errors: Array<ValidationError> = [];
+    const errors: Array<ValidationError> = [];
 
     if (!Object.values(this.options.enum).includes(value)) {
-      let keyStr = Object.keys(this.options.enum).join(", ");
+      const keyStr = Object.keys(this.options.enum).join(", ");
       errors.push(new ValidationError(`Must be either ${keyStr}`));
     }
 

@@ -1,10 +1,7 @@
 import express from "express";
 
 import * as mangaController from "../controllers/manga.controller";
-import { checkAuthenticated, hasPerms } from "../middleware/auth.middleware";
-import * as authConfig from "../config/authentication.config.json";
-
-const roles = authConfig.ROLES;
+import { checkAuthenticated } from "../middleware/auth.middleware";
 
 export const router = express.Router();
 

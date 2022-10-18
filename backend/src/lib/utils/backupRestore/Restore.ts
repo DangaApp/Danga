@@ -16,19 +16,19 @@ export function restore(backupZipPath: string): string {
   const transIds = BackupRestoreTransactionIDs.getInstance();
 
   const id = transIds.createNewID(TRANSACTION_TYPE.RESTORE);
-  let promise = new Promise<void>((resolve, reject) => {
+  const promise = new Promise<void>((resolve) => {
     const unzipPath = `/tmp/${Time.getBackupFormattedDate()}`;
     Files.createDirectory(unzipPath);
     Files.unzip(backupZipPath, unzipPath);
 
-    let files = Files.getFilesInDir(unzipPath, false);
+    const files = Files.getFilesInDir(unzipPath, false);
 
-    let dbsToRestore: Array<{ name: BACKUPABLE_DBS; fileName: string }> = [];
+    const dbsToRestore: Array<{ name: BACKUPABLE_DBS; fileName: string }> = [];
     const dbNameRegex = /^.+_([a-zA-Z]+)\.json$/;
     files.forEach((file) => {
-      let match = file.name.match(dbNameRegex);
+      const match = file.name.match(dbNameRegex);
       if (match) {
-        let dbName = match[1];
+        const dbName = match[1];
 
         if ((dbName as BACKUPABLE_DBS) != undefined) {
           dbsToRestore.push({ name: dbName as BACKUPABLE_DBS, fileName: file.name });
@@ -36,19 +36,25 @@ export function restore(backupZipPath: string): string {
       }
     });
 
-    Logger.info(`Starting DB restore for the following databases: ${dbsToRestore.map((db) => db.name).join(", ")}`, "DB Restore");
+    Logger.info(
+      `Starting DB restore for the following databases: ${dbsToRestore.map((db) => db.name).join(", ")}`,
+      "DB Restore"
+    );
 
     // Backup databases before restoring
     backupSpecificDBs("/backups", ...dbsToRestore.map((db) => db.name));
 
     dbsToRestore.forEach((n) => {
       // Get the contents of the file
-      let fileContents = Files.readStringFromFile(path.join(unzipPath, n.fileName));
+      const fileContents = Files.readStringFromFile(path.join(unzipPath, n.fileName));
       restoreDB(n.name, fileContents);
     });
 
     Files.deleteDirectory(unzipPath, "Cleaning up unzipped restore files");
-    Logger.info(`Successfully restored the following DBs: ${dbsToRestore.map((db) => db.name).join(", ")}`, "DB Restore");
+    Logger.info(
+      `Successfully restored the following DBs: ${dbsToRestore.map((db) => db.name).join(", ")}`,
+      "DB Restore"
+    );
     resolve();
   });
 

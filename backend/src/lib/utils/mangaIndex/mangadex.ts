@@ -26,7 +26,7 @@ export class MangaIndex {
     const limit = pageSize * page;
 
     await this.login();
-    let res = await MFA.Manga.search({ offset: offset, limit: limit }, true);
+    const res = await MFA.Manga.search({ offset: offset, limit: limit }, true);
     return await this.mangaToMangaDexTitle(res);
   }
 
@@ -35,7 +35,7 @@ export class MangaIndex {
     const limit = pageSize * page;
 
     await this.login();
-    let res = await MFA.Manga.search({ title: searchTerm, offset: offset, limit: limit });
+    const res = await MFA.Manga.search({ title: searchTerm, offset: offset, limit: limit });
 
     return await this.mangaToMangaDexTitle(res);
   }
@@ -44,16 +44,16 @@ export class MangaIndex {
     const limit = 100;
 
     await this.login();
-    let mangas = await MFA.Manga.search({ limit: limit });
-    let res = await MFA.Cover.getMangaCovers(...mangas);
-    let covers: Array<MangaDexCover> = [];
+    const mangas = await MFA.Manga.search({ limit: limit });
+    const res = await MFA.Cover.getMangaCovers(...mangas);
+    const covers: Array<MangaDexCover> = [];
     res.forEach((val) => covers.push(new MangaDexCover(val)));
     return covers;
   }
 
   private async mangaToMangaDexTitle(mangas: Array<MFA.Manga>): Promise<Array<MangaDexTitle>> {
-    return new Promise<Array<MangaDexTitle>>(async (resolve, reject) => {
-      let titles: Array<MangaDexTitle> = mangas.map((manga) => new MangaDexTitle(manga));
+    return new Promise<Array<MangaDexTitle>>(async (resolve) => {
+      const titles: Array<MangaDexTitle> = mangas.map((manga) => new MangaDexTitle(manga));
       while (!titles.every((val) => val.isReady())) {
         await Sleep.sleepMilliSec(100);
       }

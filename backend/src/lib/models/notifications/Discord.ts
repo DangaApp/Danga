@@ -12,19 +12,21 @@ export default class Discord extends Notification {
   }
 
   sendMessage(message: string): void {
-    let params = {
+    const params = {
       username: this.username,
       avatar_url: this.avatarURL,
       content: message,
     };
 
-    axios.post(this.webhookURL, JSON.stringify(params), { headers: { "content-type": "application/json" } }).then((res) => {
-      Logger.info(res, "Discord Notification");
-    });
+    axios
+      .post(this.webhookURL, JSON.stringify(params), { headers: { "content-type": "application/json" } })
+      .then((res) => {
+        Logger.info(res, "Discord Notification");
+      });
   }
 
   getUIFields(): Array<Field> {
-    let fields: Array<Field> = [];
+    const fields: Array<Field> = [];
     fields.push(new Field("name", "Name", "The name of the notification", "", true, "Discord"));
     fields.push(new Field("webhookURL", "Webhook URL", "The webhook url to be used", "", true));
     fields.push(

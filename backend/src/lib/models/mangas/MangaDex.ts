@@ -81,7 +81,7 @@ export class MangaDexTitle {
   }
 
   waitUnitReady(): Promise<void> {
-    return new Promise<void>(async (resolve, reject) => {
+    return new Promise<void>(async (resolve) => {
       while (!this.ready) {
         await Sleep.sleepMilliSec(500);
       }
@@ -92,7 +92,7 @@ export class MangaDexTitle {
 
 export class MangaDexAuthor {
   id: string;
-  biography: Array<String>;
+  biography: Array<string>;
   createdAt: Date;
   imageUrl: string;
   mangaIds: Array<string>;

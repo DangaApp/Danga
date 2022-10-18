@@ -9,10 +9,8 @@ import Chapter from "../models/mangas/Chapter";
 import Page from "../models/mangas/Page";
 
 import { Logger } from "../utils/Logger";
-import Files from "../utils/Files";
 import DownloadManager from "../utils/downloader/DownloadManager";
 
-import SettingsDB from "../providers/settings.database";
 import { retrieveAndReplaceDir, retrieveAndReplaceFile } from "../utils/namingFormat/namingFormat";
 
 import { IPageQueueState } from "../interfaces/downloader";
@@ -38,11 +36,11 @@ export abstract class Sources {
     return this.sources[this.getSourceNames().indexOf(sourceName)];
   }
 
-  static async getAllTitles(forceDownload: boolean = false): Promise<Array<Title>> {
-    let sourceNames = this.getSourceNames();
+  static async getAllTitles(forceDownload = false): Promise<Array<Title>> {
+    const sourceNames = this.getSourceNames();
     let titles: Array<Title> = [];
     for (let i = 0; i < sourceNames.length; i++) {
-      let sourceTitles = await this.getTitles(sourceNames[i], forceDownload);
+      const sourceTitles = await this.getTitles(sourceNames[i], forceDownload);
       if (sourceTitles) {
         titles = titles.concat(sourceTitles);
         titles = this.removeDuplicateTitles(titles);
@@ -51,7 +49,7 @@ export abstract class Sources {
     return titles;
   }
 
-  static getTitles(sourceName: string, forceDownload: boolean = false): Promise<Array<Title>> | undefined {
+  static getTitles(sourceName: string, forceDownload = false): Promise<Array<Title>> | undefined {
     const source = this.getSourceByName(sourceName);
     if (source) {
       return source.fetchTitlesWithCache(forceDownload);
@@ -64,8 +62,8 @@ export abstract class Sources {
     title = this.sanitizeName(title);
 
     const titles = await this.getAllTitles();
-    let found = titles.find((ti) => {
-      let t = this.sanitizeName(ti.title);
+    const found = titles.find((ti) => {
+      const t = this.sanitizeName(ti.title);
       return t == title;
     });
     if (found) {
@@ -116,7 +114,6 @@ export abstract class Sources {
     const pages = await this.getPages(sourceName, chapter);
     const manga = await this.getManga(sourceName, chapter.mangaId);
 
-    const db = SettingsDB.getInstance();
     return new Promise<IPageQueueState>(async (resolve, reject) => {
       if (pages && pages.length > 0 && manga) {
         const downloadManager = DownloadManager.getInstance();
@@ -125,7 +122,10 @@ export abstract class Sources {
         const baseMangaPath = process.env.MANGA_DIR || "/manga";
 
         const downloadDir = path.resolve(baseDownloadPath, chapter.mangaId, chapter.title);
-        const finalArchiveDir = path.resolve(baseMangaPath, retrieveAndReplaceDir(manga, chapter.title, chapter.number));
+        const finalArchiveDir = path.resolve(
+          baseMangaPath,
+          retrieveAndReplaceDir(manga, chapter.title, chapter.number)
+        );
         const finalArchiveFileName = retrieveAndReplaceFile(manga, chapter.title, chapter.number);
 
         const queueName = `${chapter.mangaId} - ${chapter.title}`;
@@ -144,13 +144,13 @@ export abstract class Sources {
         Logger.debug(`Downloading ${pages.length}`, "Download Chapter");
 
         for (let i = 0; i < pages.length; i++) {
-          let page = pages[i];
+          const page = pages[i];
           Logger.debug(`Adding job for page ${page.pageNumber} to queue ${queueName}`, "Download Chapter");
           pageQueue.addJob(page.pageNumber.toString(), page.url);
         }
         pageQueue.setReady();
 
-        let state = pageQueue.getState();
+        const state = pageQueue.getState();
 
         resolve(state);
       }

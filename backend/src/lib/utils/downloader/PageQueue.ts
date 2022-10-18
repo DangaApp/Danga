@@ -1,5 +1,3 @@
-import _ from "lodash";
-
 import Job from "./Job";
 import { Logger } from "../Logger";
 import Sleep from "../Sleep";
@@ -28,7 +26,14 @@ export default class PageQueue {
 
   private createDate: number;
 
-  constructor(name: string, archiveDir: string, archiveName: string, downloadDir: string, manga: Manga, chapter: Chapter) {
+  constructor(
+    name: string,
+    archiveDir: string,
+    archiveName: string,
+    downloadDir: string,
+    manga: Manga,
+    chapter: Chapter
+  ) {
     this.name = name;
     this.archiveDir = archiveDir;
 
@@ -55,7 +60,7 @@ export default class PageQueue {
     db.updateQueue(this.getInfo());
     for (let i = 0; i < this.queue.length && this.activeDownload; i++) {
       this.currentJob = this.queue[i];
-      let state = this.currentJob.getState();
+      const state = this.currentJob.getState();
       if (!state.completed && !state.errored) {
         this.currentJob.start();
       }
@@ -78,7 +83,7 @@ export default class PageQueue {
   }
 
   addJob(name: string, url: string) {
-    let job = new Job(this.name, name, url, this.downloadDir);
+    const job = new Job(this.name, name, url, this.downloadDir);
     Logger.debug(`Job added. ${job.toString()}`);
     this.queue.push(job);
   }
@@ -120,7 +125,7 @@ export default class PageQueue {
   }
 
   private getJobStates(): Array<IJobState> {
-    let states: Array<IJobState> = [];
+    const states: Array<IJobState> = [];
     for (let i = 0; i < this.queue.length; i++) {
       states.push(this.queue[i].getState());
     }
@@ -128,7 +133,7 @@ export default class PageQueue {
   }
 
   private getJobInfos(): Array<IJobInfo> {
-    let infos: Array<IJobInfo> = [];
+    const infos: Array<IJobInfo> = [];
     for (let i = 0; i < this.queue.length; i++) {
       infos.push(this.queue[i].getInfo());
     }
@@ -136,7 +141,7 @@ export default class PageQueue {
   }
 
   private waitUntilAllComplete(): Promise<void> {
-    return new Promise(async (resolve, reject) => {
+    return new Promise(async (resolve) => {
       while (!this.allComplete()) {
         await Sleep.sleepMilliSec(500);
       }

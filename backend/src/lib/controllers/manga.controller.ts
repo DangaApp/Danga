@@ -55,7 +55,7 @@ export async function getTitle(req: Request, res: Response) {
  * @param res - The http response
  */
 export async function getManga(req: Request, res: Response) {
-  let manga = await Sources.getManga(req.params.source, req.params.mangaId);
+  const manga = await Sources.getManga(req.params.source, req.params.mangaId);
   if (manga) {
     return res.json(new JsonResponse(true, manga));
   }
@@ -68,7 +68,7 @@ export async function getManga(req: Request, res: Response) {
  * @param res - The http response
  */
 export async function getChapters(req: Request, res: Response) {
-  let chapters = await Sources.getChapters(req.params.source, req.params.mangaId);
+  const chapters = await Sources.getChapters(req.params.source, req.params.mangaId);
   if (chapters) {
     return res.json(new JsonResponse(true, chapters));
   }
@@ -81,10 +81,10 @@ export async function getChapters(req: Request, res: Response) {
  * @param res - The http response
  */
 export async function getPages(req: Request, res: Response) {
-  let chapters = req.body.chapters;
+  const chapters = req.body.chapters;
   if (Array.isArray(chapters)) {
     for (let i = 0; i < chapters.length; i++) {
-      let chapter = chapters[i];
+      const chapter = chapters[i];
       await Sources.downloadChapter(req.params.source, chapter);
     }
     res.status(200).json(new JsonResponse(true, "Chapter(s) added to download queue."));
@@ -105,7 +105,7 @@ export function stopWatching(req: Request, res: Response) {
   const db = WatchedManga.getInstance();
   const id = req.body.id;
 
-  let result = db.deleteMangaById(id);
+  const result = db.deleteMangaById(id);
   if (result) {
     return res.json(new JsonResponse(true, `Stopped watching manga: ${id}`));
   }
@@ -117,7 +117,7 @@ export function updateWatching(req: Request, res: Response) {
 
   const id = req.body.id;
 
-  let newData: IUpdateWatchedManga = {};
+  const newData: IUpdateWatchedManga = {};
   if (req.body.source) {
     newData.source = req.body.source;
   }
@@ -128,7 +128,7 @@ export function updateWatching(req: Request, res: Response) {
 
   newData.updateDate = Time.getCurrentTime().getTime();
 
-  let result = db.updateManga(id, newData);
+  const result = db.updateManga(id, newData);
 
   if (result) {
     return res.json(new JsonResponse(true, `Successfully update manga: ${id}`));

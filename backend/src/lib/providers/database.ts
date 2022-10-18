@@ -3,7 +3,7 @@ export default abstract class Database {
   protected db: Enmap;
   private schemaKeyName = "version";
 
-  constructor(protected name: string, protected schemaVersion: number, protected convertToNewSchema: Function) {
+  constructor(protected name: string, protected schemaVersion: number, protected convertToNewSchema: () => void) {
     this.db = new Enmap({ name: name });
     if (!this.hasSchemaVersion()) {
       this.db.set(this.schemaKeyName, this.schemaVersion);
@@ -17,12 +17,12 @@ export default abstract class Database {
     return this.db.export();
   }
 
-  import(data: string, clear: boolean = false): void {
+  import(data: string, clear = false): void {
     this.db.import(data, true, clear);
   }
 
   getAllValuesExceptSchema(): Array<any> {
-    let arr = Array.from(this.db);
+    const arr = Array.from(this.db);
     let index = -1;
     for (let i = 0; i < arr.length; i++) {
       if (arr[i][0] == this.schemaKeyName) {
@@ -36,7 +36,7 @@ export default abstract class Database {
   }
 
   getAllKeysAndValues(): Array<{ key: string | number; value: any }> {
-    let arr = Array.from(this.db);
+    const arr = Array.from(this.db);
     return arr.map((val) => {
       return { key: val[0], value: val[1] };
     });

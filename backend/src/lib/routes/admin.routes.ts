@@ -13,7 +13,12 @@ router.get("/backendVersion", checkAuthenticated, hasPerms(roles.ADMIN), adminCo
 
 router.get("/availableBackend", checkAuthenticated, hasPerms(roles.ADMIN), adminController.getAvailableBackendVersion);
 
-router.get("/availableFrontend", checkAuthenticated, hasPerms(roles.ADMIN), adminController.getAvailableFrontendVersion);
+router.get(
+  "/availableFrontend",
+  checkAuthenticated,
+  hasPerms(roles.ADMIN),
+  adminController.getAvailableFrontendVersion
+);
 
 router.get("/tailLog", checkAuthenticated, hasPerms(roles.ADMIN), adminController.tailLog);
 

@@ -1,4 +1,3 @@
-import e from "express";
 import * as authConfig from "../../config/authentication.config.json";
 import { IUser } from "../../interfaces/db/user";
 

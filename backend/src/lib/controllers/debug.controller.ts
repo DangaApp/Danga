@@ -14,7 +14,7 @@ import WatchedManga from "../providers/watchedManga.database";
  * @param res - The http response
  */
 export function getDBContents(req: Request, res: Response) {
-  let out = [];
+  const out = [];
   const allDbs: Array<{ name: string; obj: any }> = [
     { name: "downloads", obj: DownloadsDB },
     { name: "localmanga", obj: LocalMangaDB },
@@ -43,11 +43,11 @@ export function getDBContents(req: Request, res: Response) {
   });
 
   for (let i = 0; i < dbs.length; i++) {
-    let db = dbs[i];
-    let dbInfo = allDbs.find((val) => val.name == db);
+    const db = dbs[i];
+    const dbInfo = allDbs.find((val) => val.name == db);
     if (dbInfo) {
       const database = dbInfo.obj.getInstance();
-      let content = database.getAllKeysAndValues();
+      const content = database.getAllKeysAndValues();
       out.push({ dbName: dbInfo.name, content: content });
     }
   }

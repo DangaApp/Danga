@@ -30,14 +30,14 @@ export class BackupRestoreTransactionIDs {
   }
 
   markIdComplete(id: string): void {
-    let transId = this.findTransIdFromId(id);
+    const transId = this.findTransIdFromId(id);
     if (transId) {
       transId.status = TRANSACTION_STATUS.COMPLETE;
     }
   }
 
   getIdStatus(id: string): TRANSACTION_STATUS | undefined {
-    let transId = this.findTransIdFromId(id);
+    const transId = this.findTransIdFromId(id);
     if (transId) {
       return transId.status;
     }

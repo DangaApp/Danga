@@ -8,8 +8,6 @@ import * as constants from "../config/constants.config.json";
 import { ROLES } from "../config/authentication.config.json";
 import { UsernameValidation, PasswordValidation, ValidationError } from "../validation/Validation";
 
-const usersDb = UsersDB.getInstance();
-
 export async function register(req: Request, res: Response) {
   const db = UsersDB.getInstance();
   try {
@@ -17,12 +15,12 @@ export async function register(req: Request, res: Response) {
     const password: string = req.body.password;
     const permissions: Array<number> = req.body.permissions;
 
-    let validationErrors: Array<Array<ValidationError>> = [];
-    let usernameErrors = new UsernameValidation().validate(username);
+    const validationErrors: Array<Array<ValidationError>> = [];
+    const usernameErrors = new UsernameValidation().validate(username);
     if (usernameErrors.length > 0) {
       validationErrors.push(usernameErrors);
     }
-    let passwordErrors = new PasswordValidation().validate(password);
+    const passwordErrors = new PasswordValidation().validate(password);
     if (usernameErrors.length > 0) {
       validationErrors.push(passwordErrors);
     }
@@ -35,7 +33,7 @@ export async function register(req: Request, res: Response) {
     const hashedPassword = await bcrypt.hash(password.toString(), 10);
 
     // Create the user
-    let isCreated = db.addUser(username.toLowerCase(), hashedPassword, permissions);
+    const isCreated = db.addUser(username.toLowerCase(), hashedPassword, permissions);
     if (isCreated) {
       return res.json(new JsonResponse(true, constants.userCreated));
     } else {
@@ -69,7 +67,7 @@ export function getRoles(req: Request, res: Response) {
 export async function changePassword(req: Request, res: Response) {
   const db = UsersDB.getInstance();
   const { username, newPassword } = req.body;
-  let result = db.changePasswordByUsername(username, await bcrypt.hash(newPassword, 10));
+  const result = db.changePasswordByUsername(username, await bcrypt.hash(newPassword, 10));
   if (result) {
     return res.json(new JsonResponse(true, `Password changed for user: ${username}`));
   }
@@ -79,7 +77,7 @@ export async function changePassword(req: Request, res: Response) {
 export function changePermissions(req: Request, res: Response) {
   const db = UsersDB.getInstance();
   const { username, newPermissions } = req.body;
-  let result = db.changePermissions(username, newPermissions);
+  const result = db.changePermissions(username, newPermissions);
   if (result) {
     return res.json(new JsonResponse(true, `Permissions changed for user: ${username}`));
   }
@@ -89,7 +87,7 @@ export function changePermissions(req: Request, res: Response) {
 export function removeUser(req: Request, res: Response) {
   const db = UsersDB.getInstance();
   const username = req.body.username;
-  let result = db.removeUser(username);
+  const result = db.removeUser(username);
   if (result) {
     return res.json(new JsonResponse(true, "User has been removed"));
   }

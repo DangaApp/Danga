@@ -1,5 +1,4 @@
 import { Response, Request } from "express";
-import DownloadManager from "../utils/downloader/DownloadManager";
 import DownloadsDB from "../providers/downloads.database";
 import JsonResponse from "../models/JsonResponse";
 

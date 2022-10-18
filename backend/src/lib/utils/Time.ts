@@ -1,19 +1,19 @@
 export default abstract class Time {
   static getCurrentTime(): Date {
-    let timeElapsed = Date.now();
+    const timeElapsed = Date.now();
     return new Date(timeElapsed);
   }
 
   static getFormattedDate(): string {
-    let time = this.getCurrentTime();
-    let month = time.getMonth() + 1;
-    let day = time.getDate();
-    let year = time.getFullYear();
+    const time = this.getCurrentTime();
+    const month = time.getMonth() + 1;
+    const day = time.getDate();
+    const year = time.getFullYear();
 
-    let hour = time.getHours();
-    let minute = this.prefixZero(time.getMinutes());
-    let second = this.prefixZero(time.getSeconds());
-    let millisecond = time.getMilliseconds();
+    const hour = time.getHours();
+    const minute = this.prefixZero(time.getMinutes());
+    const second = this.prefixZero(time.getSeconds());
+    const millisecond = time.getMilliseconds();
     return `${month}/${day}/${year} ${hour}:${minute}:${second}.${millisecond}`;
   }
 
@@ -25,8 +25,8 @@ export default abstract class Time {
   }
 
   static timeSince(time: number): number {
-    let currTime = this.getCurrentTime().getTime();
-    let diff = currTime - time;
+    const currTime = this.getCurrentTime().getTime();
+    const diff = currTime - time;
     if (diff < 0) {
       console.error("Given time is after the current time");
     }
@@ -34,23 +34,23 @@ export default abstract class Time {
   }
 
   static getBackupFormattedDate(): string {
-    let time = this.getCurrentTime();
-    let month = time.getMonth() + 1;
-    let day = time.getDate();
-    let year = time.getFullYear();
+    const time = this.getCurrentTime();
+    const month = time.getMonth() + 1;
+    const day = time.getDate();
+    const year = time.getFullYear();
 
     return `${month}-${day}-${year}`;
   }
 
   static getBackupFormattedDateWithTime(): string {
-    let time = this.getCurrentTime();
-    let month = time.getMonth() + 1;
-    let day = time.getDate();
-    let year = time.getFullYear();
+    const time = this.getCurrentTime();
+    const month = time.getMonth() + 1;
+    const day = time.getDate();
+    const year = time.getFullYear();
 
-    let hour = time.getHours();
-    let minute = this.prefixZero(time.getMinutes());
-    let second = this.prefixZero(time.getSeconds());
+    const hour = time.getHours();
+    const minute = this.prefixZero(time.getMinutes());
+    const second = this.prefixZero(time.getSeconds());
 
     return `${month}-${day}-${year}--${hour}:${minute}:${second}`;
   }

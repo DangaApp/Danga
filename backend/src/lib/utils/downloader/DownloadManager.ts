@@ -43,7 +43,7 @@ export default class DownloadManager {
     if (this.hasPageQueueWithName(name)) {
       return undefined;
     }
-    let pageQueue = new PageQueue(name, archiveDir, archiveName, downloadDir, manga, chapter);
+    const pageQueue = new PageQueue(name, archiveDir, archiveName, downloadDir, manga, chapter);
     this.pageQueues.push(pageQueue);
     const db = DownloadsDB.getInstance();
     db.addQueue(pageQueue.getInfo());
@@ -51,7 +51,7 @@ export default class DownloadManager {
   }
 
   removePageQueue(name: string): boolean {
-    let index = this.getIndexOfPageQueueWithName(name);
+    const index = this.getIndexOfPageQueueWithName(name);
     if (index != -1) {
       const db = DownloadsDB.getInstance();
       db.removeQueue(this.pageQueues[index].name);

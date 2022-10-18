@@ -27,13 +27,13 @@ export abstract class Logger {
   static logLocation = "/logs";
   static logName = "danga.log";
 
-  static error(msg: unknown, mod: string = ""): void {
+  static error(msg: unknown, mod = ""): void {
     const type: LOG_TYPE = LOG_TYPE.ERROR;
     const outString = this.createOutputString(type, msg, mod);
     this.output(this.getOutputType(), type, outString);
   }
 
-  static warning(msg: unknown, mod: string = ""): void {
+  static warning(msg: unknown, mod = ""): void {
     if (this.getLoggingLevel() >= LOG_LEVEL.WARNING) {
       const type: LOG_TYPE = LOG_TYPE.WARNING;
       const outString = this.createOutputString(type, msg, mod);
@@ -41,7 +41,7 @@ export abstract class Logger {
     }
   }
 
-  static info(msg: unknown, mod: string = ""): void {
+  static info(msg: unknown, mod = ""): void {
     if (this.getLoggingLevel() >= LOG_LEVEL.INFO) {
       const type: LOG_TYPE = LOG_TYPE.INFO;
       const outString = this.createOutputString(type, msg, mod);
@@ -49,7 +49,7 @@ export abstract class Logger {
     }
   }
 
-  static debug(msg: unknown, mod: string = ""): void {
+  static debug(msg: unknown, mod = ""): void {
     if (this.getLoggingLevel() >= LOG_LEVEL.ALL) {
       const type: LOG_TYPE = LOG_TYPE.DEBUG;
       const outString = this.createOutputString(type, msg, mod);

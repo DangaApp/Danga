@@ -21,7 +21,7 @@ export default function initialize(passport: PassportStatic) {
         }
 
         // Check if password is correct
-        let isMatch = await bcrypt.compare(password.toString(), user.hashedPassword);
+        const isMatch = await bcrypt.compare(password.toString(), user.hashedPassword);
         if (!isMatch) {
           return done(null, false, new JsonResponse(false, constants.incorrectCredentialsError));
         }
