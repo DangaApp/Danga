@@ -117,7 +117,9 @@ import * as debugRouter from "./lib/routes/debug.routes";
 import JsonResponse from "./lib/models/JsonResponse";
 import * as constants from "./lib/config/constants.config.json";
 
-app.get("/api", (req: Request, res: Response) => res.json(new JsonResponse(true, constants.backendOnline)));
+app.get("/api", (req: Request, res: Response) =>
+  res.json(new JsonResponse(true, constants.backendOnline))
+);
 app.use("/api/auth", userRouter.router);
 app.use("/api/admin", adminRouter.router);
 app.use("/api/manga", mangaRouter.router);
@@ -128,4 +130,6 @@ app.use("/api/debug", debugRouter.router);
 /* -------------------------------------------------------------------------- */
 /*                              Start Express App                             */
 /* -------------------------------------------------------------------------- */
-app.listen(expressConfig.port, expressConfig.host, () => Logger.info(`Running on port ${expressConfig.port}`, "express"));
+app.listen(expressConfig.port, expressConfig.host, () =>
+  Logger.info(`Running on port ${expressConfig.port}`, "express")
+);
