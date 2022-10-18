@@ -1,0 +1,22 @@
+{
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2018
+  },
+  "extends": [
+    "plugin:@typescript-eslint/recommended",
+    "prettier",
+    "plugin:prettier/recommended"
+  ],
+  "rules": {
+    "prettier/prettier": "error",
+    "no-unused-vars": "warn",
+    "camelcase": "warn",
+    "class-methods-use-this": "error",
+    "no-unreachable": "warn",
+    "consistent-return": "error",
+    "no-empty-function": "off",
+    "linebreak-style": ["error", "windows"],
+    "@typescript-eslint/no-empty-function": "off"
+  }
+}

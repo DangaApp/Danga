@@ -8,7 +8,8 @@
     "runprod": "node /usr/src/app/server.js",
     "rundev": "node /usr/src/app/src/server.js",
     "build": "tsc -w",
-    "docs": "npx typedoc --entryPointStrategy expand ./src --name Danga"
+    "docs": "npx typedoc --entryPointStrategy expand ./src --name Danga",
+    "lint": "npx eslint ."
   },
   "author": "Matt Strenk",
   "license": "MIT",
@@ -48,7 +49,13 @@
     "@types/passport": "^1.0.10",
     "@types/passport-local": "^1.0.34",
     "@types/unzipper": "^0.10.5",
+    "@typescript-eslint/eslint-plugin": "^5.40.1",
+    "@typescript-eslint/parser": "^5.40.1",
+    "eslint": "^8.25.0",
+    "eslint-config-prettier": "^8.5.0",
+    "eslint-plugin-prettier": "^4.2.1",
     "nodemon": "^2.0.16",
+    "prettier": "^2.7.1",
     "typedoc": "^0.23.10",
     "typedoc-plugin-rename-defaults": "^0.6.4",
     "typescript": "^4.7.4"
