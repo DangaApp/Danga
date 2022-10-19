@@ -4,7 +4,6 @@ import { Source } from "./Source";
 import { MangaLife } from "./MangaLife";
 
 import Title from "../models/mangas/Title";
-import Manga from "../models/mangas/Manga";
 import Chapter from "../models/mangas/Chapter";
 import Page from "../models/mangas/Page";
 
@@ -14,6 +13,10 @@ import DownloadManager from "../utils/downloader/DownloadManager";
 import { retrieveAndReplaceDir, retrieveAndReplaceFile } from "../utils/namingFormat/namingFormat";
 
 import { IPageQueueState } from "../interfaces/downloader";
+import { ITitleSource } from "../interfaces/manga";
+
+import { MangaDexTitle } from "../models/mangas/MangaDex";
+import { MangaIndex } from "../utils/mangaIndex/mangadex";
 
 export abstract class Sources {
   private static sources: Array<Source> = [new MangaLife()];
@@ -49,7 +52,7 @@ export abstract class Sources {
     return titles;
   }
 
-  static getTitles(sourceName: string, forceDownload = false): Promise<Array<Title>> | undefined {
+  private static getTitles(sourceName: string, forceDownload = false): Promise<Array<Title>> | undefined {
     const source = this.getSourceByName(sourceName);
     if (source) {
       return source.fetchTitlesWithCache(forceDownload);
@@ -58,7 +61,7 @@ export abstract class Sources {
     }
   }
 
-  static async getIdFromTitle(title: string): Promise<{ id: string; sources: Array<string> } | undefined> {
+  static async getIdFromTitle(title: string): Promise<{ id: string; sources: Array<ITitleSource> } | undefined> {
     title = this.sanitizeName(title);
 
     const titles = await this.getAllTitles();
@@ -83,22 +86,32 @@ export abstract class Sources {
     return name;
   }
 
-  static getManga(sourceName: string, mangaId: string): Promise<Manga> | undefined {
-    const source = this.getSourceByName(sourceName);
-    if (source) {
-      return source.fetchManga(mangaId);
-    } else {
-      return undefined;
-    }
+  private static async mangaDexToTitle(mangaDex: MangaDexTitle): Promise<Title | undefined> {
+    const sanitizedName = this.sanitizeName(mangaDex.title);
+    const allTitles = await this.getAllTitles();
+    return allTitles.find((t) => this.sanitizeName(t.title) == sanitizedName);
   }
 
-  static getChapters(sourceName: string, mangaId: string): Promise<Array<Chapter>> | undefined {
-    const source = this.getSourceByName(sourceName);
-    if (source) {
-      return source.fetchChapters(mangaId);
-    } else {
-      return undefined;
+  static async getChapters(mangaDexId: string): Promise<Array<Chapter> | undefined> {
+    const mIndex = new MangaIndex();
+    const mangaDexTitle = await mIndex.getMangaFromId(mangaDexId);
+    let chapters: Array<Chapter> = [];
+
+    if (mangaDexTitle) {
+      const title = await this.mangaDexToTitle(mangaDexTitle);
+      if (title) {
+        for (let i = 0; i < title.sources.length; i++) {
+          const titleSource = title.sources[i];
+          const sourceName = titleSource.sourceName;
+          const source = this.getSourceByName(sourceName);
+          const sourceChapters = await source.fetchChapters(titleSource.id);
+          chapters.push(...sourceChapters);
+          chapters = this.removeDuplicateChapters(chapters);
+        }
+        return chapters;
+      }
     }
+    return undefined;
   }
 
   static getPages(sourceName: string, chapter: Chapter): Promise<Array<Page>> | undefined {
@@ -112,23 +125,24 @@ export abstract class Sources {
 
   static async downloadChapter(sourceName: string, chapter: Chapter): Promise<IPageQueueState> {
     const pages = await this.getPages(sourceName, chapter);
-    const manga = await this.getManga(sourceName, chapter.mangaId);
+    const manga = await new MangaIndex().getMangaFromId(chapter.mangaDexId);
+    const mangaSourceId = chapter.getChapterSourceFromSourceName(sourceName)?.sourceId;
 
     return new Promise<IPageQueueState>(async (resolve, reject) => {
-      if (pages && pages.length > 0 && manga) {
+      if (pages && pages.length > 0 && manga && mangaSourceId) {
         const downloadManager = DownloadManager.getInstance();
 
         const baseDownloadPath = process.env.DOWNLOAD_DIR || "/downloads";
         const baseMangaPath = process.env.MANGA_DIR || "/manga";
 
-        const downloadDir = path.resolve(baseDownloadPath, chapter.mangaId, chapter.title);
+        const downloadDir = path.resolve(baseDownloadPath, mangaSourceId, chapter.title);
         const finalArchiveDir = path.resolve(
           baseMangaPath,
           retrieveAndReplaceDir(manga, chapter.title, chapter.number)
         );
         const finalArchiveFileName = retrieveAndReplaceFile(manga, chapter.title, chapter.number);
 
-        const queueName = `${chapter.mangaId} - ${chapter.title}`;
+        const queueName = `${mangaSourceId} - ${chapter.title}`;
         const pageQueue = downloadManager.addPageQueue(
           queueName,
           finalArchiveDir,
@@ -158,10 +172,28 @@ export abstract class Sources {
     });
   }
 
-  private static removeDuplicateTitles(titles: Array<Title>): Array<Title> {
+  private static removeDuplicateTitles(array: Array<Title>): Array<Title> {
     const unique: Array<Title> = [];
-    titles.forEach((element) => {
-      const index = unique.findIndex((ele) => ele.title == element.title);
+    array.forEach((element) => {
+      const index = unique.findIndex((uniqEle) => uniqEle.title == element.title);
+      if (index == -1) {
+        // Not a duplicate
+        unique.push(element);
+      } else {
+        // We can assume that an incoming title would only have one source
+        if (!unique[index].sources.includes(element.sources[0])) {
+          unique[index].sources.push(element.sources[0]);
+        }
+      }
+    });
+
+    return unique;
+  }
+
+  private static removeDuplicateChapters(array: Array<Chapter>): Array<Chapter> {
+    const unique: Array<Chapter> = [];
+    array.forEach((element) => {
+      const index = unique.findIndex((uniqEle) => uniqEle.number == element.number);
       if (index == -1) {
         // Not a duplicate
         unique.push(element);
