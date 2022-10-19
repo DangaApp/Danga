@@ -2,10 +2,8 @@ import * as puppeteer from "puppeteer";
 import axios from "axios";
 import axiosRetry from "axios-retry";
 import { JSDOM } from "jsdom";
-// const sanitize = require("sanitize-filename");
 
 import { Source } from "./Source";
-import Manga from "../models/mangas/Manga";
 import Title from "../models/mangas/Title";
 import Chapter from "../models/mangas/Chapter";
 import Page from "../models/mangas/Page";
@@ -52,14 +50,11 @@ export class MangaLife extends Source {
         const elem = elements.item(i);
         if (elem instanceof HTMLAnchorElement && elem.textContent != null) {
           if (elem.href != undefined) {
-            const posterURLRegex = /https:\/\/.+\.(png|jpg|jpeg)/;
-            const match = elem.outerHTML.match(posterURLRegex);
-            let posterURL = "";
-            if (match) {
-              posterURL = match[0];
+            const hrefArr = elem.href.split("/").pop();
+            if (hrefArr) {
+              const title = [elem.textContent, hrefArr];
+              results.push(title);
             }
-            const title = [elem.textContent, elem.href.split("/").pop()!, posterURL];
-            results.push(title);
           }
         }
       }
@@ -69,62 +64,10 @@ export class MangaLife extends Source {
     await browser.close();
 
     const titles = res.map((ele) => {
-      return new Title(ele[0], ele[1], [this.Name], ele[2]);
+      return new Title(ele[0], ele[1], [this.Name]);
     });
 
     return titles;
-  }
-
-  async fetchManga(mangaId: string): Promise<Manga> {
-    const browser = await puppeteer.launch(browserOptions);
-    const page = await browser.newPage();
-
-    await page.goto(`https://manga4life.com/manga/${mangaId}`, { waitUntil: "networkidle0" });
-    await page.waitForSelector(".list-group-item.d-none.d-md-block:nth-child(9)");
-
-    const [titleElem] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li");
-    const [authorsElem] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Author(s):']");
-    const [genresElem] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Genre(s):']");
-    const [releasedateElem] = await page.$x(
-      "/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Released:']"
-    );
-    const [statusElem] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Status:']");
-    const [descriptionElem] = await page.$x(
-      "/html/body/div[2]/div/div/div/div/div[1]/div[3]/ul/li[./span = 'Description:']"
-    );
-    const [coverImage] = await page.$x("/html/body/div[2]/div/div/div/div/div[1]/div[1]");
-
-    const details = new MangaDetails();
-
-    const title = await page.evaluate(
-      (elem) => [...elem.querySelectorAll("h1")].map((a) => a.textContent).join(", "),
-      titleElem
-    );
-    const coverURL = await page.evaluate(
-      (elem) => [...elem.querySelectorAll("img")].map((img) => img.src).join(", "),
-      coverImage
-    );
-    details.authors = await page.evaluate(
-      (elem) => [...elem.querySelectorAll("a")].map((a) => a.textContent).join(", "),
-      authorsElem
-    );
-    details.genres = await page.evaluate(
-      (elem) => [...elem.querySelectorAll("a")].map((a) => a.textContent).join(", "),
-      genresElem
-    );
-    details.releaseDate = await page.evaluate(
-      (elem) => [...elem.querySelectorAll("a")].map((a) => a.textContent).join(", "),
-      releasedateElem
-    );
-    details.status = await page.evaluate(
-      (elem) => [...elem.querySelectorAll("a")].map((a) => a.textContent).join(", "),
-      statusElem
-    );
-    details.description = await page.evaluate((elem) => elem.querySelector("div").textContent, descriptionElem);
-
-    await browser.close();
-    const manga = new Manga(mangaId, `https://manga4life.com/manga/${mangaId}`, title, coverURL, details);
-    return manga;
   }
 
   async fetchChapters(mangaId: string): Promise<Chapter[]> {

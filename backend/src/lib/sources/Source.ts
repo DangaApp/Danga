@@ -1,4 +1,3 @@
-import Manga from "../models/mangas/Manga";
 import Chapter from "../models/mangas/Chapter";
 import Page from "../models/mangas/Page";
 import Title from "../models/mangas/Title";
@@ -13,8 +12,6 @@ export abstract class Source {
   constructor(private name: string, private url: string) {}
 
   abstract fetchTitles(): Promise<Array<Title>>;
-
-  abstract fetchManga(mangaId: string): Promise<Manga>;
 
   abstract fetchChapters(mangaId: string): Promise<Array<Chapter>>;
 
