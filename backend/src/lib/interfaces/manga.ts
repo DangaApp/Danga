@@ -1,16 +1,15 @@
 export interface ITitle {
-  mangaDexId: string;
   title: string;
+  cleanTitle: string;
   sources: Array<ITitleSource>;
 }
 
 export interface ITitleSource {
   sourceName: string;
-  id: string;
+  mangaId: string;
 }
 
 export interface IChapter {
-  mangaDexId: string;
   title: string;
   number: number;
   sources: Array<IChapterSource>;
@@ -19,7 +18,7 @@ export interface IChapter {
 export interface IChapterSource {
   sourceName: string;
   url: string;
-  sourceId: string;
+  mangaId: string;
 }
 
 export interface IPage {

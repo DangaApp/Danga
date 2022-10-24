@@ -1,7 +1,19 @@
 import { Manga, Author, Cover } from "mangadex-full-api";
+
+import {
+  IMangaDexTitle,
+  IMangaDexAuthor,
+  IMangaDexCover,
+  IMangaDexTag,
+  IMangaDexLocalizedString,
+  IMangaDexSearchResults,
+  MangaDexContentRating,
+  MangaDexPublicationDemographic,
+  MangaDexStatus,
+} from "../../interfaces/mangaDex";
 import Sleep from "../../utils/Sleep";
 
-export class MangaDexTitle {
+export class MangaDexTitle implements IMangaDexTitle {
   private ready: boolean;
   id: string;
   title: string;
@@ -90,7 +102,7 @@ export class MangaDexTitle {
   }
 }
 
-export class MangaDexAuthor {
+export class MangaDexAuthor implements IMangaDexAuthor {
   id: string;
   biography: Array<string>;
   createdAt: Date;
@@ -110,7 +122,7 @@ export class MangaDexAuthor {
   }
 }
 
-export class MangaDexCover {
+export class MangaDexCover implements IMangaDexCover {
   id: string;
   createdAt: Date;
   description: string;
@@ -136,7 +148,7 @@ export class MangaDexCover {
   }
 }
 
-export class MangaDexTag {
+export class MangaDexTag implements IMangaDexTag {
   id: string;
   name: string;
   description: string;
@@ -154,18 +166,22 @@ export class MangaDexTag {
   }
 }
 
-export type MangaDexContentRating = "safe" | "suggestive" | "erotica" | "pornographic";
-
-export type MangaDexPublicationDemographic = "shounen" | "shoujo" | "josei" | "seinen";
-
-export type MangaDexStatus = "ongoing" | "completed" | "hiatus" | "cancelled";
-
-export class MangaDexLocalizedString {
+export class MangaDexLocalizedString implements IMangaDexLocalizedString {
   locale: string;
   string: string;
 
   constructor(localizedString: any) {
     this.locale = localizedString.availableLocales[0];
     this.string = localizedString[this.locale];
+  }
+}
+
+export class MangaDexSearchResults implements IMangaDexSearchResults {
+  titles: Array<MangaDexTitle>;
+  totalResults: number;
+
+  constructor(titles: Array<MangaDexTitle>, totalResults: number) {
+    this.titles = titles;
+    this.totalResults = totalResults;
   }
 }

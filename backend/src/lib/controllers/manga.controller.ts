@@ -8,7 +8,7 @@ import Time from "../utils/Time";
 import { Logger } from "../utils/Logger";
 import { FileScannerTask } from "../utils/scheduler/tasks/FileScannerTask";
 import LocalMangaDB from "../providers/localManga.database";
-import { MangaIndex } from "../utils/mangaIndex/mangadex";
+import { MangaIndex } from "../utils/allMangaDB/mangadex";
 
 /**
  * Controller for getting the available sources.
@@ -44,22 +44,9 @@ export async function searchForTitle(req: Request, res: Response) {
 }
 
 export async function getTitle(req: Request, res: Response) {
-  const { id } = req.body;
+  const id = req.params.mangaId;
   const mIndex = new MangaIndex();
   return res.json(new JsonResponse(true, await mIndex.getMangaFromId(id)));
-}
-
-/**
- * Controller for getting information about a particular manga.
- * @param req - The http request
- * @param res - The http response
- */
-export async function getManga(req: Request, res: Response) {
-  const manga = await Sources.getManga(req.params.source, req.params.mangaId);
-  if (manga) {
-    return res.json(new JsonResponse(true, manga));
-  }
-  return res.status(400).json(new JsonResponse(false, "Invalid source"));
 }
 
 /**
@@ -68,11 +55,11 @@ export async function getManga(req: Request, res: Response) {
  * @param res - The http response
  */
 export async function getChapters(req: Request, res: Response) {
-  const chapters = await Sources.getChapters(req.params.source, req.params.mangaId);
-  if (chapters) {
+  const chapters = await Sources.getChapters(req.params.mangaId);
+  if (chapters.length > 0) {
     return res.json(new JsonResponse(true, chapters));
   }
-  return res.status(400).json(new JsonResponse(false, "Invalid source"));
+  return res.status(400).json(new JsonResponse(false, "Invalid mangaId"));
 }
 
 /**
@@ -80,12 +67,22 @@ export async function getChapters(req: Request, res: Response) {
  * @param req - The http request
  * @param res - The http response
  */
-export async function getPages(req: Request, res: Response) {
+export async function downloadChapters(req: Request, res: Response) {
+  const mangaId = req.params.mangaId;
+
   const chapters = req.body.chapters;
+  if (!chapters) return res.status(400).json(new JsonResponse(false, "Missing chapters"));
+
   if (Array.isArray(chapters)) {
     for (let i = 0; i < chapters.length; i++) {
       const chapter = chapters[i];
-      await Sources.downloadChapter(req.params.source, chapter);
+      if (!chapter.number) return res.status(400).json(new JsonResponse(false, "Chapter number missing"));
+
+      if (chapter.sourceName && chapter.sourceName != "") {
+        await Sources.downloadChapter(mangaId, chapter.number, chapter.sourceName);
+      } else {
+        await Sources.downloadChapter(mangaId, chapter.number);
+      }
     }
     res.status(200).json(new JsonResponse(true, "Chapter(s) added to download queue."));
   } else {

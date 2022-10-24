@@ -5,7 +5,9 @@ import { JSDOM } from "jsdom";
 
 import { Source } from "./Source";
 import Title from "../models/mangas/Title";
+import TitleSource from "../models/mangas/TitleSource";
 import Chapter from "../models/mangas/Chapter";
+import ChapterSource from "../models/mangas/ChapterSource";
 import Page from "../models/mangas/Page";
 import { Logger } from "../utils/Logger";
 
@@ -50,10 +52,11 @@ export class MangaLife extends Source {
         const elem = elements.item(i);
         if (elem instanceof HTMLAnchorElement && elem.textContent != null) {
           if (elem.href != undefined) {
-            const hrefArr = elem.href.split("/").pop();
-            if (hrefArr) {
-              const title = [elem.textContent, hrefArr];
-              results.push(title);
+            const mangaId = elem.href.split("/").pop();
+            if (mangaId) {
+              // [MangaTitle, MangaID]
+              const info = [elem.textContent, mangaId];
+              results.push(info);
             }
           }
         }
@@ -64,7 +67,7 @@ export class MangaLife extends Source {
     await browser.close();
 
     const titles = res.map((ele) => {
-      return new Title(ele[0], ele[1], [this.Name]);
+      return new Title(ele[0], [new TitleSource(this.name, ele[1])]);
     });
 
     return titles;
@@ -85,15 +88,15 @@ export class MangaLife extends Source {
         url = elem.querySelector("link")?.textContent?.replace(/-page-\d+/, "") ?? "";
         title = elem.querySelector("title")?.textContent?.split(" ").slice(-2).join(" ") ?? "";
       }
-      return new Chapter(url, title, mangaId);
+      return new Chapter(title, [new ChapterSource(this.name, url, mangaId)]);
     });
     return chapters;
   }
 
-  async fetchPages(chapter: Chapter): Promise<Page[]> {
+  async fetchPages(chapterTitle: string, chapterSource: ChapterSource): Promise<Page[]> {
     const browser = await puppeteer.launch(browserOptions);
     const [page] = await browser.pages();
-    await page.goto(chapter.url, { waitUntil: "domcontentloaded" });
+    await page.goto(chapterSource.url, { waitUntil: "domcontentloaded" });
     await page.waitForSelector("div.ImageGallery div[ng-repeat] img");
     await Sleep.sleepMilliSec(500);
     const imageUrls = await page.evaluate(() =>
@@ -110,7 +113,7 @@ export class MangaLife extends Source {
       const url: string = imageUrls[i];
       const extension = url?.split(/[#?]/)[0]?.split(".")?.pop()?.trim();
       const filename = `${i + 1}.${extension}`;
-      const page = new Page(url, filename, i + 1, chapter.title);
+      const page = new Page(url, filename, i + 1, chapterTitle);
       pages.push(page);
     }
     await browser.close();

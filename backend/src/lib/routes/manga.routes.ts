@@ -11,11 +11,11 @@ router.get("/titles", checkAuthenticated, mangaController.getTitles);
 
 router.get("/titleSearch", checkAuthenticated, mangaController.searchForTitle);
 
-router.get("/:source/mangas/:mangaId", checkAuthenticated, mangaController.getManga);
+router.get("/title/:mangaId", checkAuthenticated, mangaController.getTitle);
 
-router.get("/:source/mangas/:mangaId/chapters", checkAuthenticated, mangaController.getChapters);
+router.get("/title/:mangaId/chapters", checkAuthenticated, mangaController.getChapters);
 
-router.post("/:source/mangas/:mangaId/chapters/download", checkAuthenticated, mangaController.getPages);
+router.post("/title/:mangaId/chapters/download", checkAuthenticated, mangaController.downloadChapters);
 
 router.post("/watching", checkAuthenticated, mangaController.startWatching);
 

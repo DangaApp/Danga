@@ -1,6 +1,6 @@
 import MFA from "mangadex-full-api";
 import SettingsDB from "../../providers/settings.database";
-import { MangaDexTitle, MangaDexCover } from "../../models/mangas/MangaDex";
+import { MangaDexTitle, MangaDexCover, MangaDexSearchResults } from "../../models/mangas/MangaDex";
 import Sleep from "../Sleep";
 
 export class MangaIndex {
@@ -21,26 +21,32 @@ export class MangaIndex {
     return new MangaDexTitle(await MFA.Manga.get(id));
   }
 
-  async getTitleList(page: number, pageSize: number) {
+  async getTitleList(page: number, pageSize: number): Promise<MangaDexSearchResults> {
     const offset = pageSize * (page - 1);
     const limit = pageSize * page;
 
     await this.login();
     const res = await MFA.Manga.search({ offset: offset, limit: limit }, true);
-    return await this.mangaToMangaDexTitle(res);
+    const totalResults: number = await MFA.Manga.getTotalSearchResults({ offset: offset, limit: limit });
+
+    const results = await this.mangaToMangaDexTitle(res);
+
+    return new MangaDexSearchResults(results, totalResults);
   }
 
-  async searchTitle(searchTerm: string, page: number, pageSize: number) {
+  async searchTitle(searchTerm: string, page: number, pageSize: number): Promise<MangaDexSearchResults> {
     const offset = pageSize * (page - 1);
     const limit = pageSize * page;
 
     await this.login();
     const res = await MFA.Manga.search({ title: searchTerm, offset: offset, limit: limit });
+    const totalResults: number = await MFA.Manga.getTotalSearchResults({ title: searchTerm });
 
-    return await this.mangaToMangaDexTitle(res);
+    const results = await this.mangaToMangaDexTitle(res);
+    return new MangaDexSearchResults(results, totalResults);
   }
 
-  async getMangaCovers() {
+  async getMangaCovers(): Promise<Array<MangaDexCover>> {
     const limit = 100;
 
     await this.login();
