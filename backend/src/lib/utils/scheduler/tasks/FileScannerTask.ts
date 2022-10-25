@@ -5,7 +5,8 @@ import Files from "../../Files";
 import LocalMangaDB from "../../../providers/localManga.database";
 import { pathToInfo } from "../../namingFormat/namingFormat";
 import { Logger } from "../../Logger";
-import { Sources } from "../../../sources/Sources";
+import { sanitizeName } from "../../allMangaDB/util";
+import { MangaIndex } from "../../allMangaDB/mangadex";
 
 export class FileScannerTask extends Task {
   constructor() {
@@ -16,6 +17,7 @@ export class FileScannerTask extends Task {
     const supportedExtensions: Array<string> = [".zip", ".rar", ".cbr", ".cbz", ".cb7", ".cbt", ".tar.gz"];
     const db = LocalMangaDB.getInstance();
     const mangaDir = process.env.MANGA_DIR || "/manga";
+    const mIndex = new MangaIndex();
 
     // Delete all from db
     // TODO: Future: Change to update what is currently in the db
@@ -37,15 +39,13 @@ export class FileScannerTask extends Task {
       }
 
       if (info?.mangaTitle && info?.chapterNumber) {
-        const idAndSource = await Sources.getIdFromTitle(info.mangaTitle);
-        if (idAndSource) {
-          const manga = await Sources.getManga(idAndSource.sources[0], idAndSource.id);
-          if (manga) {
-            if (!db.hasManga(manga.id)) {
-              db.addManga(file.path, manga, idAndSource.sources, [info.chapterNumber]);
-            } else {
-              db.addChapter(manga.id, info.chapterNumber);
-            }
+        const searchRes = await mIndex.searchTitle(sanitizeName(info.mangaTitle), 1, 1);
+        if (searchRes.totalResults > 0) {
+          const mangaDexId = searchRes.titles[0].id;
+          if (!db.hasManga(mangaDexId)) {
+            db.addManga(file.path, mangaDexId, [info.chapterNumber]);
+          } else {
+            db.addChapter(mangaDexId, info.chapterNumber);
           }
         }
       }

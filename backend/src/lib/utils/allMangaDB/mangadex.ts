@@ -53,7 +53,11 @@ export class MangaIndex {
     const mangas = await MFA.Manga.search({ limit: limit });
     const res = await MFA.Cover.getMangaCovers(...mangas);
     const covers: Array<MangaDexCover> = [];
-    res.forEach((val) => covers.push(new MangaDexCover(val)));
+    const awardWinningTag = await MFA.Manga.getTag("0a39b5a1-b235-4886-a747-1d05d216532d");
+    if (awardWinningTag) {
+      MFA.Manga.search({ includedTags: [awardWinningTag], limit: limit, order: { followedCount: "desc" } });
+      res.forEach((val) => covers.push(new MangaDexCover(val)));
+    }
     return covers;
   }
 

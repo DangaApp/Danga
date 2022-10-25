@@ -7,8 +7,8 @@ import Files from "../Files";
 import SettingsDB from "../../providers/settings.database";
 import DownloadsDB from "../../providers/downloads.database";
 import { sendMessageToAll } from "../notifications";
-import Manga from "../../models/mangas/Manga";
 import Chapter from "../../models/mangas/Chapter";
+import { MangaDexTitle } from "../../models/mangas/MangaDex";
 
 export default class PageQueue {
   readonly name: string;
@@ -16,7 +16,7 @@ export default class PageQueue {
   readonly archiveName: string;
   readonly downloadDir: string;
 
-  readonly manga: Manga;
+  readonly manga: MangaDexTitle;
   readonly chapter: Chapter;
 
   private queue: Array<Job>;
@@ -31,7 +31,7 @@ export default class PageQueue {
     archiveDir: string,
     archiveName: string,
     downloadDir: string,
-    manga: Manga,
+    manga: MangaDexTitle,
     chapter: Chapter
   ) {
     this.name = name;

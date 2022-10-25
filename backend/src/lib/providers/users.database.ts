@@ -1,6 +1,6 @@
 import Database from "../providers/database";
 
-import User from "../models/auth/User";
+import User from "../models/db/User";
 import * as authConfig from "../config/authentication.config.json";
 
 import bcrypt from "bcrypt";

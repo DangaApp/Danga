@@ -1,7 +1,6 @@
 import Database from "../providers/database";
 
 import LocalManga from "../models/db/LocalManga";
-import Manga from "../models/mangas/Manga";
 
 export default class LocalMangaDB extends Database {
   private static instance: LocalMangaDB;
@@ -18,9 +17,9 @@ export default class LocalMangaDB extends Database {
     return LocalMangaDB.instance;
   }
 
-  addManga(dirPath: string, manga: Manga, sources: Array<string>, chapters: Array<number>): boolean {
-    if (!this.db.has(manga.id)) {
-      this.db.set(manga.id, new LocalManga(dirPath, manga, sources, chapters));
+  addManga(dirPath: string, mangaDexId: string, chapters: Array<number>): boolean {
+    if (!this.db.has(mangaDexId)) {
+      this.db.set(mangaDexId, new LocalManga(dirPath, mangaDexId, chapters));
       return true;
     }
     return false;

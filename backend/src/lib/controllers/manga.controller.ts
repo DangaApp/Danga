@@ -3,8 +3,6 @@ import { Response, Request } from "express";
 import { Sources } from "../sources/Sources";
 import JsonResponse from "../models/JsonResponse";
 import WatchedManga from "../providers/watchedManga.database";
-import { IUpdateWatchedManga } from "../interfaces/db/watchedManga";
-import Time from "../utils/Time";
 import { Logger } from "../utils/Logger";
 import { FileScannerTask } from "../utils/scheduler/tasks/FileScannerTask";
 import LocalMangaDB from "../providers/localManga.database";
@@ -92,9 +90,12 @@ export async function downloadChapters(req: Request, res: Response) {
 
 export async function startWatching(req: Request, res: Response) {
   const db = WatchedManga.getInstance();
-  const { id, title, source, chapters } = req.body;
 
-  db.addManga(title, id, source, chapters);
+  const { id, whatToWatch } = req.body;
+  if (!id) return res.status(400).json(new JsonResponse(false, "Missing Id"));
+  if (!whatToWatch) return res.status(400).json(new JsonResponse(false, "Missing what to watch"));
+
+  db.addManga(id, whatToWatch);
   res.status(400).json(new JsonResponse(true, `Started watching manga: ${id}`));
 }
 
@@ -102,7 +103,9 @@ export function stopWatching(req: Request, res: Response) {
   const db = WatchedManga.getInstance();
   const id = req.body.id;
 
-  const result = db.deleteMangaById(id);
+  if (!id) return res.status(400).json(new JsonResponse(false, "Missing Id"));
+
+  const result = db.deleteManga(id);
   if (result) {
     return res.json(new JsonResponse(true, `Stopped watching manga: ${id}`));
   }
@@ -112,20 +115,11 @@ export function stopWatching(req: Request, res: Response) {
 export function updateWatching(req: Request, res: Response) {
   const db = WatchedManga.getInstance();
 
-  const id = req.body.id;
+  const { id, whatToWatch } = req.body;
+  if (!id) return res.status(400).json(new JsonResponse(false, "Missing ID"));
+  if (!whatToWatch) return res.status(400).json(new JsonResponse(false, "Missing what to watch"));
 
-  const newData: IUpdateWatchedManga = {};
-  if (req.body.source) {
-    newData.source = req.body.source;
-  }
-
-  if (req.body.chapters) {
-    newData.chapters = req.body.chapters;
-  }
-
-  newData.updateDate = Time.getCurrentTime().getTime();
-
-  const result = db.updateManga(id, newData);
+  const result = db.updateManga(id, whatToWatch);
 
   if (result) {
     return res.json(new JsonResponse(true, `Successfully update manga: ${id}`));

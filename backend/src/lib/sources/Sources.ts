@@ -90,26 +90,12 @@ export abstract class Sources {
     }
   }
 
-  // static async getMangaDexIdFromTitle(title: string): Promise<{ id: string; sources: Array<ITitleSource> } | undefined> {
-  //   title = this.sanitizeName(title);
-
-  //   const titles = await this.getAllTitles();
-  //   const found = titles.find((ti) => {
-  //     const t = this.sanitizeName(ti.title);
-  //     return t == title;
-  //   });
-  //   if (found) {
-  //     return { id: found.id, sources: found.sources };
-  //   }
-  //   return undefined;
-  // }
-
   /**
    * Gets a Manga title from a MangaDex title
    * @param mangaDex - The MangaDex Title to convert to a Manga title
    * @returns A manga title if match is found otherwise undefined
    */
-  private static async mangaDexToTitle(mangaDex: MangaDexTitle): Promise<Title | undefined> {
+  static async mangaDexToTitle(mangaDex: MangaDexTitle): Promise<Title | undefined> {
     const sanitizedName = sanitizeName(mangaDex.title);
     const allTitles = await this.getAllTitles();
     return allTitles.find((t) => t.cleanTitle == sanitizedName);

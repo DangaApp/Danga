@@ -1,7 +1,7 @@
 import Database from "../providers/database";
 
 import WatchedManga from "../models/db/WatchedManga";
-import { IUpdateWatchedManga, IWhatToWatch } from "../interfaces/db/watchedManga";
+import { IWhatToWatch } from "../interfaces/db/watchedManga";
 import Time from "../utils/Time";
 
 export default class WatchedMangaDB extends Database {
@@ -19,83 +19,35 @@ export default class WatchedMangaDB extends Database {
     return WatchedMangaDB.instance;
   }
 
-  addMangaObj(manga: WatchedManga): void {
-    this.db.set(this.db.autonum, manga);
-  }
-
-  addManga(title: string, id: string, sources: Array<string>, whatToWatch: IWhatToWatch): void {
-    this.db.set(this.db.autonum, new WatchedManga(title, id, sources, whatToWatch));
-  }
-
-  getKeyByTitle(title: string): number | undefined {
-    const key = this.db.findKey((val) => val.title == title);
-    if (typeof key == "number") {
-      return key;
+  addManga(id: string, whatToWatch: IWhatToWatch): void {
+    if (!this.db.has(id)) {
+      this.db.set(id, new WatchedManga(id, whatToWatch));
+    } else {
+      this.updateManga(id, whatToWatch);
     }
   }
 
-  getKeyById(id: string): number | undefined {
-    const key = this.db.findKey((val) => val.id == id);
-    if (typeof key == "number") {
-      return key;
+  deleteManga(id: string): boolean {
+    if (this.db.has(id)) {
+      this.db.delete(id);
+      return true;
+    }
+    return false;
+  }
+
+  updateManga(id: string, newWhatToWatch: IWhatToWatch): boolean {
+    if (this.db.has(id)) {
+      this.db.update(id, { whatToWatch: newWhatToWatch, updateDate: Time.getCurrentTime().getTime() });
+      return true;
+    }
+    return false;
+  }
+
+  getManga(id: string): WatchedManga | undefined {
+    if (this.db.has(id)) {
+      return this.db.get(id);
     }
     return undefined;
-  }
-
-  getMangaById(id: string): WatchedManga | undefined {
-    const manga = this.db.find((val) => val.id == id);
-    if (manga) {
-      return manga;
-    }
-    return undefined;
-  }
-
-  getMangaByTitle(title: string): WatchedManga | undefined {
-    const manga = this.db.find((val) => val.title == title);
-    if (manga) {
-      return manga;
-    }
-    return undefined;
-  }
-
-  getMangasBySource(source: string): Array<WatchedManga> {
-    return this.db.findAll("source", source);
-  }
-
-  deleteMangaByTitle(title: string): boolean {
-    const key = this.getKeyByTitle(title);
-    if (key) {
-      this.db.delete(key);
-      return true;
-    }
-    return false;
-  }
-
-  deleteMangaById(id: string): boolean {
-    const key = this.getKeyById(id);
-    if (key) {
-      this.db.delete(key);
-      return true;
-    }
-    return false;
-  }
-
-  deleteMangaByKey(key: number): boolean {
-    if (this.db.has(key)) {
-      this.db.delete(key);
-      return true;
-    }
-    return false;
-  }
-
-  updateManga(id: string, newData: IUpdateWatchedManga): boolean {
-    const key = this.getKeyById(id);
-    if (key) {
-      newData.updateDate = Time.getCurrentTime().getTime();
-      this.db.update(key, newData);
-      return true;
-    }
-    return false;
   }
 
   getAllManga(): Array<WatchedManga> {

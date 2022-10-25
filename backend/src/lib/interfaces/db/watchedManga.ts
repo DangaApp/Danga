@@ -1,16 +1,8 @@
 export interface IWatchedManga {
-  title: string;
-  id: string;
-  sources: Array<string>;
+  mangaDexId: string;
   createDate: number;
   updateDate: number;
   whatToWatch: IWhatToWatch;
-}
-
-export interface IUpdateWatchedManga {
-  updateDate?: number;
-  source?: string;
-  chapters?: Array<number>;
 }
 
 export interface IWhatToWatch {

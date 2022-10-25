@@ -1,14 +1,19 @@
 import path from "path";
 import _ from "lodash";
 
+import { MangaDexTitle } from "../../models/mangas/MangaDex";
 import NamingFormatTypes from "./NamingFormatTypes";
-import Manga from "../../models/mangas/Manga";
 import SettingsDB from "../../providers/settings.database";
 import File from "../../models/File";
 import { IFileInfo } from "../../interfaces/namingFormatType";
 import { Logger } from "../Logger";
 
-function replacePathWithInfo(manga: Manga, chapterTitle: string, chapterNumber: number, fileFormat: string): string {
+function replacePathWithInfo(
+  manga: MangaDexTitle,
+  chapterTitle: string,
+  chapterNumber: number,
+  fileFormat: string
+): string {
   const types = NamingFormatTypes.getInstance();
   const identifiers = types.getAllIdentifiers();
 
@@ -23,7 +28,7 @@ function replacePathWithInfo(manga: Manga, chapterTitle: string, chapterNumber: 
 }
 
 function getValueFromIdentifer(
-  manga: Manga,
+  manga: MangaDexTitle,
   chapterTitle: string,
   chapterNumber: number,
   identifier: string
@@ -38,23 +43,23 @@ function getValueFromIdentifer(
     case "%CHAPTER_NUM%":
       return chapterNumber;
     case "%AUTHOR%":
-      const authorName = manga.details.authors.split(" ");
+      const authorName = manga.authors[0].name.split(" ");
       return authorName[authorName.length - 1];
     case "%YEAR%":
-      return manga.details.releaseDate;
+      return manga.year;
     default:
       return undefined;
   }
 }
 
-export function retrieveAndReplaceDir(manga: Manga, chapterTitle: string, chapterNumber: number) {
+export function retrieveAndReplaceDir(manga: MangaDexTitle, chapterTitle: string, chapterNumber: number) {
   const db = SettingsDB.getInstance();
   const dirFormat = db.getDirectorySaveFormat();
 
   return replacePathWithInfo(manga, chapterTitle, chapterNumber, dirFormat);
 }
 
-export function retrieveAndReplaceFile(manga: Manga, chapterTitle: string, chapterNumber: number) {
+export function retrieveAndReplaceFile(manga: MangaDexTitle, chapterTitle: string, chapterNumber: number) {
   const db = SettingsDB.getInstance();
   const fileFormat = db.getFileSaveFormat();
 

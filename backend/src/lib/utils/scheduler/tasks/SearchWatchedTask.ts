@@ -6,6 +6,7 @@ import WatchedMangaDB from "../../../providers/watchedManga.database";
 import LocalMangaDB from "../../../providers/localManga.database";
 import { Sources } from "../../../sources/Sources";
 import Chapter from "../../../models/mangas/Chapter";
+import { MangaIndex } from "../../allMangaDB/mangadex";
 
 export class SearchWatchedTask extends Task {
   constructor() {
@@ -19,21 +20,15 @@ export class SearchWatchedTask extends Task {
     const allWatched = watchedDb.getAllManga();
     let availableChapters: Array<Chapter> = [];
 
-    allWatched.forEach((watched) => {
-      const localChapters = localDb.getMangaById(watched.id)?.chapters;
+    const mIndex = new MangaIndex();
 
-      if (localChapters) {
-        watched.sources.forEach(async (source) => {
-          const chap = await Sources.getChapters(source, watched.id);
-          if (chap) {
-            chap.map((c) => {
-              c.source = source;
-              return c;
-            });
-            availableChapters = availableChapters.concat(chap);
-            availableChapters = _.sortedUniqBy(availableChapters, "number");
-          }
-        });
+    allWatched.forEach(async (watched) => {
+      const localChapters = localDb.getMangaById(watched.mangaDexId)?.chapters;
+      const mangaDexTitle = await mIndex.getMangaFromId(watched.mangaDexId);
+      const title = await Sources.mangaDexToTitle(mangaDexTitle);
+
+      if (localChapters && title) {
+        availableChapters = await Sources.getChapters(watched.mangaDexId);
 
         const whatToWatch = watched.whatToWatch;
         let chaptersToDownload: Array<Chapter> = [];
@@ -66,7 +61,7 @@ export class SearchWatchedTask extends Task {
         }
 
         chaptersToDownload.forEach((c) => {
-          Sources.downloadChapter(c.source, c);
+          Sources.downloadChapter(watched.mangaDexId, c.number);
         });
       }
     });

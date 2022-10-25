@@ -4,7 +4,7 @@ import PageQueue from "./PageQueue";
 import Sleep from "../Sleep";
 import DownloadsDB from "../../providers/downloads.database";
 import Chapter from "../../models/mangas/Chapter";
-import Manga from "../../models/mangas/Manga";
+import { MangaDexTitle } from "../../models/mangas/MangaDex";
 
 export default class DownloadManager {
   private static instance: DownloadManager;
@@ -37,7 +37,7 @@ export default class DownloadManager {
     archiveDir: string,
     archiveName: string,
     downloadDir: string,
-    manga: Manga,
+    manga: MangaDexTitle,
     chapter: Chapter
   ): PageQueue | undefined {
     if (this.hasPageQueueWithName(name)) {
