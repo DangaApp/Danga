@@ -18,7 +18,9 @@ export class MangaIndex {
   }
 
   async getMangaFromId(id: string): Promise<MangaDexTitle> {
-    return new MangaDexTitle(await MFA.Manga.get(id));
+    const manga = new MangaDexTitle(await MFA.Manga.get(id));
+    await manga.waitUnitReady();
+    return manga;
   }
 
   async getTitleList(page: number, pageSize: number): Promise<MangaDexSearchResults> {
@@ -50,13 +52,20 @@ export class MangaIndex {
     const limit = 100;
 
     await this.login();
-    const mangas = await MFA.Manga.search({ limit: limit });
-    const res = await MFA.Cover.getMangaCovers(...mangas);
     const covers: Array<MangaDexCover> = [];
     const awardWinningTag = await MFA.Manga.getTag("0a39b5a1-b235-4886-a747-1d05d216532d");
     if (awardWinningTag) {
-      MFA.Manga.search({ includedTags: [awardWinningTag], limit: limit, order: { followedCount: "desc" } });
-      res.forEach((val) => covers.push(new MangaDexCover(val)));
+      const mangas = await MFA.Manga.search({
+        includedTags: [awardWinningTag],
+        limit: limit,
+        order: { followedCount: "desc" },
+      });
+      const coverIds = mangas.map((val) => val.mainCover.id);
+      const mCovers = await MFA.Cover.getMultiple(...coverIds);
+      const sorted = mCovers.sort(
+        (a, b) => mangas.findIndex((val) => val.id == a.manga.id) - mangas.findIndex((val) => val.id == b.manga.id)
+      );
+      sorted.forEach((val) => covers.push(new MangaDexCover(val)));
     }
     return covers;
   }

@@ -151,5 +151,5 @@ export function getLocalManga(req: Request, res: Response) {
 
 export async function getCoverPhotos(req: Request, res: Response) {
   const mangaIndex = new MangaIndex();
-  res.json(new JsonResponse(true, mangaIndex.getMangaCovers()));
+  res.json(new JsonResponse(true, await mangaIndex.getMangaCovers()));
 }

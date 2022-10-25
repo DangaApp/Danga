@@ -167,23 +167,21 @@ export abstract class Sources {
 
       const pages = await this.getPages(chapterSource.sourceName, chapter);
       const manga = await new MangaIndex().getMangaFromId(mangaDexId);
-      const mangaSourceId = chapter.getChapterSourceFromSourceName(sourceName)?.mangaId;
-
       return new Promise<IPageQueueState>(async (resolve, reject) => {
-        if (pages && pages.length > 0 && manga && mangaSourceId) {
+        if (pages && pages.length > 0 && manga && chapterSource) {
           const downloadManager = DownloadManager.getInstance();
 
           const baseDownloadPath = process.env.DOWNLOAD_DIR || "/downloads";
           const baseMangaPath = process.env.MANGA_DIR || "/manga";
 
-          const downloadDir = path.resolve(baseDownloadPath, mangaSourceId, chapter.title);
+          const downloadDir = path.resolve(baseDownloadPath, chapterSource.mangaId, chapter.title);
           const finalArchiveDir = path.resolve(
             baseMangaPath,
             retrieveAndReplaceDir(manga, chapter.title, chapter.number)
           );
           const finalArchiveFileName = retrieveAndReplaceFile(manga, chapter.title, chapter.number);
 
-          const queueName = `${mangaSourceId} - ${chapter.title}`;
+          const queueName = `${chapterSource.mangaId} - ${chapter.title}`;
           const pageQueue = downloadManager.addPageQueue(
             queueName,
             finalArchiveDir,
@@ -207,7 +205,7 @@ export abstract class Sources {
 
           const state = pageQueue.getState();
 
-          resolve(state);
+          return resolve(state);
         }
         return reject("No pages to download");
       });
