@@ -13,6 +13,8 @@ router.get("/titleSearch", checkAuthenticated, mangaController.searchForTitle);
 
 router.get("/title/:mangaId", checkAuthenticated, mangaController.getTitle);
 
+router.get("/multipleTitles", checkAuthenticated, mangaController.getMultipleTitles);
+
 router.get("/title/:mangaId/chapters", checkAuthenticated, mangaController.getChapters);
 
 router.post("/title/:mangaId/chapters/download", checkAuthenticated, mangaController.downloadChapters);

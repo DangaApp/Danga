@@ -14,7 +14,7 @@ import { MangaIndex } from "../utils/allMangaDB/mangadex";
  * @param res - The http response
  */
 export function getSources(req: Request, res: Response) {
-  res.json(new JsonResponse(true, { sources: Sources.getSourceNamesAndUrls() }));
+  res.json(new JsonResponse(true, Sources.getSourceNamesAndUrls()));
 }
 
 /**
@@ -45,6 +45,16 @@ export async function getTitle(req: Request, res: Response) {
   const id = req.params.mangaId;
   const mIndex = new MangaIndex();
   return res.json(new JsonResponse(true, await mIndex.getMangaFromId(id)));
+}
+
+export async function getMultipleTitles(req: Request, res: Response) {
+  const ids = req.body.ids;
+  if (!ids) return res.status(400).json(new JsonResponse(false, "Missing Ids"));
+  if (!Array.isArray(ids)) return res.status(400).json(new JsonResponse(false, "Ids needs to be an array"));
+
+  const mIndex = new MangaIndex();
+
+  return res.json(new JsonResponse(true, await mIndex.getMultipleTitles(ids)));
 }
 
 /**

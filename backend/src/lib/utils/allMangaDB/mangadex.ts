@@ -70,6 +70,12 @@ export class MangaIndex {
     return covers;
   }
 
+  async getMultipleTitles(ids: Array<string>): Promise<Array<MangaDexTitle>> {
+    await this.login();
+    const mangas = await MFA.Manga.getMultiple(...ids);
+    return this.mangaToMangaDexTitle(mangas);
+  }
+
   private async mangaToMangaDexTitle(mangas: Array<MFA.Manga>): Promise<Array<MangaDexTitle>> {
     return new Promise<Array<MangaDexTitle>>(async (resolve) => {
       const titles: Array<MangaDexTitle> = mangas.map((manga) => new MangaDexTitle(manga));
