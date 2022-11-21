@@ -9,7 +9,11 @@ services:
       ACCESS_TOKEN_SECRET: "4604b7f0201ad0cce0064fc3c73daade95d026891e9639a5086a04dc3fd5ee119d660e6c8070ce11b06f1463e8e2ca1037e129367a16a5d53d6830c9d9ad3f73"
     volumes:
       - dbData:/usr/src/app/data
-      - "C:/Users/flyer/Downloads/danga/downloads:/downloads"
-      - "C:/Users/flyer/Downloads/danga/manga:/manga"
+      - dangaDL:/downloads"
+      - dangaManga:/manga"
+      - dangaLogs:/logs"
 volumes:
   dbData:
+  dangaDL:
+  dangaManga:
+  dangaLogs:
