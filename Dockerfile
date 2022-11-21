@@ -1,21 +1,5 @@
 # Build Frontend
-FROM debian:latest as FLUTTER_BUILDER
-
-RUN apt-get update
-
-RUN apt-get install -y curl git wget unzip libgconf-2-4 gdb libstdc++6 libglu1-mesa fonts-droid-fallback lib32stdc++6 python3 sed
-
-RUN apt-get clean
-
-RUN git clone https://github.com/flutter/flutter.git /usr/local/flutter
-
-ENV PATH="${PATH}:/usr/local/flutter/bin:/usr/local/flutter/bin/cache/dart-sdk/bin"
-
-RUN flutter doctor -v
-
-RUN flutter channel stable
-
-RUN flutter upgrade
+FROM cirrusci/flutter:stable as FLUTTER_BUILDER
 
 WORKDIR /usr/src/build
 
@@ -65,7 +49,7 @@ COPY --from=FLUTTER_BUILDER /usr/src/build/build/web public_flutter/.
 
 EXPOSE 5000
 
-# CMD ["npm", "run", "runprod"]
-CMD ["tail", "-f", "/dev/null"]
+CMD ["npm", "run", "runprod"]
+# CMD ["tail", "-f", "/dev/null"]
 
 
