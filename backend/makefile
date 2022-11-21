@@ -1,6 +1,3 @@
-docker:
-	docker-compose -f docker-compose.yml -p danga up --build -d
-
 docker-dev:
 	docker-compose -f dev-docker-compose.yml -p dev-danga up --build -d
 
