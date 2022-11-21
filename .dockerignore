@@ -1,0 +1,6 @@
+frontend/.dart_tool
+frontend/build
+
+backend/data
+backend/dist
+backend/node_modules
