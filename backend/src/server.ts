@@ -120,6 +120,7 @@ import * as constants from "./lib/config/constants.config.json";
 // Frontend route
 app.use(express.static(path.join(__dirname, "public_flutter")));
 
+// Backend routes
 app.get("/api", (req: Request, res: Response) => res.json(new JsonResponse(true, constants.backendOnline)));
 app.use("/api/auth", userRouter.router);
 app.use("/api/admin", adminRouter.router);
