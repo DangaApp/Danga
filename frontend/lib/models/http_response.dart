@@ -2,6 +2,7 @@ class HttpResponse {
   final bool success;
   final String message;
   final Object data;
+  late int statusCode;
 
   HttpResponse(this.success, this.message, this.data);
 
