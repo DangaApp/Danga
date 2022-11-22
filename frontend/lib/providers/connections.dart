@@ -3,20 +3,12 @@ import "dart:convert";
 
 import "../models/http_response.dart";
 
-class Backend {
+class Connections {
   static const String baseURL = "http://127.0.0.1:5000";
 
   static Future<bool> checkConnection() async {
     HttpResponse res = await sendGet("api");
     return res.statusCode == 200;
-  }
-
-  static Future<HttpResponse> login(String username, String password) {
-    return sendPost("login", body: {username: username, password: password});
-  }
-
-  static Future<HttpResponse> logout() {
-    return sendPost("logout");
   }
 
   static Future<HttpResponse> sendGet(String endpoint,
