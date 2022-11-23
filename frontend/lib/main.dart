@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import "./screens/home_screen.dart";
-import "./screens/login_page.dart";
+import "./ui/screens/home_screen.dart";
+import "./ui/screens/login_page.dart";
 
 void main() {
   runApp(const MyApp());
