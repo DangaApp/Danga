@@ -53,10 +53,10 @@ export function logout(req: Request, res: Response) {
     if (err) {
       Logger.error(err?.message, "userLogout");
       res.status(400);
-      res.json(new JsonResponse(false, constants.logoutSuccess));
+      res.json(new JsonResponse(false, constants.logoutError));
       return;
     }
-    res.json(new JsonResponse(false, constants.logoutSuccess));
+    res.json(new JsonResponse(true, constants.logoutSuccess));
   });
 }
 
