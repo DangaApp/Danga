@@ -23,22 +23,29 @@ export function getSources(req: Request, res: Response) {
  * @param res - The http response
  */
 export async function getTitles(req: Request, res: Response) {
-  const { page, pageSize } = req.body;
+  const { page, pageSize } = req.query;
   if (!page || !pageSize) {
     return res.status(400).json(new JsonResponse(false, "Missing parameters"));
   }
   const mIndex = new MangaIndex();
-  return res.json(new JsonResponse(true, await mIndex.getTitleList(page, pageSize)));
+  return res.json(
+    new JsonResponse(true, await mIndex.getTitleList(parseInt(page.toString()), parseInt(pageSize.toString())))
+  );
 }
 
 export async function searchForTitle(req: Request, res: Response) {
-  const { searchTerm, page, pageSize } = req.body;
+  const { searchTerm, page, pageSize } = req.query;
 
   if (!searchTerm || !page || !pageSize) {
     return res.status(400).json(new JsonResponse(false, "Missing parameters"));
   }
   const mIndex = new MangaIndex();
-  return res.json(new JsonResponse(true, await mIndex.searchTitle(searchTerm, page, pageSize)));
+  return res.json(
+    new JsonResponse(
+      true,
+      await mIndex.searchTitle(searchTerm.toString(), parseInt(page.toString()), parseInt(pageSize.toString()))
+    )
+  );
 }
 
 export async function getTitle(req: Request, res: Response) {
@@ -48,13 +55,13 @@ export async function getTitle(req: Request, res: Response) {
 }
 
 export async function getMultipleTitles(req: Request, res: Response) {
-  const ids = req.body.ids;
+  const ids = req.query.ids;
   if (!ids) return res.status(400).json(new JsonResponse(false, "Missing Ids"));
   if (!Array.isArray(ids)) return res.status(400).json(new JsonResponse(false, "Ids needs to be an array"));
 
   const mIndex = new MangaIndex();
 
-  return res.json(new JsonResponse(true, await mIndex.getMultipleTitles(ids)));
+  return res.json(new JsonResponse(true, await mIndex.getMultipleTitles(ids.map((id) => id.toString()))));
 }
 
 /**
