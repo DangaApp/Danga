@@ -17,7 +17,7 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   List<Widget> bodyPages = [
     const LibraryPage(),
-    const DiscoverPage(),
+    DiscoverPage(),
     const DownloadsPage(),
     const SettingsPage()
   ];

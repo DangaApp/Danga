@@ -4,10 +4,10 @@ import "dart:convert";
 import "../models/http_response.dart";
 
 class Connections {
-  static const String baseURL = "http://127.0.0.1:5000";
+  static const String baseURL = "http://127.0.0.1:5000/api";
 
   static Future<bool> checkConnection() async {
-    HttpResponse res = await sendGet("api");
+    HttpResponse res = await sendGet("");
     return res.statusCode == 200;
   }
 
@@ -50,6 +50,7 @@ class Connections {
   }
 
   static HttpResponse _parseResponse(http.Response res) {
+    print(res.body);
     HttpResponse r = HttpResponse.fromJson(jsonDecode(res.body));
     r.statusCode = res.statusCode;
     return r;
