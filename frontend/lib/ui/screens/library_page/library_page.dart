@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../models/http_response.dart';
 import '../../widgets/discoverPhoto.dart';
-import '../../../providers/connections.dart';
 
 class LibraryPage extends StatelessWidget {
   const LibraryPage({Key? key}) : super(key: key);
