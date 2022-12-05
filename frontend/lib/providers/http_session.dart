@@ -7,6 +7,7 @@ class HttpSession {
   static final HttpSession _instance = HttpSession._internal();
 
   final String _baseUrl = "http://192.168.1.3:5000/api";
+  // final String _baseUrl = "http://127.0.0.1:5000/api";
 
   factory HttpSession() {
     return _instance;
