@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
+import "../../models/manga/MangaTitle/MangaTitle.dart" as Manga;
 
 class MangaPhoto extends StatelessWidget {
   final Function onPress;
-  final String photoUrl;
-  final String title;
+  final Manga.Title title;
 
-  const MangaPhoto(
-      {Key? key,
-      required this.onPress,
-      required this.photoUrl,
-      required this.title})
+  const MangaPhoto({Key? key, required this.onPress, required this.title})
       : super(key: key);
 
   @override
@@ -25,13 +21,13 @@ class MangaPhoto extends StatelessWidget {
             Expanded(
                 child: Container(
                   color: Colors.blue,
-                  child: Image.network(photoUrl),
+                  child: Image.network(title.mainCover.image512),
                 ),
                 flex: 3),
             Expanded(
                 child: Container(
                   color: Colors.pink,
-                  child: Text(title),
+                  child: Text(title.title),
                 ),
                 flex: 1),
           ],

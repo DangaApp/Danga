@@ -1,12 +1,14 @@
-import '../models/http_response.dart';
+import '../models/HttpResponse/http_response.dart';
+import '../models/manga/MangaTitle/MangaTitle.dart';
 import "./http_session.dart";
 
 class MangaConnections {
-  static Future<HttpResponse> getTitles(int page, int pageSize) async {
+  static Future<MangaTitle> getTitles(int page, int pageSize) async {
     HttpSession session = HttpSession();
     await session.login("admin", "danga");
     HttpResponse resp = await session
         .get("manga/titles", parameters: {"page": page, "pageSize": pageSize});
-    return resp;
+    print(resp.data);
+    return MangaTitle.fromJson(resp.data as Map<String, dynamic>);
   }
 }

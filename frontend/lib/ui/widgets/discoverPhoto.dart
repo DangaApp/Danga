@@ -1,21 +1,15 @@
 import 'package:flutter/material.dart';
 
 import 'mangaPhoto.dart';
+import "../../models/manga/MangaTitle/MangaTitle.dart" as Manga;
 
 class DiscoverPhoto extends MangaPhoto {
-  final String mangaDexId;
-  final String photoUrl;
-  final String title;
-  DiscoverPhoto(
-      {Key? key,
-      required this.mangaDexId,
-      required this.photoUrl,
-      required this.title})
+  final Manga.Title title;
+  DiscoverPhoto({Key? key, required this.title})
       : super(
             key: key,
             onPress: () {
-              print("$mangaDexId pressed");
+              print("${title.id} pressed");
             },
-            photoUrl: photoUrl,
             title: title);
 }

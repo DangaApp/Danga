@@ -1,12 +1,13 @@
 import "package:http/http.dart" as http;
 import "dart:convert";
 
-import "../models/http_response.dart";
+import '../models/HttpResponse/http_response.dart';
 
 class HttpSession {
   static final HttpSession _instance = HttpSession._internal();
 
-  final String _baseUrl = "http://192.168.1.3:5000/api";
+  // final String _baseUrl = "http://192.168.1.3:5000/api";
+  final String _baseUrl = "http://192.168.1.225:5000/api";
   // final String _baseUrl = "http://127.0.0.1:5000/api";
 
   factory HttpSession() {
@@ -36,7 +37,6 @@ class HttpSession {
       paramString = _getParameters(parameters);
     }
 
-    print(headers.toString());
     http.Response res =
         await http.get(_getUrl(endpoint, paramString), headers: headers);
     return _parseResponse(res);
@@ -72,9 +72,9 @@ class HttpSession {
   }
 
   HttpResponse _parseResponse(http.Response res) {
-    print(res.body);
     HttpResponse r = HttpResponse.fromJson(jsonDecode(res.body));
     r.statusCode = res.statusCode;
+    print(r.toString());
     return r;
   }
 }

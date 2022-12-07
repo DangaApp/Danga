@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../models/http_response.dart';
+import '../../../models/HttpResponse/http_response.dart';
 import '../../widgets/discoverPhoto.dart';
 
 class LibraryPage extends StatelessWidget {

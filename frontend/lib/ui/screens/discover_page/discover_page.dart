@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../../models/http_response.dart';
+import '../../../models/HttpResponse/http_response.dart';
+import '../../../models/manga/MangaTitle/MangaTitle.dart';
 import '../../../providers/manga.dart';
+import '../../widgets/discoverPhoto.dart';
 
 class DiscoverPage extends StatelessWidget {
   DiscoverPage({Key? key}) : super(key: key);
 
-  Future<HttpResponse> titlesFuture = MangaConnections.getTitles(1, 5);
+  Future<MangaTitle> titlesFuture = MangaConnections.getTitles(1, 20);
 
   @override
   Widget build(BuildContext context) {
@@ -16,9 +18,15 @@ class DiscoverPage extends StatelessWidget {
         builder: (context, snapshot) {
           Widget child;
           if (snapshot.hasData) {
-            child = Text("Success");
+            MangaTitle t = snapshot.data as MangaTitle;
+            List<DiscoverPhoto> dPhotos =
+                t.titles.map((e) => DiscoverPhoto(title: e)).toList();
+            child = GridView.count(
+              crossAxisCount: 5,
+              children: dPhotos,
+            );
           } else if (snapshot.hasError) {
-            child = Text("Error");
+            child = Text(snapshot.error.toString());
           } else {
             child = Text("Loading");
           }
