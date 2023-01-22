@@ -1,3 +1,5 @@
+import NetworkImage from "../models/NetworkImage";
+
 export interface IMangaDexTitle {
   id: string;
   title: string;
@@ -28,7 +30,7 @@ export interface IMangaDexAuthor {
   id: string;
   biography: Array<string>;
   createdAt: Date;
-  imageUrl: string;
+  imageUrl: NetworkImage;
   mangaIds: Array<string>;
   name: string;
   updatedAt: Date;
@@ -38,9 +40,9 @@ export interface IMangaDexCover {
   id: string;
   createdAt: Date;
   description: string;
-  image256: string;
-  image512: string;
-  imageSource: string;
+  image256: NetworkImage;
+  image512: NetworkImage;
+  imageSource: NetworkImage;
   locale: string;
   mangaId: string;
   updatedAt: Date;

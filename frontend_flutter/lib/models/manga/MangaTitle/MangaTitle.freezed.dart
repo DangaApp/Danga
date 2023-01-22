@@ -948,7 +948,7 @@ mixin _$Artist {
   String get id => throw _privateConstructorUsedError;
   Biography get biography => throw _privateConstructorUsedError;
   DateTime get createdAt => throw _privateConstructorUsedError;
-  String get imageUrl => throw _privateConstructorUsedError;
+  NetworkImage get imageUrl => throw _privateConstructorUsedError;
   List<String> get mangaIds => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   DateTime get updatedAt => throw _privateConstructorUsedError;
@@ -967,12 +967,13 @@ abstract class $ArtistCopyWith<$Res> {
       {String id,
       Biography biography,
       DateTime createdAt,
-      String imageUrl,
+      NetworkImage imageUrl,
       List<String> mangaIds,
       String name,
       DateTime updatedAt});
 
   $BiographyCopyWith<$Res> get biography;
+  $NetworkImageCopyWith<$Res> get imageUrl;
 }
 
 /// @nodoc
@@ -1012,7 +1013,7 @@ class _$ArtistCopyWithImpl<$Res, $Val extends Artist>
       imageUrl: null == imageUrl
           ? _value.imageUrl
           : imageUrl // ignore: cast_nullable_to_non_nullable
-              as String,
+              as NetworkImage,
       mangaIds: null == mangaIds
           ? _value.mangaIds
           : mangaIds // ignore: cast_nullable_to_non_nullable
@@ -1035,6 +1036,14 @@ class _$ArtistCopyWithImpl<$Res, $Val extends Artist>
       return _then(_value.copyWith(biography: value) as $Val);
     });
   }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $NetworkImageCopyWith<$Res> get imageUrl {
+    return $NetworkImageCopyWith<$Res>(_value.imageUrl, (value) {
+      return _then(_value.copyWith(imageUrl: value) as $Val);
+    });
+  }
 }
 
 /// @nodoc
@@ -1047,13 +1056,15 @@ abstract class _$$_ArtistCopyWith<$Res> implements $ArtistCopyWith<$Res> {
       {String id,
       Biography biography,
       DateTime createdAt,
-      String imageUrl,
+      NetworkImage imageUrl,
       List<String> mangaIds,
       String name,
       DateTime updatedAt});
 
   @override
   $BiographyCopyWith<$Res> get biography;
+  @override
+  $NetworkImageCopyWith<$Res> get imageUrl;
 }
 
 /// @nodoc
@@ -1090,7 +1101,7 @@ class __$$_ArtistCopyWithImpl<$Res>
       imageUrl: null == imageUrl
           ? _value.imageUrl
           : imageUrl // ignore: cast_nullable_to_non_nullable
-              as String,
+              as NetworkImage,
       mangaIds: null == mangaIds
           ? _value._mangaIds
           : mangaIds // ignore: cast_nullable_to_non_nullable
@@ -1114,7 +1125,7 @@ class _$_Artist with DiagnosticableTreeMixin implements _Artist {
       {required this.id,
       required this.biography,
       required this.createdAt,
-      this.imageUrl = "",
+      required this.imageUrl,
       final List<String> mangaIds = const [],
       this.name = "",
       required this.updatedAt})
@@ -1130,8 +1141,7 @@ class _$_Artist with DiagnosticableTreeMixin implements _Artist {
   @override
   final DateTime createdAt;
   @override
-  @JsonKey()
-  final String imageUrl;
+  final NetworkImage imageUrl;
   final List<String> _mangaIds;
   @override
   @JsonKey()
@@ -1215,7 +1225,7 @@ abstract class _Artist implements Artist {
       {required final String id,
       required final Biography biography,
       required final DateTime createdAt,
-      final String imageUrl,
+      required final NetworkImage imageUrl,
       final List<String> mangaIds,
       final String name,
       required final DateTime updatedAt}) = _$_Artist;
@@ -1229,7 +1239,7 @@ abstract class _Artist implements Artist {
   @override
   DateTime get createdAt;
   @override
-  String get imageUrl;
+  NetworkImage get imageUrl;
   @override
   List<String> get mangaIds;
   @override
@@ -1499,9 +1509,9 @@ mixin _$MainCover {
   String get id => throw _privateConstructorUsedError;
   DateTime get createdAt => throw _privateConstructorUsedError;
   String get description => throw _privateConstructorUsedError;
-  String get image256 => throw _privateConstructorUsedError;
-  String get image512 => throw _privateConstructorUsedError;
-  String get imageSource => throw _privateConstructorUsedError;
+  NetworkImage get image256 => throw _privateConstructorUsedError;
+  NetworkImage get image512 => throw _privateConstructorUsedError;
+  NetworkImage get imageSource => throw _privateConstructorUsedError;
   String get locale => throw _privateConstructorUsedError;
   String get mangaId => throw _privateConstructorUsedError;
   DateTime get updatedAt => throw _privateConstructorUsedError;
@@ -1522,13 +1532,17 @@ abstract class $MainCoverCopyWith<$Res> {
       {String id,
       DateTime createdAt,
       String description,
-      String image256,
-      String image512,
-      String imageSource,
+      NetworkImage image256,
+      NetworkImage image512,
+      NetworkImage imageSource,
       String locale,
       String mangaId,
       DateTime updatedAt,
       String volume});
+
+  $NetworkImageCopyWith<$Res> get image256;
+  $NetworkImageCopyWith<$Res> get image512;
+  $NetworkImageCopyWith<$Res> get imageSource;
 }
 
 /// @nodoc
@@ -1571,15 +1585,15 @@ class _$MainCoverCopyWithImpl<$Res, $Val extends MainCover>
       image256: null == image256
           ? _value.image256
           : image256 // ignore: cast_nullable_to_non_nullable
-              as String,
+              as NetworkImage,
       image512: null == image512
           ? _value.image512
           : image512 // ignore: cast_nullable_to_non_nullable
-              as String,
+              as NetworkImage,
       imageSource: null == imageSource
           ? _value.imageSource
           : imageSource // ignore: cast_nullable_to_non_nullable
-              as String,
+              as NetworkImage,
       locale: null == locale
           ? _value.locale
           : locale // ignore: cast_nullable_to_non_nullable
@@ -1598,6 +1612,30 @@ class _$MainCoverCopyWithImpl<$Res, $Val extends MainCover>
               as String,
     ) as $Val);
   }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $NetworkImageCopyWith<$Res> get image256 {
+    return $NetworkImageCopyWith<$Res>(_value.image256, (value) {
+      return _then(_value.copyWith(image256: value) as $Val);
+    });
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $NetworkImageCopyWith<$Res> get image512 {
+    return $NetworkImageCopyWith<$Res>(_value.image512, (value) {
+      return _then(_value.copyWith(image512: value) as $Val);
+    });
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $NetworkImageCopyWith<$Res> get imageSource {
+    return $NetworkImageCopyWith<$Res>(_value.imageSource, (value) {
+      return _then(_value.copyWith(imageSource: value) as $Val);
+    });
+  }
 }
 
 /// @nodoc
@@ -1611,13 +1649,20 @@ abstract class _$$_MainCoverCopyWith<$Res> implements $MainCoverCopyWith<$Res> {
       {String id,
       DateTime createdAt,
       String description,
-      String image256,
-      String image512,
-      String imageSource,
+      NetworkImage image256,
+      NetworkImage image512,
+      NetworkImage imageSource,
       String locale,
       String mangaId,
       DateTime updatedAt,
       String volume});
+
+  @override
+  $NetworkImageCopyWith<$Res> get image256;
+  @override
+  $NetworkImageCopyWith<$Res> get image512;
+  @override
+  $NetworkImageCopyWith<$Res> get imageSource;
 }
 
 /// @nodoc
@@ -1658,15 +1703,15 @@ class __$$_MainCoverCopyWithImpl<$Res>
       image256: null == image256
           ? _value.image256
           : image256 // ignore: cast_nullable_to_non_nullable
-              as String,
+              as NetworkImage,
       image512: null == image512
           ? _value.image512
           : image512 // ignore: cast_nullable_to_non_nullable
-              as String,
+              as NetworkImage,
       imageSource: null == imageSource
           ? _value.imageSource
           : imageSource // ignore: cast_nullable_to_non_nullable
-              as String,
+              as NetworkImage,
       locale: null == locale
           ? _value.locale
           : locale // ignore: cast_nullable_to_non_nullable
@@ -1694,9 +1739,9 @@ class _$_MainCover with DiagnosticableTreeMixin implements _MainCover {
       {this.id = "",
       required this.createdAt,
       this.description = "",
-      this.image256 = "",
-      this.image512 = "",
-      this.imageSource = "",
+      required this.image256,
+      required this.image512,
+      required this.imageSource,
       this.locale = "",
       this.mangaId = "",
       required this.updatedAt,
@@ -1714,14 +1759,11 @@ class _$_MainCover with DiagnosticableTreeMixin implements _MainCover {
   @JsonKey()
   final String description;
   @override
-  @JsonKey()
-  final String image256;
+  final NetworkImage image256;
   @override
-  @JsonKey()
-  final String image512;
+  final NetworkImage image512;
   @override
-  @JsonKey()
-  final String imageSource;
+  final NetworkImage imageSource;
   @override
   @JsonKey()
   final String locale;
@@ -1803,9 +1845,9 @@ abstract class _MainCover implements MainCover {
       {final String id,
       required final DateTime createdAt,
       final String description,
-      final String image256,
-      final String image512,
-      final String imageSource,
+      required final NetworkImage image256,
+      required final NetworkImage image512,
+      required final NetworkImage imageSource,
       final String locale,
       final String mangaId,
       required final DateTime updatedAt,
@@ -1821,11 +1863,11 @@ abstract class _MainCover implements MainCover {
   @override
   String get description;
   @override
-  String get image256;
+  NetworkImage get image256;
   @override
-  String get image512;
+  NetworkImage get image512;
   @override
-  String get imageSource;
+  NetworkImage get imageSource;
   @override
   String get locale;
   @override
@@ -2118,4 +2160,170 @@ abstract class _Tag implements Tag {
   @override
   @JsonKey(ignore: true)
   _$$_TagCopyWith<_$_Tag> get copyWith => throw _privateConstructorUsedError;
+}
+
+NetworkImage _$NetworkImageFromJson(Map<String, dynamic> json) {
+  return _NetworkImage.fromJson(json);
+}
+
+/// @nodoc
+mixin _$NetworkImage {
+  String get originalUrl => throw _privateConstructorUsedError;
+  String get proxyUrl => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $NetworkImageCopyWith<NetworkImage> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $NetworkImageCopyWith<$Res> {
+  factory $NetworkImageCopyWith(
+          NetworkImage value, $Res Function(NetworkImage) then) =
+      _$NetworkImageCopyWithImpl<$Res, NetworkImage>;
+  @useResult
+  $Res call({String originalUrl, String proxyUrl});
+}
+
+/// @nodoc
+class _$NetworkImageCopyWithImpl<$Res, $Val extends NetworkImage>
+    implements $NetworkImageCopyWith<$Res> {
+  _$NetworkImageCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? originalUrl = null,
+    Object? proxyUrl = null,
+  }) {
+    return _then(_value.copyWith(
+      originalUrl: null == originalUrl
+          ? _value.originalUrl
+          : originalUrl // ignore: cast_nullable_to_non_nullable
+              as String,
+      proxyUrl: null == proxyUrl
+          ? _value.proxyUrl
+          : proxyUrl // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$_NetworkImageCopyWith<$Res>
+    implements $NetworkImageCopyWith<$Res> {
+  factory _$$_NetworkImageCopyWith(
+          _$_NetworkImage value, $Res Function(_$_NetworkImage) then) =
+      __$$_NetworkImageCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String originalUrl, String proxyUrl});
+}
+
+/// @nodoc
+class __$$_NetworkImageCopyWithImpl<$Res>
+    extends _$NetworkImageCopyWithImpl<$Res, _$_NetworkImage>
+    implements _$$_NetworkImageCopyWith<$Res> {
+  __$$_NetworkImageCopyWithImpl(
+      _$_NetworkImage _value, $Res Function(_$_NetworkImage) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? originalUrl = null,
+    Object? proxyUrl = null,
+  }) {
+    return _then(_$_NetworkImage(
+      originalUrl: null == originalUrl
+          ? _value.originalUrl
+          : originalUrl // ignore: cast_nullable_to_non_nullable
+              as String,
+      proxyUrl: null == proxyUrl
+          ? _value.proxyUrl
+          : proxyUrl // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$_NetworkImage with DiagnosticableTreeMixin implements _NetworkImage {
+  const _$_NetworkImage({this.originalUrl = "", this.proxyUrl = ""});
+
+  factory _$_NetworkImage.fromJson(Map<String, dynamic> json) =>
+      _$$_NetworkImageFromJson(json);
+
+  @override
+  @JsonKey()
+  final String originalUrl;
+  @override
+  @JsonKey()
+  final String proxyUrl;
+
+  @override
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+    return 'NetworkImage(originalUrl: $originalUrl, proxyUrl: $proxyUrl)';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'NetworkImage'))
+      ..add(DiagnosticsProperty('originalUrl', originalUrl))
+      ..add(DiagnosticsProperty('proxyUrl', proxyUrl));
+  }
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$_NetworkImage &&
+            (identical(other.originalUrl, originalUrl) ||
+                other.originalUrl == originalUrl) &&
+            (identical(other.proxyUrl, proxyUrl) ||
+                other.proxyUrl == proxyUrl));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, originalUrl, proxyUrl);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$_NetworkImageCopyWith<_$_NetworkImage> get copyWith =>
+      __$$_NetworkImageCopyWithImpl<_$_NetworkImage>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$_NetworkImageToJson(
+      this,
+    );
+  }
+}
+
+abstract class _NetworkImage implements NetworkImage {
+  const factory _NetworkImage(
+      {final String originalUrl, final String proxyUrl}) = _$_NetworkImage;
+
+  factory _NetworkImage.fromJson(Map<String, dynamic> json) =
+      _$_NetworkImage.fromJson;
+
+  @override
+  String get originalUrl;
+  @override
+  String get proxyUrl;
+  @override
+  @JsonKey(ignore: true)
+  _$$_NetworkImageCopyWith<_$_NetworkImage> get copyWith =>
+      throw _privateConstructorUsedError;
 }

@@ -1,4 +1,5 @@
 import { Manga, Author, Cover } from "mangadex-full-api";
+import NetworkImage from "../NetworkImage";
 
 import {
   IMangaDexTitle,
@@ -106,7 +107,7 @@ export class MangaDexAuthor implements IMangaDexAuthor {
   id: string;
   biography: Array<string>;
   createdAt: Date;
-  imageUrl: string;
+  imageUrl: NetworkImage;
   mangaIds: Array<string>;
   name: string;
   updatedAt: Date;
@@ -115,7 +116,7 @@ export class MangaDexAuthor implements IMangaDexAuthor {
     this.id = a.id;
     this.biography = a.biography;
     this.createdAt = a.createdAt;
-    this.imageUrl = a.imageUrl;
+    this.imageUrl = new NetworkImage(a.imageUrl);
     this.mangaIds = a.manga.map((val) => val.id);
     this.name = a.name;
     this.updatedAt = a.updatedAt;
@@ -126,9 +127,9 @@ export class MangaDexCover implements IMangaDexCover {
   id: string;
   createdAt: Date;
   description: string;
-  image256: string;
-  image512: string;
-  imageSource: string;
+  image256: NetworkImage;
+  image512: NetworkImage;
+  imageSource: NetworkImage;
   locale: string;
   mangaId: string;
   updatedAt: Date;
@@ -138,9 +139,9 @@ export class MangaDexCover implements IMangaDexCover {
     this.id = c.id;
     this.createdAt = c.createdAt;
     this.description = c.description;
-    this.image256 = c.image256;
-    this.image512 = c.image512;
-    this.imageSource = c.imageSource;
+    this.image256 = new NetworkImage(c.image256);
+    this.image512 = new NetworkImage(c.image512);
+    this.imageSource = new NetworkImage(c.imageSource);
     this.locale = c.locale;
     this.mangaId = c.manga.id;
     this.updatedAt = c.updatedAt;

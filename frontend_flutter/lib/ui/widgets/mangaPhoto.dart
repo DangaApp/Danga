@@ -8,8 +8,6 @@ class MangaPhoto extends StatelessWidget {
   const MangaPhoto({Key? key, required this.onPress, required this.title})
       : super(key: key);
 
-  final String proxyServer = "http://192.168.1.225:4040/image/";
-
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -23,8 +21,7 @@ class MangaPhoto extends StatelessWidget {
             Expanded(
                 child: Container(
                   color: Colors.blue,
-                  child:
-                      Image.network("$proxyServer${title.mainCover.image512}"),
+                  child: Image.network(title.mainCover.image512.proxyUrl),
                 ),
                 flex: 3),
             Expanded(

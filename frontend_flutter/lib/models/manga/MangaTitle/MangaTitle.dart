@@ -63,7 +63,7 @@ class Artist with _$Artist {
     required String id,
     required Biography biography,
     required DateTime createdAt,
-    @Default("") String imageUrl,
+    required NetworkImage imageUrl,
     @Default([]) List<String> mangaIds,
     @Default("") String name,
     required DateTime updatedAt,
@@ -97,9 +97,9 @@ class MainCover with _$MainCover {
     @Default("") String id,
     required DateTime createdAt,
     @Default("") String description,
-    @Default("") String image256,
-    @Default("") String image512,
-    @Default("") String imageSource,
+    required NetworkImage image256,
+    required NetworkImage image512,
+    required NetworkImage imageSource,
     @Default("") String locale,
     @Default("") String mangaId,
     required DateTime updatedAt,
@@ -122,4 +122,15 @@ class Tag with _$Tag {
   }) = _Tag;
 
   factory Tag.fromJson(Map<String, dynamic> json) => _$TagFromJson(json);
+}
+
+@freezed
+class NetworkImage with _$NetworkImage {
+  const factory NetworkImage({
+    @Default("") String originalUrl,
+    @Default("") String proxyUrl,
+  }) = _NetworkImage;
+
+  factory NetworkImage.fromJson(Map<String, dynamic> json) =>
+      _$NetworkImageFromJson(json);
 }

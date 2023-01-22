@@ -95,7 +95,7 @@ _$_Artist _$$_ArtistFromJson(Map<String, dynamic> json) => _$_Artist(
       id: json['id'] as String,
       biography: Biography.fromJson(json['biography'] as Map<String, dynamic>),
       createdAt: DateTime.parse(json['createdAt'] as String),
-      imageUrl: json['imageUrl'] as String? ?? "",
+      imageUrl: NetworkImage.fromJson(json['imageUrl'] as Map<String, dynamic>),
       mangaIds: (json['mangaIds'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
@@ -134,9 +134,10 @@ _$_MainCover _$$_MainCoverFromJson(Map<String, dynamic> json) => _$_MainCover(
       id: json['id'] as String? ?? "",
       createdAt: DateTime.parse(json['createdAt'] as String),
       description: json['description'] as String? ?? "",
-      image256: json['image256'] as String? ?? "",
-      image512: json['image512'] as String? ?? "",
-      imageSource: json['imageSource'] as String? ?? "",
+      image256: NetworkImage.fromJson(json['image256'] as Map<String, dynamic>),
+      image512: NetworkImage.fromJson(json['image512'] as Map<String, dynamic>),
+      imageSource:
+          NetworkImage.fromJson(json['imageSource'] as Map<String, dynamic>),
       locale: json['locale'] as String? ?? "",
       mangaId: json['mangaId'] as String? ?? "",
       updatedAt: DateTime.parse(json['updatedAt'] as String),
@@ -175,4 +176,16 @@ Map<String, dynamic> _$$_TagToJson(_$_Tag instance) => <String, dynamic>{
       'localizedName': instance.localizedName,
       'localizedDescription': instance.localizedDescription,
       'group': instance.group,
+    };
+
+_$_NetworkImage _$$_NetworkImageFromJson(Map<String, dynamic> json) =>
+    _$_NetworkImage(
+      originalUrl: json['originalUrl'] as String? ?? "",
+      proxyUrl: json['proxyUrl'] as String? ?? "",
+    );
+
+Map<String, dynamic> _$$_NetworkImageToJson(_$_NetworkImage instance) =>
+    <String, dynamic>{
+      'originalUrl': instance.originalUrl,
+      'proxyUrl': instance.proxyUrl,
     };
