@@ -2,8 +2,8 @@
 	import '../app.css';
 </script>
 
-<div class="flex flex-col h-screen bg-gray-700">
-	<div class="navbar bg-base-100">
+<div class="flex flex-col h-screen w-screen bg-gray-700">
+	<div class="navbar bg-base-100 w-screen">
 		<div class="flex-1">
 			<label for="my-drawer" class="btn btn-square btn-ghost drawer-button lg:hidden"
 				><svg
@@ -52,7 +52,7 @@
 
 	<div class="drawer drawer-mobile">
 		<input id="my-drawer" type="checkbox" class="drawer-toggle" />
-		<div class="drawer-content flex flex-col items-center justify-center">
+		<div class="drawer-content items-center scrollbar-thin">
 			<slot />
 		</div>
 		<div class="drawer-side">
