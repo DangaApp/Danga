@@ -2,7 +2,7 @@
 	import DiscoverMangaTile from '../lib/components/discoverMangaTile.svelte';
 </script>
 
-<div class="navbar bg-base-200">
+<div class="navbar bg-base-200 z-10">
 	<div class="navbar-start" />
 	<div class="navbar-end">
 		<ul class="menu menu-horizontal">
