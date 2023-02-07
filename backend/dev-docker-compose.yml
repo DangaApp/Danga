@@ -10,8 +10,8 @@ services:
       DOCKER: "true"
       ACCESS_TOKEN_SECRET: "4604b7f0201ad0cce0064fc3c73daade95d026891e9639a5086a04dc3fd5ee119d660e6c8070ce11b06f1463e8e2ca1037e129367a16a5d53d6830c9d9ad3f73"
     volumes:
-      - "C:/Users/flyer/Downloads/danga/database:/usr/src/app/data"
-      - "C:/Users/flyer/Downloads/danga/downloads:/downloads"
-      - "C:/Users/flyer/Downloads/danga/manga:/manga"
-      - "C:/Users/flyer/Downloads/danga/logs:/logs"
-      - "E:/Documents/GitHub/danga/backend/dist:/usr/src/app/src"
+      - /home/strenkml/docker/Danga/database:/usr/src/app/data
+      - /home/strenkml/docker/Danga/downloads:/downloads
+      - /home/strenkml/docker/Danga/manga:/manga
+      - /home/strenkml/docker/Danga/logs:/logs
+      - /home/strenkml/docker/Danga/backend/dist:/usr/src/app/src
