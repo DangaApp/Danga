@@ -1,5 +1,5 @@
 <script>
-	import '../app.css';
+	import '../../app.css';
 </script>
 
 <div class="flex flex-col h-screen w-screen bg-gray-700">
