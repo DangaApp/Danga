@@ -1,5 +1,7 @@
 <script>
 	import '../../app.css';
+
+	import logo from '$lib/assets/square_transparent.png';
 </script>
 
 <div class="flex flex-col h-screen w-screen bg-gray-700">
@@ -19,7 +21,8 @@
 					/></svg
 				></label
 			>
-			<p class="normal-case text-xl pl-2">Danga</p>
+			<!-- <p class="normal-case text-xl pl-2">Danga</p> -->
+			<img alt="Danga Logo" src={logo} class="h-16" />
 		</div>
 		<div class="flex-none gap-2">
 			<div class="form-control">
@@ -57,7 +60,7 @@
 		</div>
 		<div class="drawer-side">
 			<label for="my-drawer" class="drawer-overlay" />
-			<ul class="menu p-4 w-80 bg-base-300 text-base-content">
+			<ul class="menu p-4 w-64 bg-base-300 text-base-content">
 				<li><a href="/">My Manga</a></li>
 				<li><a href="/discover">Discover</a></li>
 				<li><a href="/downloads">Downloads</a></li>

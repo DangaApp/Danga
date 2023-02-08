@@ -24,19 +24,19 @@
 <img alt="Danga Logo" src={logo} class="w-1/4" />
 <div class="pt-5" />
 <div class="form-control w-full max-w-xs">
+	<p class="pb-1 text-center">Username</p>
 	<input
 		bind:value={usernameTextFieldValue}
 		type="text"
-		placeholder="USERNAME"
 		class="input input-bordered w-full max-w-xs text-center"
 	/>
 </div>
 <div class="pt-5" />
 <div class="form-control w-full max-w-xs">
+	<p class="pb-1 text-center">Password</p>
 	<input
 		bind:value={passwordTextFieldValue}
 		type="password"
-		placeholder="PASSWORD"
 		class="input input-bordered w-full max-w-xs text-center"
 	/>
 </div>

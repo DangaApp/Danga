@@ -1,11 +1,30 @@
 <script lang="ts">
 	import DiscoverMangaTile from '$lib/components/discoverMangaTile.svelte';
+
+	let pageNumber = 1;
+	const maxPages = 5;
+
+	function updatePageContent() {}
+
+	function onPageDownClick() {
+		if (pageNumber > 1) {
+			pageNumber--;
+			updatePageContent();
+		}
+	}
+
+	function onPageUpClick() {
+		if (pageNumber < maxPages) {
+			pageNumber++;
+			updatePageContent();
+		}
+	}
 </script>
 
-<div class="navbar bg-base-200 z-10">
+<div class="navbar bg-base-200 sticky top-0 z-10">
 	<div class="navbar-start" />
 	<div class="navbar-end">
-		<ul class="menu menu-horizontal">
+		<ul class="menu menu-horizontal mr-10">
 			<li tabindex="0">
 				<a>
 					View
@@ -62,8 +81,16 @@
 	</div>
 </div>
 
-<div class="grid gap-y-4 autoGrid z-0 p-4 flex-grow">
+<div class="grid gap-y-4 autoGrid z-0 p-4">
 	{#each Array(50) as _, i}
 		<DiscoverMangaTile class="" />
 	{/each}
+</div>
+
+<div class="flex flex-row justify-center bg-base-200">
+	<div class="btn-group">
+		<button class="btn btn-ghost" on:click={onPageDownClick}>«</button>
+		<button class="btn btn-ghost pointer-events-none">Page {pageNumber}</button>
+		<button class="btn btn-ghost" on:click={onPageUpClick}>»</button>
+	</div>
 </div>
