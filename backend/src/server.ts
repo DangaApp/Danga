@@ -82,7 +82,11 @@ const app = express();
 const corsWhitelist = ["http://192.168.1.3:5173", "http://192.168.1.3", "http://127.0.0.1"];
 const corsOptions: CorsOptions = {
   origin: function (origin, callback) {
-    if (origin && corsWhitelist.indexOf(origin) !== -1) {
+    if (!origin) {
+      callback(null, true);
+      return;
+    }
+    if (corsWhitelist.indexOf(origin) !== -1) {
       callback(null, true);
     } else {
       callback(new Error(`Not allowed by CORS: ${origin}`));
