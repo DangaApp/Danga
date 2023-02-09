@@ -79,7 +79,12 @@ DownloadManager.getInstance().startDownload();
 const app = express();
 
 // CORS
-app.use(cors());
+const corsOptions = {
+  origin: "http://192.168.1.3:5173",
+  optionsSuccessStatus: 200,
+  methods: "GET,POST,PATCH,DELETE",
+};
+app.use(cors(corsOptions));
 
 // Logging middleware
 app.use(loggerMiddleware.expressLogger);
