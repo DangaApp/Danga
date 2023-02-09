@@ -9,6 +9,7 @@ import * as dotenv from "dotenv";
 import path from "path";
 import passport from "passport";
 import fileUpload from "express-fileupload";
+import cors from "cors";
 
 /* -------------------------------------------------------------------------- */
 /*                                    Utils                                   */
@@ -76,6 +77,9 @@ DownloadManager.getInstance().startDownload();
 /*                               Express Config                               */
 /* -------------------------------------------------------------------------- */
 const app = express();
+
+// CORS
+app.use(cors());
 
 // Logging middleware
 app.use(loggerMiddleware.expressLogger);
