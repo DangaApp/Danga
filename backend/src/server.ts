@@ -9,7 +9,7 @@ import * as dotenv from "dotenv";
 import path from "path";
 import passport from "passport";
 import fileUpload from "express-fileupload";
-import cors from "cors";
+import cors, { CorsOptions } from "cors";
 
 /* -------------------------------------------------------------------------- */
 /*                                    Utils                                   */
@@ -79,10 +79,18 @@ DownloadManager.getInstance().startDownload();
 const app = express();
 
 // CORS
-const corsOptions = {
-  origin: "http://192.168.1.3:5173",
+const corsWhitelist = ["http://192.168.1.3:5173"];
+const corsOptions: CorsOptions = {
+  origin: function (origin, callback) {
+    if (corsWhitelist.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
   optionsSuccessStatus: 200,
   methods: "GET,POST,PATCH,DELETE",
+  credentials: true,
 };
 app.use(cors(corsOptions));
 
