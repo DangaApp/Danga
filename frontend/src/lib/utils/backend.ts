@@ -7,11 +7,35 @@ import type IJsonResponse from "$lib/interfaces/JsonResponse";
 export default abstract class Backend {
   private static hostname = "192.168.1.4";
   private static port = "5000";
+  private static cookie = "";
+
+  private static axiosInstance = axios.create({withCredentials: true, validateStatus: (status) => {
+    return status < 500 && status != 404;
+  }});
+
+  static async login(username: string, password: string): Promise<boolean> {
+    try {
+      const url = this.createURL("/auth/login");
+      const response = await this.axiosInstance.post(url, {username: username, password: password});
+
+      this.cookie = response.headers["set-cookie"]?.toString() || "";
+      const parsedRes = this.parseResponse(response);
+      
+      if (parsedRes.message == "User is already signed in") {
+        return true;
+      }
+
+      return parsedRes.success || false;
+    } catch(error) {
+      Logger.error(error, "loginRequest");
+    }
+    return false;
+  }
 
   static async getRequest(endpoint: string, queries?: IQuery): Promise<IJsonResponse | undefined> {
     try {
       const url = this.createURL(endpoint);
-      const response = await axios.get(url, {params: queries});
+      const response = await this.axiosInstance.get(url, {params: queries, headers: {cookie: this.cookie}});
       return this.parseResponse(response);
     } catch(error) {
       Logger.error(error, "getRequest");
@@ -21,7 +45,7 @@ export default abstract class Backend {
   static async postRequest(endpoint: string, body: IBody): Promise<IJsonResponse | undefined> {
     try {
       const url = this.createURL(endpoint);
-      const response = await axios.post(url, body);
+      const response = await this.axiosInstance.post(url, body);
       return this.parseResponse(response);
     } catch(error) {
       Logger.error(error, "postRequest");
@@ -31,7 +55,7 @@ export default abstract class Backend {
   static async deleteRequest(endpoint: string, body: IBody): Promise<IJsonResponse | undefined> {
     try {
       const url = this.createURL(endpoint);
-      const response = await axios.delete(url, {data: body});
+      const response = await this.axiosInstance.delete(url, {data: body});
       return this.parseResponse(response);
     } catch(error) {
       Logger.error(error, "deleteRequest");
@@ -41,7 +65,7 @@ export default abstract class Backend {
   static async patchRequest(endpoint: string, body: IBody): Promise<IJsonResponse | undefined> {
     try {
       const url = this.createURL(endpoint);
-      const response = await axios.patch(url, {data: body});
+      const response = await this.axiosInstance.patch(url, {data: body});
       return this.parseResponse(response);
     } catch(error) {
       Logger.error(error, "patchRequest");
