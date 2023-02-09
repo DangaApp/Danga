@@ -25,11 +25,10 @@ export class MangaIndex {
 
   async getTitleList(page: number, pageSize: number): Promise<MangaDexSearchResults> {
     const offset = pageSize * (page - 1);
-    const limit = pageSize * page;
 
     await this.login();
-    const res = await MFA.Manga.search({ offset: offset, limit: limit }, true);
-    const totalResults: number = await MFA.Manga.getTotalSearchResults({ offset: offset, limit: limit });
+    const res = await MFA.Manga.search({ offset: offset, limit: pageSize }, true);
+    const totalResults: number = await MFA.Manga.getTotalSearchResults({ offset: offset, limit: pageSize });
 
     const results = await this.mangaToMangaDexTitle(res);
 
@@ -38,10 +37,9 @@ export class MangaIndex {
 
   async searchTitle(searchTerm: string, page: number, pageSize: number): Promise<MangaDexSearchResults> {
     const offset = pageSize * (page - 1);
-    const limit = pageSize * page;
 
     await this.login();
-    const res = await MFA.Manga.search({ title: searchTerm, offset: offset, limit: limit });
+    const res = await MFA.Manga.search({ title: searchTerm, offset: offset, limit: pageSize });
     const totalResults: number = await MFA.Manga.getTotalSearchResults({ title: searchTerm });
 
     const results = await this.mangaToMangaDexTitle(res);
