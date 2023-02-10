@@ -2,7 +2,7 @@ import MFA from "mangadex-full-api";
 import SettingsDB from "../../providers/settings.database";
 import { MangaDexTitle, MangaDexCover, MangaDexSearchResults } from "../../models/mangas/MangaDex";
 import Sleep from "../Sleep";
-import RequestCache from "../RequestCache";
+import Cache from "../Cache";
 
 export class MangaIndex {
   private username: string;
@@ -26,14 +26,13 @@ export class MangaIndex {
 
   async getTitleList(page: number, pageSize: number): Promise<MangaDexSearchResults> {
     const offset = pageSize * (page - 1);
+    const searchTerm = "";
 
-    const requestCaches = RequestCache.getInstance();
-    if (requestCaches.hasRequest("")) {
-      const requestCache = requestCaches.getRequest("")!;
-      if (requestCache.hasPage(page)) {
-        const pageCache = requestCache.getPage(page)!;
-        return new MangaDexSearchResults(pageCache.pageContents, requestCache.itemCount);
-      }
+    const caches = Cache.getInstance();
+
+    if (!caches.hasPage(searchTerm, page)) {
+      const pageCache = caches.getPage(searchTerm, page)!;
+      return new MangaDexSearchResults(pageCache.pageCache.pageContents, pageCache.totalResult);
     }
 
     await this.login();
@@ -42,9 +41,7 @@ export class MangaIndex {
 
     const results = await this.mangaToMangaDexTitle(res);
 
-    const requestCache = requestCaches.addRequest("");
-    requestCache.setItemCount(totalResults);
-    requestCache.addPage(page, results);
+    caches.addPage(searchTerm, page, results, totalResults);
 
     return new MangaDexSearchResults(results, totalResults);
   }
@@ -52,13 +49,10 @@ export class MangaIndex {
   async searchTitle(searchTerm: string, page: number, pageSize: number): Promise<MangaDexSearchResults> {
     const offset = pageSize * (page - 1);
 
-    const requestCaches = RequestCache.getInstance();
-    if (requestCaches.hasRequest(searchTerm)) {
-      const requestCache = requestCaches.getRequest(searchTerm)!;
-      if (requestCache.hasPage(page)) {
-        const pageCache = requestCache.getPage(page)!;
-        return new MangaDexSearchResults(pageCache.pageContents, requestCache.itemCount);
-      }
+    const caches = Cache.getInstance();
+    if (!caches.hasPage(searchTerm, page)) {
+      const pageCache = caches.getPage(searchTerm, page)!;
+      return new MangaDexSearchResults(pageCache.pageCache.pageContents, pageCache.totalResult);
     }
 
     await this.login();
@@ -67,9 +61,7 @@ export class MangaIndex {
 
     const results = await this.mangaToMangaDexTitle(res);
 
-    const requestCache = requestCaches.addRequest(searchTerm);
-    requestCache.setItemCount(totalResults);
-    requestCache.addPage(page, results);
+    caches.addPage(searchTerm, page, results, totalResults);
 
     return new MangaDexSearchResults(results, totalResults);
   }
@@ -97,9 +89,27 @@ export class MangaIndex {
   }
 
   async getMultipleTitles(ids: Array<string>): Promise<Array<MangaDexTitle>> {
+    const caches = Cache.getInstance();
+
+    const nonCachedIds = ids.filter((id) => {
+      return !caches.isMangaCached(id);
+    });
+
+    const mangas: Array<MangaDexTitle> = [];
+    for (let i = 0; i < nonCachedIds.length; i++) {
+      const mangaCache = caches.getMangaCache(nonCachedIds[i])!;
+      mangas.push(mangaCache.manga);
+    }
+
     await this.login();
-    const mangas = await MFA.Manga.getMultiple(...ids);
-    return this.mangaToMangaDexTitle(mangas);
+    const uncachedUnconvertedMangas = await MFA.Manga.getMultiple(...ids);
+    const uncachedMangas = await this.mangaToMangaDexTitle(uncachedUnconvertedMangas);
+
+    caches.addMangasToCache(uncachedMangas);
+
+    mangas.push(...uncachedMangas);
+
+    return mangas;
   }
 
   private async mangaToMangaDexTitle(mangas: Array<MFA.Manga>): Promise<Array<MangaDexTitle>> {
