@@ -2,6 +2,7 @@ import MFA from "mangadex-full-api";
 import SettingsDB from "../../providers/settings.database";
 import { MangaDexTitle, MangaDexCover, MangaDexSearchResults } from "../../models/mangas/MangaDex";
 import Sleep from "../Sleep";
+import RequestCache from "../RequestCache";
 
 export class MangaIndex {
   private username: string;
@@ -26,11 +27,24 @@ export class MangaIndex {
   async getTitleList(page: number, pageSize: number): Promise<MangaDexSearchResults> {
     const offset = pageSize * (page - 1);
 
+    const requestCaches = RequestCache.getInstance();
+    if (requestCaches.hasRequest("")) {
+      const requestCache = requestCaches.getRequest("")!;
+      if (requestCache.hasPage(page)) {
+        const pageCache = requestCache.getPage(page)!;
+        return new MangaDexSearchResults(pageCache.pageContents, requestCache.itemCount);
+      }
+    }
+
     await this.login();
     const res = await MFA.Manga.search({ offset: offset, limit: pageSize }, true);
     const totalResults: number = await MFA.Manga.getTotalSearchResults({ offset: offset, limit: pageSize });
 
     const results = await this.mangaToMangaDexTitle(res);
+
+    const requestCache = requestCaches.addRequest("");
+    requestCache.setItemCount(totalResults);
+    requestCache.addPage(page, results);
 
     return new MangaDexSearchResults(results, totalResults);
   }
@@ -38,11 +52,25 @@ export class MangaIndex {
   async searchTitle(searchTerm: string, page: number, pageSize: number): Promise<MangaDexSearchResults> {
     const offset = pageSize * (page - 1);
 
+    const requestCaches = RequestCache.getInstance();
+    if (requestCaches.hasRequest(searchTerm)) {
+      const requestCache = requestCaches.getRequest(searchTerm)!;
+      if (requestCache.hasPage(page)) {
+        const pageCache = requestCache.getPage(page)!;
+        return new MangaDexSearchResults(pageCache.pageContents, requestCache.itemCount);
+      }
+    }
+
     await this.login();
     const res = await MFA.Manga.search({ title: searchTerm, offset: offset, limit: pageSize });
     const totalResults: number = await MFA.Manga.getTotalSearchResults({ title: searchTerm });
 
     const results = await this.mangaToMangaDexTitle(res);
+
+    const requestCache = requestCaches.addRequest(searchTerm);
+    requestCache.setItemCount(totalResults);
+    requestCache.addPage(page, results);
+
     return new MangaDexSearchResults(results, totalResults);
   }
 

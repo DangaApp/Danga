@@ -1,12 +1,15 @@
 import IMangaRequestCache from "../interfaces/cache/mangaRequestCache";
 import IMangaPageCache from "../interfaces/cache/mangaPageCache";
-import { IMangaDexTitle } from "../interfaces/mangaDex";
 import Time from "../utils/Time";
+import { MangaDexTitle } from "./mangas/MangaDex";
 
 export default class MangaRequestCache implements IMangaRequestCache {
   pageCache: Array<IMangaPageCache>;
+  itemCount: number;
+
   constructor(public readonly searchParam: string) {
     this.pageCache = [];
+    this.itemCount = 0;
   }
 
   hasPage(pageNumber: number): boolean {
@@ -17,7 +20,7 @@ export default class MangaRequestCache implements IMangaRequestCache {
     return this.pageCache.find((val) => val.pageNumber == pageNumber);
   }
 
-  addPage(pageNumber: number, pageContents: Array<IMangaDexTitle>): void {
+  addPage(pageNumber: number, pageContents: Array<MangaDexTitle>): void {
     this.deletePage(pageNumber);
     const newPageCache: IMangaPageCache = {
       pageNumber: pageNumber,
@@ -34,5 +37,9 @@ export default class MangaRequestCache implements IMangaRequestCache {
       return true;
     }
     return false;
+  }
+
+  setItemCount(newCount: number): void {
+    this.itemCount = newCount;
   }
 }

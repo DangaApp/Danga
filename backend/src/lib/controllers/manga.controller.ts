@@ -27,6 +27,7 @@ export async function getTitles(req: Request, res: Response) {
   if (!page || !pageSize) {
     return res.status(400).json(new JsonResponse(false, "Missing parameters"));
   }
+
   const mIndex = new MangaIndex();
   return res.json(
     new JsonResponse(true, await mIndex.getTitleList(parseInt(page.toString()), parseInt(pageSize.toString())))
