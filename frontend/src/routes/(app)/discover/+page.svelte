@@ -2,21 +2,12 @@
 	import DiscoverMangaTile from '$lib/components/discoverMangaTile.svelte';
 	import Backend from '$lib/utils/backend';
 
-	let mangaCache: Array<any> = [];
-	let cachedMangaPages: Array<number> = [];
-
 	const pageSize = 50;
 	let pageNumber = 1;
 	let totalItems = 1;
 	$: maxPages = Math.ceil(totalItems / pageSize);
 
 	async function getMangaList(): Promise<Array<any>> {
-		console.log(mangaCache);
-		console.log(cachedMangaPages);
-		if (cachedMangaPages.includes(pageNumber)) {
-			return mangaCache.slice((pageNumber - 1) * pageSize, pageSize * pageNumber);
-		}
-
 		const loggedIn = await Backend.login('admin', 'danga');
 		if (loggedIn) {
 			const res = await Backend.getRequest('/manga/titles', {
@@ -28,8 +19,6 @@
 				return [];
 			}
 			totalItems = mangas.totalResults;
-			mangaCache.push(...mangas.titles);
-			cachedMangaPages.push(pageNumber);
 			return mangas.titles;
 		}
 		return [];
@@ -126,10 +115,12 @@
 	{/await}
 </div>
 
-<div class="flex flex-row justify-center bg-base-200">
-	<div class="btn-group">
-		<button class="btn btn-ghost" on:click={onPageDownClick}>«</button>
-		<button class="btn btn-ghost pointer-events-none">Page {pageNumber}/{maxPages}</button>
-		<button class="btn btn-ghost" on:click={onPageUpClick}>»</button>
+{#await mangasPromise then mangaList}
+	<div class="flex flex-row justify-center bg-base-200">
+		<div class="btn-group">
+			<button class="btn btn-ghost" on:click={onPageDownClick}>«</button>
+			<button class="btn btn-ghost pointer-events-none">Page {pageNumber}/{maxPages}</button>
+			<button class="btn btn-ghost" on:click={onPageUpClick}>»</button>
+		</div>
 	</div>
-</div>
+{/await}
