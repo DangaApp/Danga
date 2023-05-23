@@ -79,7 +79,7 @@ DownloadManager.getInstance().startDownload();
 const app = express();
 
 // CORS
-const corsWhitelist = ["http://192.168.1.3:5173", "http://192.168.1.3", "http://127.0.0.1"];
+const corsWhitelist = ["http://192.168.1.3:5173", "http://192.168.1.3", "http://127.0.0.1", , "http://localhost"];
 const corsOptions: CorsOptions = {
   origin: function (origin, callback) {
     if (!origin) {
