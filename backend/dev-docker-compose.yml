@@ -14,4 +14,3 @@ services:
       - /home/strenkml/dockers/danga/Danga/downloads:/downloads
       - /home/strenkml/dockers/danga/Danga/manga:/manga
       - /home/strenkml/dockers/danga/Danga/logs:/logs
-      - /home/strenkml/dockers/danga/Danga/backend/dist:/usr/src/app/s
