@@ -7,7 +7,7 @@
     "run": "nodemon",
     "runprod": "node /usr/src/app/server.js",
     "rundev": "node /usr/src/app/src/server.js",
-    "build": "tsc -w",
+    "build": "npx tsc",
     "docs": "npx typedoc --entryPointStrategy expand ./src --name Danga",
     "lint": "npx eslint . --fix"
   },
