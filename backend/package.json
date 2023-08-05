@@ -1,7 +1,8 @@
 {
-  "name": "danga",
+  "name": "danga-backend",
   "version": "1.0.0",
-  "description": "Manga Downloader",
+  "description": "backend for Danga",
+  "private": true,
   "main": "dist/server.js",
   "scripts": {
     "run": "nodemon",
@@ -12,7 +13,7 @@
     "lint": "npx eslint . --fix"
   },
   "author": "Matt Strenk",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "dependencies": {
     "archiver": "^5.3.1",
     "axios": "^0.26.1",

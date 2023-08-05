@@ -1,0 +1,9 @@
+{
+  "name": "danga",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared"
+  ]
+}
