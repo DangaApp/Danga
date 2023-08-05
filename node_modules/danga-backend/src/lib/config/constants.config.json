@@ -1,0 +1,13 @@
+{
+  "pleaseLogin": "Please login",
+  "incorrectCredentialsError": "Invalid username or password",
+  "userExists": "User already exists",
+  "authRequired": "Access Denied: Need to authenticate",
+  "alreadySignedIn": "User is already signed in",
+  "userCreated": "User has been created",
+  "loginSuccess": "Login successful",
+  "logoutError": "Error logging out",
+  "logoutSuccess": "Successfully logged out",
+  "insufficientPerms": "Missing permissions",
+  "backendOnline": "The backend is online!"
+}
