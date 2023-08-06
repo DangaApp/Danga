@@ -1,7 +1,0 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-.autoGrid {
-  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-}
