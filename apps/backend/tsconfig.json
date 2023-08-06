@@ -12,5 +12,8 @@
   ],
   "compilerOptions": {
     "esModuleInterop": true
+  },
+  "typedocOptions": {
+    "out": "./docs",
   }
 }
