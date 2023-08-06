@@ -5,7 +5,7 @@ import path from "path";
 
 import Time from "../Time";
 import { IJobState, IJobInfo } from "../../interfaces/downloader";
-import { Logger } from "../Logger";
+import Stumper from "stumper";
 import DownloadsDB from "../../providers/downloads.database";
 
 export default class Job {
@@ -40,20 +40,20 @@ export default class Job {
     return new Promise<IJobState>((resolve, reject) => {
       if (!this.activeDownload && !this.completed && !this.errored) {
         this.downloadObj = https.get(this.url, (res) => {
-          Logger.debug(`Downloading ${this.url}`, "DownloadJob");
+          Stumper.debug(`Downloading ${this.url}`, "DownloadJob");
           const filePath = fs.createWriteStream(path.resolve(this.downloadDestination, `${this.name}.png`));
           res.pipe(filePath);
           filePath.on("finish", () => {
             this.setComplete();
             filePath.close();
-            Logger.info(`Download Completed for ${this.url}`, "DownloadJob");
+            Stumper.info(`Download Completed for ${this.url}`, "DownloadJob");
             this.updateDB();
             resolve(this.getState());
           });
 
           filePath.on("error", (err: Error) => {
             this.setError(err.message);
-            Logger.error(`Error downloading ${this.url}: ${err}`, "DownloadJob");
+            Stumper.error(`Error downloading ${this.url}: ${err}`, "DownloadJob");
             this.updateDB();
             reject(this.getState());
           });
@@ -71,7 +71,7 @@ export default class Job {
       this.updateDB();
       this.downloadObj.end();
     }
-    Logger.info(`Download Stopped for ${this.url}`, "DownloadJob");
+    Stumper.info(`Download Stopped for ${this.url}`, "DownloadJob");
   }
 
   private setError(reason: string) {

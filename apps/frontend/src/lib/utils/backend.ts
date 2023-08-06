@@ -1,4 +1,4 @@
-import Logger from './Logger';
+import Stumper from 'stumper';
 import axios, { type AxiosResponse } from 'axios';
 
 import type IJsonResponse from '$lib/interfaces/JsonResponse';
@@ -32,7 +32,7 @@ export default abstract class Backend {
 
 			return parsedRes.success || false;
 		} catch (error) {
-			Logger.error(error, 'loginRequest');
+			Stumper.error(error, 'loginRequest');
 		}
 		return false;
 	}
@@ -46,7 +46,7 @@ export default abstract class Backend {
 			});
 			return this.parseResponse(response);
 		} catch (error) {
-			Logger.error(error, 'getRequest');
+			Stumper.error(error, 'getRequest');
 		}
 	}
 
@@ -56,7 +56,7 @@ export default abstract class Backend {
 			const response = await this.axiosInstance.post(url, body);
 			return this.parseResponse(response);
 		} catch (error) {
-			Logger.error(error, 'postRequest');
+			Stumper.error(error, 'postRequest');
 		}
 	}
 
@@ -66,7 +66,7 @@ export default abstract class Backend {
 			const response = await this.axiosInstance.delete(url, { data: body });
 			return this.parseResponse(response);
 		} catch (error) {
-			Logger.error(error, 'deleteRequest');
+			Stumper.error(error, 'deleteRequest');
 		}
 	}
 
@@ -76,7 +76,7 @@ export default abstract class Backend {
 			const response = await this.axiosInstance.patch(url, { data: body });
 			return this.parseResponse(response);
 		} catch (error) {
-			Logger.error(error, 'patchRequest');
+			Stumper.error(error, 'patchRequest');
 		}
 	}
 

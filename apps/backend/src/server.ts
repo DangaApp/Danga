@@ -12,11 +12,6 @@ import fileUpload from "express-fileupload";
 import cors, { CorsOptions } from "cors";
 
 /* -------------------------------------------------------------------------- */
-/*                                    Utils                                   */
-/* -------------------------------------------------------------------------- */
-import { Logger } from "./lib/utils/Logger";
-
-/* -------------------------------------------------------------------------- */
 /*                                 Exceptions                                 */
 /* -------------------------------------------------------------------------- */
 import { MissingAccessTokenSecretException } from "./lib/exceptions/GeneralExceptions";
@@ -38,6 +33,12 @@ const loggerMiddleware = LoggerMiddleware.getInstance();
 if (process.env.DOCKER != "true") {
   dotenv.config({ path: path.resolve(process.cwd(), "src/lib/config/.env") });
 }
+
+/* -------------------------------------------------------------------------- */
+/*                                 Log Config                                 */
+/* -------------------------------------------------------------------------- */
+import Stumper, { LOG_LEVEL } from "stumper";
+Stumper.setConfig({ logLevel: LOG_LEVEL.ALL });
 
 /* -------------------------------------------------------------------------- */
 /*                                 Log Rotator                                */
@@ -79,7 +80,7 @@ DownloadManager.getInstance().startDownload();
 const app = express();
 
 // CORS
-const corsWhitelist = ["http://192.168.1.3:5173", "http://192.168.1.3", "http://127.0.0.1", , "http://localhost"];
+const corsWhitelist = ["http://192.168.1.3:5173", "http://192.168.1.3", "http://127.0.0.1", "http://localhost"];
 const corsOptions: CorsOptions = {
   origin: function (origin, callback) {
     if (!origin) {
@@ -154,5 +155,5 @@ app.use("/api/debug", debugRouter.router);
 /*                              Start Express App                             */
 /* -------------------------------------------------------------------------- */
 app.listen(expressConfig.port, expressConfig.host, () =>
-  Logger.info(`Running on port ${expressConfig.port}`, "express")
+  Stumper.info(`Running on port ${expressConfig.port}`, "express")
 );

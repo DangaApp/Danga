@@ -1,7 +1,7 @@
 import axios from "axios";
 
 import Notification from "./Notification";
-import { Logger } from "../../utils/Logger";
+import Stumper from "stumper";
 import Field from "./Field";
 
 export default class Discord extends Notification {
@@ -21,7 +21,7 @@ export default class Discord extends Notification {
     axios
       .post(this.webhookURL, JSON.stringify(params), { headers: { "content-type": "application/json" } })
       .then((res) => {
-        Logger.info(res, "Discord Notification");
+        Stumper.info(res, "Discord Notification");
       });
   }
 

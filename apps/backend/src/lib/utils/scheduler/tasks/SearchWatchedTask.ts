@@ -1,5 +1,3 @@
-import _ from "lodash";
-
 import Task from "../Task";
 
 import WatchedMangaDB from "../../../providers/watchedManga.database";

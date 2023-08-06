@@ -6,7 +6,7 @@ import { TRANSACTION_TYPE } from "../../interfaces/transactionID";
 
 import Files from "../Files";
 import Time from "../Time";
-import { Logger } from "../Logger";
+import Stumper from "stumper";
 
 import SettingsDB from "../../providers/settings.database";
 import UsersDB from "../../providers/users.database";
@@ -36,7 +36,7 @@ export function restore(backupZipPath: string): string {
       }
     });
 
-    Logger.info(
+    Stumper.info(
       `Starting DB restore for the following databases: ${dbsToRestore.map((db) => db.name).join(", ")}`,
       "DB Restore"
     );
@@ -51,7 +51,7 @@ export function restore(backupZipPath: string): string {
     });
 
     Files.deleteDirectory(unzipPath, "Cleaning up unzipped restore files");
-    Logger.info(
+    Stumper.info(
       `Successfully restored the following DBs: ${dbsToRestore.map((db) => db.name).join(", ")}`,
       "DB Restore"
     );
@@ -79,7 +79,7 @@ function restoreDB(dbName: BACKUPABLE_DBS, restoreString: string): void {
   }
 
   if (db) {
-    Logger.info(`Restoring ${dbName}`, "DB Restore");
+    Stumper.info(`Restoring ${dbName}`, "DB Restore");
     db.import(restoreString, true);
   }
 }

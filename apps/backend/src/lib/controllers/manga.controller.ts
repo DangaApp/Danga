@@ -1,9 +1,9 @@
 import { Response, Request } from "express";
+import Stumper from "stumper";
 
 import { Sources } from "../sources/Sources";
 import JsonResponse from "../models/JsonResponse";
 import WatchedManga from "../providers/watchedManga.database";
-import { Logger } from "../utils/Logger";
 import { FileScannerTask } from "../utils/scheduler/tasks/FileScannerTask";
 import LocalMangaDB from "../providers/localManga.database";
 import { MangaIndex } from "../utils/allMangaDB/mangadex";
@@ -154,9 +154,9 @@ export function getWatching(req: Request, res: Response) {
 
 export function forceScan(req: Request, res: Response) {
   const scanningTask = new FileScannerTask();
-  Logger.debug("Forced local manga scan started", "mangaController forceScan");
+  Stumper.debug("Forced local manga scan started", "mangaController forceScan");
   scanningTask.run().then(() => {
-    Logger.debug("Forced local manga scan complete", "mangaController forceScan");
+    Stumper.debug("Forced local manga scan complete", "mangaController forceScan");
   });
   res.json(new JsonResponse(true, "Scan started"));
 }

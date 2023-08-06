@@ -2,7 +2,7 @@ import { Response, Request } from "express";
 import bcrypt from "bcrypt";
 
 import UsersDB from "../providers/users.database";
-import { Logger } from "../utils/Logger";
+import Stumper from "stumper";
 import JsonResponse from "../models/JsonResponse";
 import * as constants from "../config/constants.config.json";
 import { ROLES } from "../config/authentication.config.json";
@@ -40,7 +40,7 @@ export async function register(req: Request, res: Response) {
       return res.status(400).json(new JsonResponse(false, constants.userExists));
     }
   } catch (err) {
-    Logger.error(err, "userRegister");
+    Stumper.error(err, "userRegister");
   }
 }
 
@@ -51,7 +51,7 @@ export async function login(req: Request, res: Response) {
 export function logout(req: Request, res: Response) {
   req.logOut((err) => {
     if (err) {
-      Logger.error(err?.message, "userLogout");
+      Stumper.error(err?.message, "userLogout");
       res.status(400);
       res.json(new JsonResponse(false, constants.logoutError));
       return;

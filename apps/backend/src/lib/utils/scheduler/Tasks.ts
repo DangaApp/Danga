@@ -1,7 +1,7 @@
 import schedule from "node-schedule";
 
 import { FileScannerTask } from "./tasks/FileScannerTask";
-import { Logger } from "../Logger";
+import Stumper from "stumper";
 
 export class Tasks {
   static instance: Tasks;
@@ -25,19 +25,19 @@ export class Tasks {
       this.jobs.push(job);
 
       job.on("run", () => {
-        Logger.info(`Starting task: ${task.Name}`);
+        Stumper.info(`Starting task: ${task.Name}`);
       });
 
       job.on("canceled", () => {
-        Logger.warning(`Task ${task.Name} cancelled!`);
+        Stumper.warning(`Task ${task.Name} cancelled!`);
       });
 
       job.on("error", (err) => {
-        Logger.error(`Task ${task.Name} error: ${err}`);
+        Stumper.error(`Task ${task.Name} error: ${err}`);
       });
 
       job.on("success", () => {
-        Logger.info(`Task ${task.Name} completed successfully!`);
+        Stumper.info(`Task ${task.Name} completed successfully!`);
       });
     }
   }

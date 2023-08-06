@@ -3,7 +3,7 @@ import archiver from "archiver";
 import path from "path";
 import unzip from "unzipper";
 
-import { Logger } from "./Logger";
+import Stumper from "stumper";
 import File from "../models/File";
 
 export default abstract class Files {
@@ -25,14 +25,14 @@ export default abstract class Files {
    * @param reason - The reason for deleting the directory
    */
   static deleteDirectory(dirPath: string, reason: string): void {
-    Logger.info(`Deleting directory: ${dirPath}. Reason: ${reason}`);
+    Stumper.info(`Deleting directory: ${dirPath}. Reason: ${reason}`);
     try {
       fs.rmSync(path.join(dirPath, ".."), { recursive: true });
     } catch (err) {
       if (err instanceof Error) {
-        Logger.error(`${err.name}: ${err.message}`, "deleteDirectory");
+        Stumper.error(`${err.name}: ${err.message}`, "deleteDirectory");
       } else {
-        Logger.error(`Tried deleting directory: ${dirPath}. Reason: ${reason}`, "deleteDirectory");
+        Stumper.error(`Tried deleting directory: ${dirPath}. Reason: ${reason}`, "deleteDirectory");
       }
     }
   }
@@ -51,18 +51,18 @@ export default abstract class Files {
       const archive = archiver("zip", { zlib: { level: 9 } });
 
       output.on("close", () => {
-        Logger.info(`${inPath} is zipped to ${outDir}/${archiveName}`);
+        Stumper.info(`${inPath} is zipped to ${outDir}/${archiveName}`);
         resolve(`${outDir}/${archiveName}`);
       });
 
       archive.on("warning", (err) => {
         reject(err);
-        Logger.warning(`Issue zipping directory ${inPath}: ${err.message}`, "Archiver");
+        Stumper.warning(`Issue zipping directory ${inPath}: ${err.message}`, "Archiver");
       });
 
       archive.on("error", (err) => {
         reject(err);
-        Logger.error(`Issue zipping directory ${inPath}: ${err.message}`, "Archiver");
+        Stumper.error(`Issue zipping directory ${inPath}: ${err.message}`, "Archiver");
       });
 
       // Perform the archive
@@ -89,14 +89,14 @@ export default abstract class Files {
    * @param reason - The reason that the file is to be deleted
    */
   static deleteFile(filePath: string, reason: string): void {
-    Logger.info(`Deleting file: ${path}. Reason: ${reason}`);
+    Stumper.info(`Deleting file: ${path}. Reason: ${reason}`);
     try {
       fs.unlinkSync(filePath);
     } catch (err) {
       if (err instanceof Error) {
-        Logger.error(`${err.name}: ${err.message}`, "deleteFile");
+        Stumper.error(`${err.name}: ${err.message}`, "deleteFile");
       } else {
-        Logger.error(`Tried deleting file: ${filePath}. Reason: ${reason}`, "deleteFile");
+        Stumper.error(`Tried deleting file: ${filePath}. Reason: ${reason}`, "deleteFile");
       }
     }
   }
@@ -108,14 +108,14 @@ export default abstract class Files {
    * @param destPath - The destination path of the file being moved
    */
   static moveFile(srcPath: string, destPath: string): void {
-    Logger.info(`Moving file: ${srcPath} to ${destPath}`, "moveFile");
+    Stumper.info(`Moving file: ${srcPath} to ${destPath}`, "moveFile");
     try {
       fs.renameSync(srcPath, destPath);
     } catch (err) {
       if (err instanceof Error) {
-        Logger.error(`${err.name}: ${err.message}`, "moveFile");
+        Stumper.error(`${err.name}: ${err.message}`, "moveFile");
       } else {
-        Logger.error(`Failed moving ${srcPath} to ${destPath}`, "moveFile");
+        Stumper.error(`Failed moving ${srcPath} to ${destPath}`, "moveFile");
       }
     }
   }
@@ -127,14 +127,14 @@ export default abstract class Files {
    * @param destPath - The destination path of the file being copied
    */
   static copyFile(srcPath: string, destPath: string): void {
-    Logger.info(`Copying ${srcPath} to ${destPath}`, "copyFile");
+    Stumper.info(`Copying ${srcPath} to ${destPath}`, "copyFile");
     try {
       fs.copyFileSync(srcPath, destPath, fs.constants.COPYFILE_EXCL);
     } catch (err) {
       if (err instanceof Error) {
-        Logger.error(`${err.name}: ${err.message}`, "copyFile");
+        Stumper.error(`${err.name}: ${err.message}`, "copyFile");
       } else {
-        Logger.error(`Failed copying ${srcPath} to ${destPath}`, "copyFile");
+        Stumper.error(`Failed copying ${srcPath} to ${destPath}`, "copyFile");
       }
     }
   }

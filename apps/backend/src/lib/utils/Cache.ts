@@ -1,5 +1,5 @@
 import MangaRequestCache from "../models/MangaRequestCache";
-import { Logger } from "./Logger";
+import Stumper from "stumper";
 import IMangaCache from "../interfaces/cache/mangaCache";
 import { MangaDexTitle } from "../models/mangas/MangaDex";
 import Time from "./Time";
@@ -122,12 +122,12 @@ export default class Cache {
 
   // Cache clearing methods
   clearRequestCache(): void {
-    Logger.warning("Clearing Request Cache", "clearRequestCache");
+    Stumper.warning("Clearing Request Cache", "clearRequestCache");
     this.mangaRequestCaches = [];
   }
 
   clearMangaCache(): void {
-    Logger.warning("Clearing Manga Cache", "clearMangaCache");
+    Stumper.warning("Clearing Manga Cache", "clearMangaCache");
     this.mangaCache = [];
   }
 

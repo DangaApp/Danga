@@ -1,5 +1,5 @@
 import Job from "./Job";
-import { Logger } from "../Logger";
+import Stumper from "stumper";
 import Sleep from "../Sleep";
 import Time from "../Time";
 import { IPageQueueState, IJobState, IPageQueueInfo, IJobInfo } from "../../interfaces/downloader";
@@ -84,7 +84,7 @@ export default class PageQueue {
 
   addJob(name: string, url: string) {
     const job = new Job(this.name, name, url, this.downloadDir);
-    Logger.debug(`Job added. ${job.toString()}`);
+    Stumper.debug(`Job added. ${job.toString()}`);
     this.queue.push(job);
   }
 

@@ -1,5 +1,11 @@
-import { LOG_LEVEL, OUTPUT_TYPE } from "../../utils/Logger";
+import { LOG_LEVEL } from "stumper";
 import { ArchiveFileEndings } from "../../models/db/settings";
+
+// TODO: Move to own file or add file functionality to stumper
+enum OUTPUT_TYPE {
+  CONSOLE,
+  FILE,
+}
 
 export interface IMediaManagementSettings {
   dirSaveFormat: string;

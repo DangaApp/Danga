@@ -5,9 +5,15 @@ import JsonResponse from "../models/JsonResponse";
 import { Setting, SettingsValidationErrors, ArchiveFileEndings } from "../models/db/settings";
 import { StringValidation, NumberValidation, EnumValidation } from "../validation/Validation";
 import { IStringValidationOptions, INumberValidationOptions, IEnumValidationOptions } from "../interfaces/validation";
-import { LOG_LEVEL, OUTPUT_TYPE } from "../utils/Logger";
+import { LOG_LEVEL } from "stumper";
 import { getFieldsFromNotificationType, NOTIFICATION_TYPES, notificationTypeToObject } from "../utils/notifications";
 import NotificationDB from "../providers/notifications.database";
+
+// TODO: Move to own file or add file functionality to stumper
+enum OUTPUT_TYPE {
+  CONSOLE,
+  FILE,
+}
 
 export function getMediaManagement(req: Request, res: Response) {
   const db = getDbInstance();

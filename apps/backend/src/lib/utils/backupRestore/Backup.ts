@@ -6,7 +6,7 @@ import WatchedMangaDB from "../../providers/watchedManga.database";
 
 import Files from "../Files";
 import Time from "../Time";
-import { Logger } from "../Logger";
+import Stumper from "stumper";
 
 import { BACKUPABLE_DBS, BackupRestoreTransactionIDs } from "./common";
 import { TRANSACTION_TYPE } from "../../interfaces/transactionID";
@@ -30,13 +30,13 @@ function backupDB(dbName: BACKUPABLE_DBS, outDir: string): void {
     const fileName = `${Time.getBackupFormattedDate()}_${dbName}.json`;
     const outPath = path.join(outDir, fileName);
 
-    Logger.info(`Backing up db: ${dbName}`, "DB Backup");
+    Stumper.info(`Backing up db: ${dbName}`, "DB Backup");
     Files.writeStringToFile(exportStr, outPath, true);
   }
 }
 
 export function backupSpecificDBs(outDir: string, ...dbs: BACKUPABLE_DBS[]): string {
-  Logger.info(`Starting backup for following DBs: ${dbs.join(", ")}`, "DB Backup");
+  Stumper.info(`Starting backup for following DBs: ${dbs.join(", ")}`, "DB Backup");
 
   const transIds = BackupRestoreTransactionIDs.getInstance();
 
@@ -53,7 +53,7 @@ export function backupSpecificDBs(outDir: string, ...dbs: BACKUPABLE_DBS[]): str
     const zipFileName = `${Time.getBackupFormattedDateWithTime()}.zip`;
     Files.zipDirectory(tmpDir, outDir, zipFileName);
     Files.deleteDirectory(tmpDir, "Deleting temporary backup directory");
-    Logger.info(
+    Stumper.info(
       `Successfully backed up DBs: ${dbs.join(", ")}. Backup can be found here: ${path.join(outDir, zipFileName)}`,
       "DB Backup"
     );

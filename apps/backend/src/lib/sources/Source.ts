@@ -3,7 +3,7 @@ import ChapterSource from "../models/mangas/ChapterSource";
 import Page from "../models/mangas/Page";
 import Title from "../models/mangas/Title";
 
-import { Logger } from "../utils/Logger";
+import Stumper from "stumper";
 import Time from "../utils/Time";
 
 export abstract class Source {
@@ -54,17 +54,17 @@ export abstract class Source {
     }
     // Return the cached Mangas
     if (this.mangasCache.length > 0 && !forceDownload) {
-      Logger.debug("Sending cached titles");
+      Stumper.debug("Sending cached titles");
       return this.mangasCache;
     }
-    Logger.debug("Downloading titles");
+    Stumper.debug("Downloading titles");
 
     // Download the manga list since the cache was empty
     try {
       this.mangasCache = await this.fetchTitles();
       this.timeOfLastUpdate = Time.getCurrentTime().getTime();
     } catch (err) {
-      Logger.error(err, "getTitles");
+      Stumper.error(err, "getTitles");
     }
     return this.mangasCache;
   }

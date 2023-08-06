@@ -24,9 +24,10 @@ export function notificationTypeToObject(
 
 export function getFieldsFromNotificationType(type: NOTIFICATION_TYPES): Array<Field> | undefined {
   switch (type) {
-    case NOTIFICATION_TYPES.DISCORD:
+    case NOTIFICATION_TYPES.DISCORD: {
       const notif = new Discord("", "", "", "");
       return notif.getUIFields();
+    }
     default:
       return undefined;
   }

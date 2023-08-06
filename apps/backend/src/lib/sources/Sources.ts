@@ -7,7 +7,7 @@ import Title from "../models/mangas/Title";
 import Chapter from "../models/mangas/Chapter";
 import Page from "../models/mangas/Page";
 
-import { Logger } from "../utils/Logger";
+import Stumper from "stumper";
 import DownloadManager from "../utils/downloader/DownloadManager";
 
 import { retrieveAndReplaceDir, retrieveAndReplaceFile } from "../utils/namingFormat/namingFormat";
@@ -194,11 +194,11 @@ export abstract class Sources {
             return reject("Failed to create page queue");
           }
 
-          Logger.debug(`Downloading ${pages.length}`, "Download Chapter");
+          Stumper.debug(`Downloading ${pages.length}`, "Download Chapter");
 
           for (let i = 0; i < pages.length; i++) {
             const page = pages[i];
-            Logger.debug(`Adding job for page ${page.pageNumber} to queue ${queueName}`, "Download Chapter");
+            Stumper.debug(`Adding job for page ${page.pageNumber} to queue ${queueName}`, "Download Chapter");
             pageQueue.addJob(page.pageNumber.toString(), page.url);
           }
           pageQueue.setReady();

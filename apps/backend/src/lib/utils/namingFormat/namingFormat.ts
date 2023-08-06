@@ -6,7 +6,7 @@ import NamingFormatTypes from "./NamingFormatTypes";
 import SettingsDB from "../../providers/settings.database";
 import File from "../../models/File";
 import { IFileInfo } from "../../interfaces/namingFormatType";
-import { Logger } from "../Logger";
+import Stumper from "stumper";
 
 function replacePathWithInfo(
   manga: MangaDexTitle,
@@ -42,9 +42,10 @@ function getValueFromIdentifer(
       return chapterTitle;
     case "%CHAPTER_NUM%":
       return chapterNumber;
-    case "%AUTHOR%":
+    case "%AUTHOR%": {
       const authorName = manga.authors[0].name.split(" ");
       return authorName[authorName.length - 1];
+    }
     case "%YEAR%":
       return manga.year;
     default:
@@ -81,7 +82,7 @@ export function pathToInfo(file: File): IFileInfo | undefined {
   const filePaths = _.pull(fullFilePath.split("/"), "");
 
   if (filePaths.length != dirFormatPaths.length) {
-    Logger.error("The expected path and the actual path are not the same length");
+    Stumper.error("The expected path and the actual path are not the same length");
     return undefined;
   }
 
@@ -110,11 +111,12 @@ export function pathToInfo(file: File): IFileInfo | undefined {
           case "%TITLE%":
             info.mangaTitle = match;
             break;
-          case "%CHAPTER_TITLE%":
+          case "%CHAPTER_TITLE%": {
             info.chapterTitle = match;
             const num = match.match(/[0-9]+$/);
             info.chapterNumber = num ? parseInt(num[0].toString()) : undefined;
             break;
+          }
           case "%CHAPTER_NUM%":
             info.chapterNumber = parseInt(match);
             break;

@@ -4,7 +4,7 @@ import Task from "../Task";
 import Files from "../../Files";
 import LocalMangaDB from "../../../providers/localManga.database";
 import { pathToInfo } from "../../namingFormat/namingFormat";
-import { Logger } from "../../Logger";
+import Stumper from "stumper";
 import { sanitizeName } from "../../allMangaDB/util";
 import { MangaIndex } from "../../allMangaDB/mangadex";
 
@@ -29,12 +29,12 @@ export class FileScannerTask extends Task {
       const file = files[i];
       file.path = file.path.replace(mangaDir, "");
       if (!supportedExtensions.includes(path.parse(file.fileName).ext)) {
-        Logger.warning(`${file.toString()} is not one of the supported file extensions`, "File Scanner");
+        Stumper.warning(`${file.toString()} is not one of the supported file extensions`, "File Scanner");
         continue;
       }
       const info = pathToInfo(file);
       if (info && info.formatNotMatched == true) {
-        Logger.warning(`${file.toString()} does not match expected file structure`, "File Scanner");
+        Stumper.warning(`${file.toString()} does not match expected file structure`, "File Scanner");
         continue;
       }
 
