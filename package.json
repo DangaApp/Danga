@@ -24,6 +24,7 @@
     "node-schedule": "^2.1.1",
     "passport": "^0.6.0",
     "passport-local": "^1.0.0",
+    "prettier-plugin-svelte": "^3.1.2",
     "puppeteer": "^21.0.1",
     "stumper": "^1.0.2",
     "tslib": "^2.3.0",
@@ -33,6 +34,7 @@
     "@angular-devkit/core": "^16.1.8",
     "@angular-devkit/schematics": "^16.1.8",
     "@nx/esbuild": "17.2.6",
+    "@nx/eslint": "17.2.6",
     "@nx/eslint-plugin": "17.2.6",
     "@nx/jest": "17.2.6",
     "@nx/js": "17.2.6",
@@ -73,7 +75,6 @@
     "typedoc": "^0.24.8",
     "typedoc-plugin-rename-defaults": "^0.6.5",
     "typescript": "5.2.2",
-    "vite": "^4.4.8",
-    "@nx/eslint": "17.2.6"
+    "vite": "^4.4.8"
   }
 }
