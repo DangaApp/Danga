@@ -1,5 +1,5 @@
-import { Request, Response, NextFunction } from "express";
-import Stumper from "stumper";
+import { Request, Response, NextFunction } from 'express';
+import Stumper from 'stumper';
 
 export default class LoggerMiddleware {
   private static instance: LoggerMiddleware;
@@ -14,7 +14,7 @@ export default class LoggerMiddleware {
   }
 
   expressLogger(req: Request, res: Response, next: NextFunction): void {
-    Stumper.httpLog(req.method, req.url, res.statusCode);
+    Stumper.info(`[${req.method}] ${req.url}:  status code: ${res.statusCode}`);
     next();
   }
 }

@@ -23,20 +23,8 @@
     },
     {
       "files": ["*.ts", "*.tsx"],
-      "extends": [
-        "plugin:@nx/typescript",
-        "plugin:@typescript-eslint/recommended"
-      ],
-      "rules": {
-        "camelcase": "off",
-        "no-unreachable": "warn",
-        "no-empty-function": "off",
-        "linebreak-style": ["error", "windows"],
-        "@typescript-eslint/no-empty-function": "off",
-        "@typescript-eslint/no-unused-vars": "warn",
-        "@typescript-eslint/no-explicit-any": "off",
-        "no-async-promise-executor": "off"
-      }
+      "extends": ["plugin:@nx/typescript"],
+      "rules": {}
     },
     {
       "files": ["*.js", "*.jsx"],

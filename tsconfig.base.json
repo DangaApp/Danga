@@ -8,14 +8,14 @@
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "importHelpers": true,
-    "target": "es2016",
+    "target": "es2015",
     "module": "esnext",
     "lib": ["es2020", "dom"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@danga/shared": ["libs/shared/src/index.ts"]
+      "@danga/shared": ["lib/shared/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
