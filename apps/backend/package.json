@@ -12,12 +12,14 @@
   "dependencies": {
     "@shared": "workspace:*",
     "drizzle-orm": "^0.36.4",
-    "drizzle-orm-sqlite": "^0.16.1",
     "fastify": "^5.1.0",
+    "mangadex-full-api": "^6.0.0",
     "sqlite3": "^5.1.7"
   },
   "devDependencies": {
+    "@types/node": "^22.9.3",
     "drizzle-kit": "^0.28.1",
-    "typescript": "^5.0.0"
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.7.2"
   }
 }
