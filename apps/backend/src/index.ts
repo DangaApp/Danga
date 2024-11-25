@@ -1,21 +1,50 @@
 import Fastify from "fastify";
+import fastifyJwt from "@fastify/jwt";
+import { authRoutes } from "./routes/auth/auth.routes";
+import { authSchemas } from "./routes/auth/auth.schema";
+
+// Load .env file if not in production
+if (process.env.NODE_ENV !== "production") {
+  require("dotenv").config();
+}
 
 const app = Fastify();
 
-// Define a basic route
-app.get("/", async (request, reply) => {
-  return { message: "Hello, Fastify!" };
+// Register JWT plugin
+app.register(fastifyJwt, {
+  secret: process.env.JWT_SECRET || "secret",
 });
 
-// Start the server
-const start = async () => {
-  try {
-    await app.listen({ port: 3000 });
-    console.log("Server running at http://localhost:3000/");
-  } catch (err) {
-    app.log.error(err);
+app.decorate("authorize", (roles: string[]) => {
+  return async (request: any, reply: any) => {
+    try {
+      await request.jwtVerify();
+      if (!roles.includes(request.user.role)) {
+        reply.code(403).send({ error: "Forbidden" });
+      }
+    } catch (err) {
+      reply.code(401).send({ error: "Unauthorized" });
+    }
+  };
+});
+
+// Register routes
+const apiRoutePrefix = "/api";
+app.get(`${apiRoutePrefix}`, (request, reply) => {
+  return { message: "Welcome to the Danga API!" };
+});
+app.register(authRoutes, { prefix: `${apiRoutePrefix}/auth` });
+
+// Register Schemas
+for (let schema of [...authSchemas]) {
+  app.addSchema(schema);
+}
+
+const port = parseInt(process.env.PORT || "3000", 10);
+app.listen({ port: port }, (err) => {
+  if (err) {
+    console.error(err);
     process.exit(1);
   }
-};
-
-start();
+  console.log(`Server is running on http://localhost:${port}`);
+});
