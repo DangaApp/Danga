@@ -11,7 +11,9 @@
     "build:clean": "rm -rf dist; npm run build",
     "lint": "npx eslint .",
     "lint:fix": "npx eslint . --fix",
-    "format": "npx prettier --ignore-path .gitignore --write \"**/*.+(js|ts|json)\""
+    "format": "npx prettier --ignore-path .gitignore --write \"**/*.+(js|ts|json)\"",
+    "update": "npx npm-check -u",
+    "depcheck": "npx npm-check"
   },
   "keywords": [],
   "author": "",
@@ -41,6 +43,7 @@
     "eslint": "^9.7.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-prettier": "^5.2.1",
+    "npm-check": "^6.0.1",
     "prettier": "^3.3.2",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.7.2"
