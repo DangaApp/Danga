@@ -2,6 +2,7 @@ import Fastify from "fastify";
 import fastifyJwt from "@fastify/jwt";
 import { authRoutes } from "./routes/auth/auth.routes";
 import { authSchemas } from "./routes/auth/auth.schema";
+import fastifyCookie from "@fastify/cookie";
 
 // Load .env file if not in production
 if (process.env.NODE_ENV !== "production") {
@@ -10,9 +11,16 @@ if (process.env.NODE_ENV !== "production") {
 
 const app = Fastify();
 
-// Register JWT plugin
+app.register(fastifyCookie);
 app.register(fastifyJwt, {
   secret: process.env.JWT_SECRET || "secret",
+  cookie: {
+    cookieName: "refreshToken",
+    signed: false,
+  },
+  sign: {
+    expiresIn: "15m",
+  },
 });
 
 app.decorate("authorize", (roles: string[]) => {

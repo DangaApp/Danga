@@ -12,7 +12,23 @@ export interface IUser {
   username: string;
   password: string;
   role: USER_ROLE;
-  createdAt: Date;
+  createdAt: Date | null;
 }
 
 export type USER_ROLE = "admin" | "user";
+
+export const userTokensTable = sqliteTable("user_tokens", {
+  username: text()
+    .notNull()
+    .references(() => usersTable.username),
+  refreshToken: text().primaryKey(),
+  deviceId: text().notNull(),
+  createdAt: integer({ mode: "timestamp" }).default(sql`CURRENT_TIMESTAMP`),
+});
+
+export interface IUserToken {
+  username: string;
+  refreshToken: string;
+  deviceId: string;
+  createdAt: Date | null;
+}
