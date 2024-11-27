@@ -1,44 +1,34 @@
 import { FastifyReply } from "fastify";
-import { createUser, getUser, getUserTokenByRefreshHash, hasUser } from "../../providers/Users.database";
-import jwt from "@fastify/jwt";
-import { IUser, USER_ROLE } from "../../providers/schema/users";
+import { getUser } from "../../providers/Users.database";
+import { IUser } from "../../providers/schema/users";
 import bcrypt from "bcrypt";
-import { ConflictError } from "../../exceptions/http/ConflictError";
-import { InternalError } from "../../exceptions/http/InternalError";
 import { AuthenticationError } from "../../exceptions/http/AuthenticationError";
+import { addUserToken, getUserTokenByRefreshHash, removeUserTokenByDeviceId, updateUserToken } from "../../providers/UserTokens.database";
 
-export async function register(username: string, password: string, role: USER_ROLE): Promise<void> {
-  const usernameExists = await hasUser(username);
-  if (usernameExists) {
-    throw new ConflictError("Username already exists");
-  }
-
-  try {
-    const hash = await hashString(password);
-    await createUser(username, hash, role);
-  } catch (error) {
-    throw new InternalError("Internal server error");
-  }
-}
-
-export async function login(reply: FastifyReply, username: string, password: string): Promise<{ accessToken: string; refreshToken: string }> {
+export async function login(
+  reply: FastifyReply,
+  username: string,
+  password: string,
+  deviceId: string,
+): Promise<{ accessToken: string; refreshToken: string; passwordChangeRequired: boolean }> {
   const user = await getUser(username);
 
-  if (!user || user.username !== username || user.password !== password) {
+  if (!user || user.username !== username || !(await bcrypt.compare(password, user.password))) {
     throw new AuthenticationError("Invalid username or password");
   }
 
-  const { accessToken, refreshToken } = await generateTokens(reply, user);
+  const { accessToken, refreshToken } = await generateTokens(reply, user, deviceId);
 
-  saveRefreshToken(refreshToken);
+  saveRefreshToken(username, refreshToken, deviceId);
 
-  return { accessToken: accessToken, refreshToken: refreshToken };
+  return { accessToken: accessToken, refreshToken: refreshToken, passwordChangeRequired: user.passwordChangeRequired || false };
 }
 
 export async function refresh(
   reply: FastifyReply,
   refreshToken: string,
   username: string,
+  deviceId: string,
 ): Promise<{ accessToken: string; newRefreshToken: string }> {
   const user = await getUser(username);
 
@@ -48,31 +38,29 @@ export async function refresh(
 
   const storedRefreshToken = await getUserTokenByRefreshHash(refreshToken);
 
-  if (!storedRefreshToken) {
+  if (!storedRefreshToken || storedRefreshToken.username !== username || storedRefreshToken.deviceId !== deviceId) {
     throw new AuthenticationError("Invalid refresh token");
   }
 
-  const { accessToken, refreshToken: newRefreshToken } = await generateTokens(reply, user);
+  const { accessToken, refreshToken: newRefreshToken } = await generateTokens(reply, user, deviceId);
+
+  await updateUserToken(username, newRefreshToken);
 
   return { accessToken, newRefreshToken };
 }
 
-export async function generateTokens(reply: FastifyReply, user: IUser): Promise<{ refreshToken: string; accessToken: string }> {
-  const accessToken = await reply.jwtSign({ userId: user.username, role: user.role }, { expiresIn: "15m" });
+export async function logout(deviceId: string): Promise<void> {
+  await removeUserTokenByDeviceId(deviceId);
+}
 
-  const refreshToken = await reply.jwtSign({ userId: user.username, role: user.role }, { expiresIn: "7d" });
+export async function generateTokens(reply: FastifyReply, user: IUser, deviceId: string): Promise<{ refreshToken: string; accessToken: string }> {
+  const accessToken = await reply.jwtSign({ username: user.username, deviceId }, { expiresIn: "15m" });
+
+  const refreshToken = await reply.jwtSign({ username: user.username, deviceId }, { expiresIn: "7d" });
 
   return { accessToken, refreshToken };
 }
 
-export function verifyRefreshToken(refreshToken: string) {
-  return jwt.verify(refreshToken, refreshSecret);
-}
-
-function saveRefreshToken(refreshToken: string) {
-  const hash = hashString(refreshToken);
-}
-
-export async function hashString(str: string, rounds = 10): Promise<string> {
-  return await bcrypt.hash(str, rounds);
+async function saveRefreshToken(username: string, refreshToken: string, deviceId: string): Promise<void> {
+  await addUserToken(username, refreshToken, deviceId);
 }

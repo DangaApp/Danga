@@ -1,15 +1,24 @@
-import Fastify from "fastify";
+import Fastify, { FastifyReply, FastifyRequest } from "fastify";
 import fastifyJwt from "@fastify/jwt";
 import { authRoutes } from "./routes/auth/auth.routes";
+import { userRoutes } from "./routes/user/user.routes";
 import { authSchemas } from "./routes/auth/auth.schema";
 import fastifyCookie from "@fastify/cookie";
+import { userSchemas } from "./routes/user/user.schema";
+import { createDefaultUserIfNotExists, createUser } from "./providers/Users.database";
+import { create } from "domain";
 
 // Load .env file if not in production
 if (process.env.NODE_ENV !== "production") {
   require("dotenv").config();
 }
 
-const app = Fastify();
+const app = Fastify({
+  logger: {
+    name: "Danga",
+    level: process.env.LOG_LEVEL || "debug",
+  },
+});
 
 app.register(fastifyCookie);
 app.register(fastifyJwt, {
@@ -23,13 +32,10 @@ app.register(fastifyJwt, {
   },
 });
 
-app.decorate("authorize", (roles: string[]) => {
-  return async (request: any, reply: any) => {
+app.decorate("authorize", () => {
+  return async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       await request.jwtVerify();
-      if (!roles.includes(request.user.role)) {
-        reply.code(403).send({ error: "Forbidden" });
-      }
     } catch (err) {
       reply.code(401).send({ error: "Unauthorized" });
     }
@@ -41,12 +47,13 @@ const apiRoutePrefix = "/api";
 app.get(`${apiRoutePrefix}`, (request, reply) => {
   return { message: "Welcome to the Danga API!" };
 });
+
 app.register(authRoutes, { prefix: `${apiRoutePrefix}/auth` });
+app.register(userRoutes, { prefix: `${apiRoutePrefix}/user` });
 
 // Register Schemas
-for (let schema of [...authSchemas]) {
-  app.addSchema(schema);
-}
+const schemas = [...authSchemas, ...userSchemas];
+schemas.forEach((schema) => app.addSchema(schema));
 
 const port = parseInt(process.env.PORT || "3000", 10);
 app.listen({ port: port }, (err) => {
@@ -54,5 +61,6 @@ app.listen({ port: port }, (err) => {
     console.error(err);
     process.exit(1);
   }
-  console.log(`Server is running on http://localhost:${port}`);
 });
+
+createDefaultUserIfNotExists();

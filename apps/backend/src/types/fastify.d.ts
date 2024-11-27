@@ -4,8 +4,8 @@ import "fastify";
 // Extend the FastifyJWT interface to include custom payload and user types
 declare module "@fastify/jwt" {
   interface FastifyJWT {
-    payload: { userId: string; role: string }; // Token payload structure
-    user: { userId: string; role: string }; // Decoded token structure
+    payload: { username: string; deviceId: string }; // Token payload structure
+    user: { username: string; deviceId: string }; // Decoded token structure
   }
 }
 

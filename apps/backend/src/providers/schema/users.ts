@@ -2,25 +2,21 @@ import { sql } from "drizzle-orm";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const usersTable = sqliteTable("users", {
-  username: text().primaryKey(),
+  id: integer().primaryKey(),
+  username: text().notNull(),
   password: text().notNull(),
-  role: text({ enum: ["admin", "user"] }).notNull(),
-  createdAt: integer({ mode: "timestamp" }).default(sql`CURRENT_TIMESTAMP`),
+  passwordChangeRequired: integer({ mode: "boolean" }).notNull(),
 });
 
 export interface IUser {
+  id: number;
   username: string;
   password: string;
-  role: USER_ROLE;
-  createdAt: Date | null;
+  passwordChangeRequired: boolean;
 }
 
-export type USER_ROLE = "admin" | "user";
-
 export const userTokensTable = sqliteTable("user_tokens", {
-  username: text()
-    .notNull()
-    .references(() => usersTable.username),
+  username: text().notNull(),
   refreshToken: text().primaryKey(),
   deviceId: text().notNull(),
   createdAt: integer({ mode: "timestamp" }).default(sql`CURRENT_TIMESTAMP`),

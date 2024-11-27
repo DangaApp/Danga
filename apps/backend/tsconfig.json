@@ -8,6 +8,7 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "sourceMap": true,
     "paths": {
       "@shared/*": ["../../packages/shared/src/*"] // Path mapping for shared code
     }

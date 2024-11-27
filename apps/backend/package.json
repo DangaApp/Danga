@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only --ignore-watch node_modules src/index.ts",
+    "dev": "ts-node-dev --respawn --transpile-only --ignore-watch node_modules src/index.ts | npx pino-pretty",
     "db:gen": "npx drizzle-kit generate",
     "db:push": "npx drizzle-kit push",
     "build": "npx tsc",
@@ -32,7 +32,7 @@
     "fastify": "^5.1.0",
     "fastify-zod": "^1.4.0",
     "mangadex-full-api": "^6.0.0",
-    "stumper": "^1.1.0",
+    "pino": "^9.5.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
