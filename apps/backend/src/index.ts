@@ -6,7 +6,7 @@ import { authSchemas } from "./routes/auth/auth.schema";
 import fastifyCookie from "@fastify/cookie";
 import { userSchemas } from "./routes/user/user.schema";
 import { createDefaultUserIfNotExists, createUser } from "./providers/Users.database";
-import { create } from "domain";
+import { setDefaultSettingsIfNeeded } from "./providers/Settings.database";
 
 // Load .env file if not in production
 if (process.env.NODE_ENV !== "production") {
@@ -64,3 +64,4 @@ app.listen({ port: port }, (err) => {
 });
 
 createDefaultUserIfNotExists();
+setDefaultSettingsIfNeeded();
