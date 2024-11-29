@@ -1,4 +1,4 @@
-import { IMonitoredManga } from "../providers/schema/monitored";
+import { IMonitoredManga } from "../database/schema/monitored";
 import { logger } from "../utils/logger";
 
 export abstract class Source {
@@ -8,18 +8,18 @@ export abstract class Source {
     this.name = name;
   }
 
-  protected abstract findManga(manga: IMonitoredManga): Promise<ISourceManga>;
+  public abstract findMangaAvailibiliy(manga: IMonitoredManga): Promise<ISourceMangaAvailability | null>;
 
-  protected abstract getChapter(manga: ISourceManga, chapters: number): Promise<ISourceChapter>;
+  protected abstract getChapter(manga: ISourceMangaAvailability, chapter: number): Promise<ISourceChapter>;
 
-  protected abstract getVolume(manga: ISourceManga, volumes: number): Promise<ISourceVolume>;
+  protected abstract getVolume(manga: ISourceMangaAvailability, volume: number): Promise<ISourceVolume>;
 
-  public async getChapters(manga: ISourceManga, chapters: number[]): Promise<ISourceChapter[]> {
+  public async getChapters(manga: ISourceMangaAvailability, chapters: number[]): Promise<ISourceChapter[]> {
     logger.info(`[${this.name}] Getting chapters for ${manga.mangadexId}`);
     return await Promise.all(chapters.map((chapter) => this.getChapter(manga, chapter)));
   }
 
-  public async getVolumes(manga: ISourceManga, volumes: number[]): Promise<ISourceVolume[]> {
+  public async getVolumes(manga: ISourceMangaAvailability, volumes: number[]): Promise<ISourceVolume[]> {
     logger.info(`[${this.name}] Getting volumes for ${manga.mangadexId}`);
     return await Promise.all(volumes.map((volume) => this.getVolume(manga, volume)));
   }
@@ -32,11 +32,16 @@ export abstract class Source {
     scores.sort((a, b) => b.score - a.score);
     return scores[0];
   }
+
+  public getSourceName(): string {
+    return this.name;
+  }
 }
 
-export interface ISourceManga {
+export interface ISourceMangaAvailability {
   mangadexId: string;
   sourceId: string;
+  source: string;
   availableVolumes: number[];
   availableChapters: number[];
 }
@@ -44,28 +49,43 @@ export interface ISourceManga {
 export interface ISourceMangaScore {
   mangadexId: string;
   sourceId: string;
+  source: string;
   score: number;
 }
 
-export interface ISourcePage {
+export interface ISourceManga {
   mangadexId: string;
   sourceId: string;
-  pageNumber: number;
-  imageLink: string;
-}
-
-export interface ISourceChapter {
-  mangadexId: string;
-  sourceId: string;
-  chapterNumber: number;
-  pages: ISourcePage[];
+  source: string;
+  volumes: ISourceVolume[];
 }
 
 export interface ISourceVolume {
   mangadexId: string;
   sourceId: string;
+  source: string;
   volumeNumber: number;
   chapters: ISourceChapter[];
+}
+
+export interface ISourceChapter {
+  mangadexId: string;
+  sourceId: string;
+  source: string;
+  chapterId: string;
+  chapterNumber: number;
+  pages: ISourcePage[];
+}
+
+export interface ISourcePage {
+  mangadexId: string;
+  sourceId: string;
+  source: string;
+  volumeNumber: number;
+  chapterNumber: number;
+  pageNumber: number;
+  imageLink: string;
+  lowBandwidthImageLink: string;
 }
 
 export enum SOURCE_MANGA_MATCH_SCORING {

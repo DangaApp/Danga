@@ -1,9 +1,9 @@
 import { FastifyReply } from "fastify";
-import { getUser } from "../../providers/Users.database";
-import { IUser } from "../../providers/schema/users";
+import { getUser } from "../../database/Users.database";
+import { IUser } from "../../database/schema/users";
 import bcrypt from "bcrypt";
 import { AuthenticationError } from "../../exceptions/http/AuthenticationError";
-import { addUserToken, getUserTokenByRefreshHash, removeUserTokenByDeviceId, updateUserToken } from "../../providers/UserTokens.database";
+import { addUserToken, getUserTokenByRefreshHash, removeUserTokenByDeviceId, updateUserToken } from "../../database/UserTokens.database";
 
 export async function login(
   reply: FastifyReply,

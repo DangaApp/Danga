@@ -5,8 +5,8 @@ import { userRoutes } from "./routes/user/user.routes";
 import { authSchemas } from "./routes/auth/auth.schema";
 import fastifyCookie from "@fastify/cookie";
 import { userSchemas } from "./routes/user/user.schema";
-import { createDefaultUserIfNotExists, createUser } from "./providers/Users.database";
-import { setDefaultSettingsIfNeeded } from "./providers/Settings.database";
+import { createDefaultUserIfNotExists, createUser } from "./database/Users.database";
+import { setDefaultSettingsIfNeeded } from "./database/Settings.database";
 
 // Load .env file if not in production
 if (process.env.NODE_ENV !== "production") {

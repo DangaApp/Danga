@@ -30,12 +30,16 @@ async function insertKeyOrDoNothing(key: string, value: string): Promise<void> {
 }
 
 export async function setDefaultSettingsIfNeeded(): Promise<void> {
-  const defaultSettings = [
+  const defaultSettings: [string, any][] = [
     ["mangadexUsername", ""],
     ["mangadexPassword", ""],
+    ["mangadexClientId", ""],
+    ["mangadexClientSecret", ""],
+    ["numberOfActiveDownloads", 5],
+    ["savePathFormat", "{title}/V{volumeNumber}C{chapterNumber}"],
   ];
 
   for (const [key, value] of defaultSettings) {
-    await insertKeyOrDoNothing(key, value);
+    await insertKeyOrDoNothing(key, value.toString());
   }
 }

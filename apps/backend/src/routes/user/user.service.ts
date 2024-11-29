@@ -1,4 +1,4 @@
-import * as db from "../../providers/Users.database";
+import * as db from "../../database/Users.database";
 
 export async function changePassword(newPassword: string): Promise<void> {
   await db.changePassword(newPassword);
