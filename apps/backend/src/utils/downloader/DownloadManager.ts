@@ -1,14 +1,15 @@
 import { DownloadState, IDownload } from "../../database/schema/downloads";
-import { ISourcePage } from "../../sources/Source";
+import { ISourceChapter, ISourcePage } from "../../sources/Source";
 import { Queue } from "../Queue";
 import * as db from "../../database/Downloads.database";
 import { DownloadJob } from "./DownloadJob";
+import { getSetting } from "../../database/Settings.database";
 
 export class DownloadManager {
   private static instance: DownloadManager;
 
-  private queue: Queue<IQueueDownload>;
-  private active: IQueueDownload[];
+  private queue: Queue<DownloadJob>;
+  private active: DownloadJob[];
 
   private constructor() {
     this.queue = new Queue();
@@ -22,7 +23,7 @@ export class DownloadManager {
     return DownloadManager.instance;
   }
 
-  public async addDownload(page: ISourcePage): Promise<void> {
+  public async addDownload(page: ISourceChapter): Promise<void> {
     const downloadId = await db.addDownload(page);
     const job = new DownloadJob(downloadId);
     const download: IQueueDownload = {
@@ -39,7 +40,20 @@ export class DownloadManager {
     this.queue.enqueue(download);
   }
 
-  public async checkDownloads(): Promise<void> {}
+  public async checkDownloads(): Promise<void> {
+    const maxNumberOfActiveDownloads = parseInt(await getSetting("numberOfActiveDownloads"));
+    if (this.active.length < maxNumberOfActiveDownloads) {
+      const numberToStart = maxNumberOfActiveDownloads - this.active.length;
+
+      for (let i = 0; i < numberToStart; i++) {
+        const download = this.queue.dequeue();
+        if (download) {
+          download.start();
+          this.active.push(download);
+        }
+      }
+    }
+  }
 }
 
 interface IQueueDownload {

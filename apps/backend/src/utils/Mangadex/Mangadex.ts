@@ -63,4 +63,8 @@ export class Mangadex {
 
     return mangaFeed;
   }
+
+  public static async getChapter(chapterId: string): Promise<MFA.Chapter> {
+    return await MFA.Chapter.get(chapterId, ["manga"]);
+  }
 }

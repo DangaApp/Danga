@@ -70,16 +70,20 @@ export interface ISourceVolume {
 
 export interface ISourceChapter {
   mangadexId: string;
-  sourceId: string;
+  mangadexChapterId: string;
+  sourceMangaId: string;
+  sourceChapterId: string;
   source: string;
-  chapterId: string;
+  volumeNumber: number;
   chapterNumber: number;
   pages: ISourcePage[];
 }
 
 export interface ISourcePage {
   mangadexId: string;
+  mangadexChapterId: string;
   sourceId: string;
+  sourceChapterId: string;
   source: string;
   volumeNumber: number;
   chapterNumber: number;
