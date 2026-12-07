@@ -46,7 +46,7 @@ COPY --from=builder /app/apps/server/package.json ./apps/server/package.json
 COPY --from=builder /app/apps/server/dist ./apps/server/dist
 COPY --from=builder /app/apps/web/dist ./apps/web/dist
 
-RUN ./node_modules/.bin/playwright install --with-deps chromium \
+RUN node ./node_modules/playwright/cli.js install --with-deps chromium \
   && rm -rf /var/lib/apt/lists/* \
   && mkdir -p /config /library
 
