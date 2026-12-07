@@ -2,6 +2,7 @@
   "name": "danga",
   "version": "0.1.0",
   "private": true,
+  "license": "GPL-3.0-only",
   "description": "Self-hosted manga downloader and manager (Sonarr/Radarr for Manga)",
   "workspaces": [
     "packages/shared",

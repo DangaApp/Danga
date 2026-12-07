@@ -94,3 +94,9 @@ packages/shared   # Shared TypeScript DTOs, Zod schemas, naming template engine
 apps/server       # Fastify REST API + SSE, Drizzle ORM (SQLite + PG), Playwright/WeebCentral, CBZ packager
 apps/web          # React + TypeScript + Vite + Tailwind CSS + TanStack Query WebUI
 ```
+
+---
+
+## License
+
+Licensed under the GNU General Public License v3.0 — see [LICENSE](./LICENSE).
