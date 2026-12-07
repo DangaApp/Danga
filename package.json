@@ -14,7 +14,13 @@
     "dev:web": "npm run dev --workspace=@danga/web",
     "build": "npm run build --workspace=@danga/shared && npm run build --workspace=@danga/server && npm run build --workspace=@danga/web",
     "typecheck": "npm run build --workspace=@danga/shared && npm run typecheck --workspace=@danga/shared && npm run typecheck --workspace=@danga/server && npm run typecheck --workspace=@danga/web",
-    "test": "npm run test --workspace=@danga/server"
+    "test": "npm run test --workspace=@danga/server",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "tsx": "^4.19.3"
   },
   "engines": {
     "node": ">=22.0.0"

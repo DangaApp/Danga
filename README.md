@@ -77,8 +77,13 @@ npm run dev
 * Backend runs on `http://localhost:8080` (`npm run dev:server`).
 * Vite WebUI runs on `http://localhost:5173` (`npm run dev:web`) with `/api` proxied to `:8080`.
 * Typecheck all workspaces: `npm run typecheck`
-* Run test suite: `npm test`
+* Run unit/integration tests: `npm test`
 * Production build: `npm run build`
+* Install Chromium & run Playwright E2E tests (requires `npm run build` first):
+  ```bash
+  npx playwright install chromium
+  npm run test:e2e
+  ```
 
 ---
 

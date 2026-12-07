@@ -52,6 +52,13 @@ export class SettingsService {
     await this.getWebhooks();
   }
 
+  resetCache(): void {
+    this.namingCache = null;
+    this.sourcesCache = null;
+    this.authCache = null;
+    this.webhooksCache = null;
+  }
+
   private async readJson<T>(key: string, fallback: T): Promise<T> {
     const raw = await this.repos.settings.get(key);
     if (!raw) {
