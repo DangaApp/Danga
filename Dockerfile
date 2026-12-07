@@ -9,12 +9,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     g++ \
   && rm -rf /var/lib/apt/lists/*
 
-COPY package.json tsconfig.base.json ./
+COPY package.json package-lock.json tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/
 COPY apps/server/package.json apps/server/
 COPY apps/web/package.json apps/web/
 
-RUN npm install
+RUN npm ci
 
 COPY packages/shared packages/shared
 COPY apps/server apps/server
@@ -24,6 +24,8 @@ RUN npm run build && npm prune --omit=dev
 
 # ---- Runtime Stage ----
 FROM node:22-bookworm-slim AS runtime
+
+LABEL org.opencontainers.image.source="https://github.com/DangaApp/Danga"
 
 WORKDIR /app
 

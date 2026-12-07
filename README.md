@@ -25,6 +25,12 @@ A self-hosted manga downloader and manager in the spirit of Sonarr and Radarr.
 
 ## Quick Start (Docker)
 
+Pre-built images are published to GitHub Container Registry via CI:
+
+```bash
+docker pull ghcr.io/dangaapp/danga:latest
+```
+
 ### Option A: SQLite (Default / Easy)
 
 ```bash
