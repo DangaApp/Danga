@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+**/dist
+.git
+.env
+.env.*
+data
+library
+config
+coverage
+*.db
+*.db-wal
+*.db-shm

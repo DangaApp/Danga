@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: danga-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: danga
+      POSTGRES_PASSWORD: danga_change_me
+      POSTGRES_DB: danga
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U danga -d danga"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  danga:
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://danga:danga_change_me@postgres:5432/danga

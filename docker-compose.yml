@@ -1,0 +1,18 @@
+services:
+  danga:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: danga
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      CONFIG_DIR: /config
+      LIBRARY_DIR: /library
+      LOG_LEVEL: info
+      PLAYWRIGHT_HEADLESS: "true"
+    volumes:
+      - ./data/config:/config
+      - ./data/library:/library
